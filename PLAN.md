@@ -182,7 +182,11 @@ Pierwszy przegląd źródeł jest zrobiony (11.12.2026). Wyniki: `data/spec.yaml
 
 **Mile widziane, nieobowiązkowe:** własne zdjęcia Stara 200 na wprost z przodu, z boku i z tyłu oraz wnętrza. Poprawią dokładność przodu i tablicy przyrządów i mogą posłużyć jako tekstury.
 
-## 10. Pierwsza sesja developerska
+## 10. Lista zadań
+
+Plan jest rozpisany na zadania w Linear, w projekcie „STAR 200 dla ETS2". Kamienie milowe odpowiadają etapom z punktu 6. Każde zadanie ma zakres, kryterium ukończenia i wykonawcę; zadania z prefiksem „[Poza dev]" to testy w grze i materiały po stronie użytkownika.
+
+## 11. Pierwsza sesja developerska
 
 1. `bash tools/setup_cloud.sh && bash tools/smoke/run_smoke.sh` — tor działa.
 2. Repozytorium i układ katalogów z punktu 5, w tym `data/zrodla.md`.

@@ -11,6 +11,8 @@ Własny mod ciężarówki Star 200 (wariant skrzyniowy, kabina 678) budowany od 
 - **Cel wersji 1.0: Star 200 skrzyniowy z kabiną 678** (decyzja użytkownika z 11.12.2026).
 - **Projekt testowy:** najlepsza osiągalna jakość, ale kompromis jest dopuszczalny. Dokumentacji fabrycznej nie kupujemy; brakujące wymiary szacujemy ze zdjęć (`tools/pomiar_zdjecia/estimate.py` pokazuje metodę) i zapisujemy ze statusem `szacunek`. Wymiary w kodzie modelu mają być parametrami czytanymi z `data/spec.yaml`.
 - Trzymamy jedną wersję gry do końca wersji 1.0 moda.
+- Lista zadań jest w Linear, w projekcie „STAR 200 dla ETS2" (zadania GRE-172 i dalsze). Kamienie milowe odpowiadają etapom z `PLAN.md`, a każde zadanie ma w opisie zakres, kryterium „Gotowe, gdy" i wykonawcę. Zadania z prefiksem „[Poza dev]" wykonuje użytkownik.
+- Podział pracy: sesja prowadząca planuje, mierzy, przegląda wyniki i przygotowuje testy; development robią osobne sesje uruchamiane do konkretnych zadań. Sesja developerska nie wypycha zmian sama: zostawia je do przeglądu sesji prowadzącej, która sprawdza je pod kątem publicznego repozytorium.
 - Gry nie widać z chmury. Wynik w grze potwierdza użytkownik (zrzuty ekranu i `game.log.txt`); nie zgłaszaj etapu jako ukończonego bez tego potwierdzenia.
 
 ## Czyste źródła
