@@ -29,9 +29,10 @@ Decyzja użytkownika z 11.12.2026: **robimy wszystko samodzielnie; jeśli status
 ## Środowisko
 
 - Chmura: Linux x86_64, 2 rdzenie, bez karty graficznej. Stan instalacji znika z sesją — zawsze zaczynaj od `bash tools/setup_cloud.sh` (około minuty), potem `bash tools/smoke/run_smoke.sh`.
-- Gra: Euro Truck Simulator 2; numer wersji i sposób uruchamiania nie są jeszcze ustalone. Przyjmij aktualną wersję (w grudniu 2026 katalogi modów mają dział 1.61) i potwierdź ją z pierwszych linii `game.log.txt` przy pierwszym teście.
+- Gra: Euro Truck Simulator 2 uruchamiany na **osobnym komputerze z Windows 11**, nie na Macu. Numer wersji gry nieustalony: przyjmij aktualną (w grudniu 2026 katalogi modów mają dział 1.61) i potwierdź z pierwszych linii `game.log.txt` przy pierwszym teście.
+- Pętla testów: paczkę `.scs` wysyłasz użytkownikowi jako plik w rozmowie (nie do repozytorium); użytkownik pobiera ją na komputerze z grą, kopiuje do `Dokumenty\Euro Truck Simulator 2\mod`, włącza w Menedżerze modów i odsyła zrzuty ekranu oraz `Dokumenty\Euro Truck Simulator 2\game.log.txt`. Jedna runda to praca ręczna po jego stronie, więc w jednej paczce zbieraj możliwie dużo zmian i mów dokładnie, co ma sprawdzić.
 - Repozytorium: `gregfly00/eutrack-star200` na GitHubie, **publiczne** z decyzji użytkownika. Nie umieszczaj w nim danych osobowych, ścieżek z komputera użytkownika, cudzych zdjęć, skanów ani paczek `.scs`.
-- Komputer użytkownika: MacBook z Apple Silicon. Folder projektu na tym komputerze nazywa się `EUTrack` i bywa podłączony do sesji. Windows nie jest potrzebny; UTM pozostaje planem awaryjnym dla konwersji.
+- Komputery użytkownika: MacBook z Apple Silicon (tu bywa podłączony do sesji folder projektu `EUTrack`) oraz komputer z Windows 11 z grą. Windows jest też planem awaryjnym dla konwersji, gdyby Wine w chmurze przestał wystarczać.
 - Przypięte wersje (zmiana tylko świadomie, z ponownym testem toru):
   - Blender **5.1.2** jako moduł `bpy` — nieoficjalny dodatek SCS nie działa na 5.2,
   - SCS Blender Tools, wydanie nieoficjalne **v2.4.1.9** (`github.com/Michaleczeq/BlenderTools`),
@@ -67,7 +68,7 @@ Wzorzec działającego eksportu: `tools/smoke/export_box.py`.
 - Jak ustawiać skryptem materiały i shadery SCS (test eksportował obiekt bez materiału; dodatek podstawił domyślny i ostrzegł o braku warstw `Col` i `Col_alpha`).
 - Eksport animacji (PIA) i brył kolizji bez interfejsu.
 - Które definicje z `sample_truck_base` są nieaktualne względem wersji gry użytkownika. Przykład pochodzi z czasów sprzed dźwięku FMOD; wzorcem mają być definicje wyciągnięte z gry.
-- Wersja gry użytkownika i sposób jej uruchamiania.
+- Dokładny numer wersji gry użytkownika.
 
 ## Źródła
 

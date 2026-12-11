@@ -67,7 +67,7 @@ Nic nie trafia do projektu bez wpisu w rejestrze źródeł (`data/zrodla.md`): s
 3. **Ja oglądam rendery, Ty oglądasz grę.** Po każdym etapie dostajesz paczkę, wrzucasz ją do gry i odsyłasz zrzuty ekranu oraz `game.log.txt`.
 4. **Źródła w repozytorium Git.** Przestrzeń robocza w chmurze nie jest trwała (do około 30 dni), więc wszystko, co ważne, musi być w repozytorium albo w folderze EUTrack.
 
-**Skrócenie pętli testów:** jeśli podłączysz do sesji folder gry (`~/Library/Application Support/Euro Truck Simulator 2`), paczki będą trafiać prosto do `mod/`, a log gry przeczytam sam.
+**Gra działa na osobnym komputerze z Windows 11.** Paczkę dostajesz jako plik w rozmowie, pobierasz ją na tym komputerze i kopiujesz do `Dokumenty\Euro Truck Simulator 2\mod`; log gry to `Dokumenty\Euro Truck Simulator 2\game.log.txt`. Pętlę można skrócić, otwierając tę rozmowę w aplikacji Claude na komputerze z grą i podłączając tam folder gry.
 
 ## 5. Układ projektu
 
@@ -169,9 +169,9 @@ Pierwszy przegląd źródeł jest zrobiony (11.12.2026). Wyniki: `data/spec.yaml
 
 ## 9. Decyzje po Twojej stronie
 
-1. **Wersja gry i sposób uruchamiania** (natywnie na Macu, CrossOver, inny komputer). Od tego zależy zgodność narzędzi i ścieżka folderu `mod`.
+1. **Numer wersji gry** — do odczytania z logu przy pierwszym teście (gra działa na osobnym komputerze z Windows 11).
 2. **Repozytorium GitHub** — prywatne, do podłączenia w sesji. Bez niego źródła żyją tylko w folderze EUTrack.
-3. **Podłączenie folderu gry do sesji** — opcjonalne, skraca każdą rundę testów.
+3. **Podłączenie folderu gry do sesji na komputerze z Windows** — opcjonalne, skraca każdą rundę testów.
 4. **Wariant startowy** — skrzyniowy (domyślnie) czy wywrotka.
 
 **Rozstrzygnięte 11.12.2026:**
