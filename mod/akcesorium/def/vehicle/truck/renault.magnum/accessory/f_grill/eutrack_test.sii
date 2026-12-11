@@ -1,0 +1,16 @@
+SiiNunit
+{
+# EUTrack, test etapu 0: płyta-pudełko w slocie osłony przedniej.
+# Ciężarówka z oficjalnego samouczka SCS „Truck accessory". Samouczek pisze
+# katalog jako "renault_magnum", a przykład SCS używa kropki (scania.r);
+# przyjmujemy kropkę. Jeśli gra nie pokaże akcesorium dla Magnum, a pokaże
+# dla Scanii, to ten katalog ma inną nazwę.
+accessory_addon_data : eut_box.renault.magnum.f_grill
+{
+	name: "EUTrack test 0"
+	price: 1
+	unlock: 0
+	icon: "f_grill_09"
+	exterior_model: "/vehicle/truck/upgrade/eutrack_test/eut_box_grill.pmd"
+}
+}

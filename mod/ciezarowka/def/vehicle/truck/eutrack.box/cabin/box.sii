@@ -1,0 +1,16 @@
+SiiNunit
+{
+# EUTrack, test etapu 0. Kabina-pudełko: wariant "cabin" tego samego modelu.
+# Bez zawieszenia kabiny, bez wycieraczek.
+accessory_cabin_data : box.eutrack.box.cabin
+{
+	name: "Pudelko"
+	price: 5000
+	unlock: 0
+	icon: "cab_man_tgx_c"
+	model: "/vehicle/truck/eutrack_box/truck.pmd"
+	variant: cabin
+	look: default
+	suspension: false
+}
+}

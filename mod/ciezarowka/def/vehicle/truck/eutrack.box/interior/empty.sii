@@ -1,0 +1,12 @@
+SiiNunit
+{
+# EUTrack, test etapu 0. Wnętrze bez modelu: widok z kabiny będzie pusty.
+# Wskazanie wnętrza z gry wymaga znajomości ścieżek jego modelu (do ustalenia).
+accessory_interior_data : empty.eutrack.box.interior
+{
+	name: "Brak (test)"
+	price: 100
+	unlock: 0
+	icon: "interior_man_tgx_std"
+}
+}

@@ -1,0 +1,97 @@
+SiiNunit
+{
+# EUTrack, test etapu 0. Konfiguracja w przeglądarce ciężarówek (truck_desktop).
+# Każde akcesorium to osobna jednostka anonimowa (nazwa z kropką na początku).
+vehicle : .eutbox.desktop
+{
+	accessories[]: .eutbox.dsk.data
+	accessories[]: .eutbox.dsk.chassis
+	accessories[]: .eutbox.dsk.cabin
+	accessories[]: .eutbox.dsk.interior
+	accessories[]: .eutbox.dsk.engine
+	accessories[]: .eutbox.dsk.transmission
+	accessories[]: .eutbox.dsk.head_light
+	accessories[]: .eutbox.dsk.paint_job
+	accessories[]: .eutbox.dsk.ftire
+	accessories[]: .eutbox.dsk.fdisc
+	accessories[]: .eutbox.dsk.fhub
+	accessories[]: .eutbox.dsk.fnuts
+	accessories[]: .eutbox.dsk.rtire
+	accessories[]: .eutbox.dsk.rdisc
+	accessories[]: .eutbox.dsk.rhub
+	accessories[]: .eutbox.dsk.rnuts
+}
+
+vehicle_accessory : .eutbox.dsk.data
+{
+	data_path: "/def/vehicle/truck/eutrack.box/data.sii"
+}
+vehicle_accessory : .eutbox.dsk.chassis
+{
+	data_path: "/def/vehicle/truck/eutrack.box/chassis/4x2.sii"
+}
+vehicle_accessory : .eutbox.dsk.cabin
+{
+	data_path: "/def/vehicle/truck/eutrack.box/cabin/box.sii"
+}
+vehicle_accessory : .eutbox.dsk.interior
+{
+	data_path: "/def/vehicle/truck/eutrack.box/interior/empty.sii"
+}
+vehicle_accessory : .eutbox.dsk.engine
+{
+	data_path: "/def/vehicle/truck/eutrack.box/engine/test.sii"
+}
+vehicle_accessory : .eutbox.dsk.transmission
+{
+	data_path: "/def/vehicle/truck/eutrack.box/transmission/test.sii"
+}
+vehicle_accessory : .eutbox.dsk.head_light
+{
+	data_path: "/def/vehicle/truck/eutrack.box/head_light/std.sii"
+}
+vehicle_paint_job_accessory : .eutbox.dsk.paint_job
+{
+	data_path: "/def/vehicle/truck/eutrack.box/paint_job/default.sii"
+}
+vehicle_wheel_accessory : .eutbox.dsk.ftire
+{
+	offset: 0
+	data_path: "/def/vehicle/f_tire/eutbox.sii"
+}
+vehicle_wheel_accessory : .eutbox.dsk.fdisc
+{
+	offset: 0
+	data_path: "/def/vehicle/f_disc/eutbox.sii"
+}
+vehicle_wheel_accessory : .eutbox.dsk.fhub
+{
+	offset: 0
+	data_path: "/def/vehicle/f_hub/eutbox.sii"
+}
+vehicle_wheel_accessory : .eutbox.dsk.fnuts
+{
+	offset: 0
+	data_path: "/def/vehicle/f_nuts/eutbox.sii"
+}
+vehicle_wheel_accessory : .eutbox.dsk.rtire
+{
+	offset: 0
+	data_path: "/def/vehicle/r_tire/eutbox.sii"
+}
+vehicle_wheel_accessory : .eutbox.dsk.rdisc
+{
+	offset: 0
+	data_path: "/def/vehicle/r_disc/eutbox.sii"
+}
+vehicle_wheel_accessory : .eutbox.dsk.rhub
+{
+	offset: 0
+	data_path: "/def/vehicle/r_hub/eutbox.sii"
+}
+vehicle_wheel_accessory : .eutbox.dsk.rnuts
+{
+	offset: 0
+	data_path: "/def/vehicle/r_nuts/eutbox.sii"
+}
+}

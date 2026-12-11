@@ -1,0 +1,14 @@
+SiiNunit
+{
+# Paczka testowa etapu 0 projektu EUTrack: akcesorium dla ciężarówek z gry.
+# Plik napisany samodzielnie według opisu w dokumentacji SCS (Mod manager).
+mod_package : .eutrack_akc
+{
+	package_version: "0.0.1-test"
+	display_name: "EUTrack test 0: akcesorium"
+	author: "EUTrack"
+	category[]: "tuning_parts"
+	icon: "mod_icon.jpg"
+	description_file: "mod_description.txt"
+}
+}

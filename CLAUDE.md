@@ -50,6 +50,8 @@ skrypty bpy ──► PIM/PIT/PIA + TGA/TOBJ + .sii ──► resconvert.exe (Wi
 - Katalog moda musi leżeć obok `ct/base` w katalogu narzędzi konwersji; konwersja: `resconvert.exe -update -root <nazwa_katalogu>` uruchamiane z `ct/bin/win_x64/tools`.
 - Wynik: `ct/rsrc/<nazwa>/@cache`. Paczka moda to archiwum ZIP zawartości `@cache` (plus manifest), z rozszerzeniem `.scs`.
 - Log konwersji przy bezpośrednim uruchomieniu `resconvert.exe`: `ct/bin/win_x64/tools/mass_convert.log`.
+- **Jedno polecenie:** `bash tools/build.sh [akcesorium|ciezarowka]` — eksport (`src/etap0/`), pliki z `mod/<paczka>/`, ikona, konwersja, pakowanie (`tools/pakuj.py`), kontrola definicji (`tools/sprawdz_sii.py`). Paczki i logi w `build/`. Kończy się błędem przy ostrzeżeniu dodatku SCS, błędzie konwertera, braku oczekiwanego pliku albo błędzie w `.sii`. Paczka jest bajtowo powtarzalna (sprawdzone: drugi przebieg i przebieg od pustego katalogu dają ten sam SHA-256).
+- Opis definicji ciężarówki dla aktualnej gry i różnic względem przykładu SCS: `docs/definicje.md`.
 
 ## Pułapki ustalone w testach (11.12.2026)
 
@@ -62,14 +64,23 @@ skrypty bpy ──► PIM/PIT/PIA + TGA/TOBJ + .sii ──► resconvert.exe (Wi
 7. **Podgląd tylko przez Cycles na CPU.** 960×540 przy 24 próbkach to 7–12 s; rendery testowe trzymaj małe.
 8. Zabezpieczenia sesji blokują `rm` na ścieżkach ze zmiennych powłoki. Skrypty mają nadpisywać pliki albo pisać do nowych katalogów, nie kasować.
 
-Wzorzec działającego eksportu: `tools/smoke/export_box.py`.
+9. **Biblioteka presetów shaderów nie wczytuje się bez interfejsu** (`shader_presets.get_section("dif")` → `KeyError`). Najpierw `internals.containers.config.update_shader_presets_path(utils.path.get_shader_presets_filepath())`.
+10. **Tekstura w materiale SCS potrzebuje wskazania warstwy UV** (`mat.scs_props.shader_texture_base_uv[i].value = <nazwa warstwy UV>`), inaczej eksport ostrzega „missing UV mapping value". Warstwy `Col`/`Col_alpha` dodaje operator `mesh.scs_tools_add_vertex_colors_to_active` (działa bez okna). Obie rzeczy robi `src/etap0/scs_pomoc.py: material()`.
+11. **Lokator kolizji typu Box jest domyślnie „niewyśrodkowany"**: eksport przesuwa bryłę o połowę wymiaru Y. Ustawiaj `locator_collider_centered = True`, wtedy położenie lokatora to środek bryły.
+12. **Materiały z PIT konwerter zapisuje jako `/automat/<xx>/<skrót>.mat`**, nie obok modelu. Trzeba je spakować; `tools/pakuj.py` czyta ich ścieżki z plików `.pmd` (są tam jawnym tekstem).
+13. **Konwerter kopiuje `.sii` bez sprawdzania** („textcopy"): błędu składni nie zgłosi. Jedyna kontrola przed grą to `tools/sprawdz_sii.py`.
+14. **`ct/<katalog_moda>` i `@cache` nie są czyszczone** (pułapka 8 + konwersja przyrostowa `-update`). Plik usunięty z `mod/` zostaje w `ct/<katalog_moda>` i dalej jest konwertowany; uszkodzony pozostały plik wywraca budowanie. Do paczki trafia tylko to, co wynika z listy źródeł bieżącego przebiegu. Pozostałość usuwa się `rm` z dosłowną ścieżką albo budując do nowego katalogu.
+15. **Nazwy jednostek: każdy człon (między kropkami) najwyżej 12 znaków**, także w `mod_package` w manifeście.
+16. **Ikona moda musi być JPG dokładnie 276×162 px**; konwerter kopiuje `.jpg` i `.txt` z korzenia moda bez zmian.
+
+Wzorzec działającego eksportu: `tools/smoke/export_box.py`; z materiałem, częściami, wariantami, lokatorami i kolizją: `src/etap0/`.
 
 ## Czego jeszcze nie wiemy
 
 - Czy gra wczytuje wynik toru (pierwszy krok etapu 0).
-- Jak ustawiać skryptem materiały i shadery SCS (test eksportował obiekt bez materiału; dodatek podstawił domyślny i ostrzegł o braku warstw `Col` i `Col_alpha`).
-- Eksport animacji (PIA) i brył kolizji bez interfejsu.
-- Które definicje z `sample_truck_base` są nieaktualne względem wersji gry użytkownika. Przykład pochodzi z czasów sprzed dźwięku FMOD; wzorcem mają być definicje wyciągnięte z gry.
+- Czy gra przyjmuje to, co już przechodzi przez konwerter: materiał `eut2.dif` z naszą teksturą, części i warianty, lokatory, kolizja `.pmc` (eksport bez interfejsu działa od 11.12.2026; patrz `src/etap0/`).
+- Eksport animacji (PIA) bez interfejsu.
+- Szczegóły definicji ciężarówki w aktualnej grze: różnice względem przykładu ustalone z dokumentacji są w `docs/definicje.md` (punkt 2), pytania otwarte w punkcie 3; rozstrzygną je definicje wyciągnięte z gry (punkt 4).
 - Dokładny numer wersji gry użytkownika.
 
 ## Źródła

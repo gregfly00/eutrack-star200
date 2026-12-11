@@ -1,0 +1,19 @@
+SiiNunit
+{
+# EUTrack, test etapu 0. Skrzynia testowa, 5 biegów; przełożenia przybliżone,
+# nie dane skrzyni S5-45. Przy 2600 obr/min na V biegu ok. 90 km/h.
+accessory_transmission_data : test.eutrack.box.transmission
+{
+	name: "Test 5"
+	price: 2000
+	unlock: 0
+	icon: "transmission_generic"
+	differential_ratio: 5.0
+	ratios_reverse[]: -6.5
+	ratios_forward[]: 7.0
+	ratios_forward[]: 4.2
+	ratios_forward[]: 2.5
+	ratios_forward[]: 1.55
+	ratios_forward[]: 1.0
+}
+}

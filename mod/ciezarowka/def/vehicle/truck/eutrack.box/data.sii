@@ -1,0 +1,43 @@
+SiiNunit
+{
+# EUTrack, test etapu 0. Dane ogólne ciężarówki, kamery i reguły zastępcze.
+# Format według dokumentacji SCS (accessory_truck_data, stan dla 1.61).
+accessory_truck_data : vehicle.eutrack.box
+{
+	# 1.61: [0] marka, [1] model, [2] opis, [3] krótka marka, [4] seria
+	info[]: "EUTrack"
+	info[]: "Test 0 (pudelko)"
+
+	# Kamery wskazują jednostki z gry. Wnętrze nie ma własnej kamery, więc
+	# używamy kamery Renault Magnum (nazwa według wzorca camera.interior.<marka>.<model>
+	# z dokumentacji; nie sprawdzona w plikach gry).
+	behind_camera: camera.behind.basic
+	interior_camera: camera.interior.renault.magnum
+	interior_camera_oculus: camera.interior.renault.magnum.oculus
+	bumper_camera: camera.bumper.basic
+	window_camera: camera.window.basic
+	cabin_camera: camera.cabin.basic
+	wheel_camera: camera.wheel.basic
+	top_camera: camera.top.basic
+	tv_camera: camera.tv.basic
+	wander_camera: camera.wander
+	debug_camera: camera.debug
+
+	# 15 obowiązkowych reguł według dokumentacji accessory_truck_data.
+	fallback[]: "chassis|4x2.sii"
+	fallback[]: "cabin|box.sii"
+	fallback[]: "interior|empty.sii"
+	fallback[]: "engine|test.sii"
+	fallback[]: "transmission|test.sii"
+	fallback[]: "head_light|std.sii"
+	fallback[]: "paint_job|default.sii"
+	fallback[]: "f_tire|eutbox.sii"
+	fallback[]: "f_disc|eutbox.sii"
+	fallback[]: "f_hub|eutbox.sii"
+	fallback[]: "f_nuts|eutbox.sii"
+	fallback[]: "r_tire|eutbox.sii"
+	fallback[]: "r_disc|eutbox.sii"
+	fallback[]: "r_hub|eutbox.sii"
+	fallback[]: "r_nuts|eutbox.sii"
+}
+}

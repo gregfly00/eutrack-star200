@@ -1,0 +1,13 @@
+SiiNunit
+{
+# EUTrack, test etapu 0. Element koła z własnym modelem (piasta).
+accessory_rim_data : eutbox.fhub
+{
+	name: "EUTrack test"
+	price: 100
+	unlock: 0
+	icon: "f_rim_steel"
+	model: "/vehicle/truck/eutrack_box/wheel/eutbox_hub.pmd"
+	suitable_for[]: "4x2.eutrack.box.chassis"
+}
+}

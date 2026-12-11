@@ -1,0 +1,8 @@
+[orange]EUTrack, test etapu 0 (ciężarówka-pudełko)[normal]
+
+Najprostsza samodzielna ciężarówka: niebieska kabina-pudełko, czerwona
+skrzynia, szara rama, własne koła. Bez wnętrza i bez dźwięku.
+Do kupienia u dealera MAN; widoczna też w przeglądarce ciężarówek.
+
+[red]Wersja best-effort:[normal] definicje napisane według dokumentacji SCS,
+bez wzorca z aktualnej wersji gry. Do testów, nie do publikacji.

@@ -1,0 +1,7 @@
+[orange]EUTrack, test etapu 0 (akcesorium)[normal]
+
+Pomarańczowo-czarna płyta w kratkę jako osłona przednia (slot f_grill)
+dla dwóch ciężarówek z gry podstawowej: Scania R 2009 i Renault Magnum.
+
+Paczka sprawdza tylko tor budowania moda (model, materiał, tekstura, paczka).
+Do testów, nie do publikacji.

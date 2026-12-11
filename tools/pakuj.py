@@ -1,0 +1,109 @@
+"""Pakuje wynik konwersji do paczki moda .scs (ZIP) w sposób powtarzalny.
+
+Pakowane są wyłącznie pliki wynikające z listy źródeł tego przebiegu
+(eksport z Blendera + pliki z mod/ + ikona), a nie cała zawartość @cache:
+konwerter pracuje przyrostowo (-update), więc w @cache mogą leżeć wyniki
+starszych przebiegów. Każdy oczekiwany plik musi istnieć i nie być pusty,
+inaczej pakowanie kończy się błędem.
+
+Odwzorowanie źródło -> wynik konwersji (sprawdzone na Conversion Tools 2.21):
+    .pim -> .pmg   .pit -> .pmd   .pic -> .pmc   .tga -> .dds (przez .tobj)
+    .tobj, .sii, .sui, .txt, .jpg, .mat, .soundref -> kopia
+Materiały z plików PIT konwerter zapisuje jako /automat/xx/<skrót>.mat;
+ich ścieżki odczytujemy z plików .pmd, w których są zapisane jawnym tekstem.
+
+Paczka jest bajtowo powtarzalna: stała kolejność plików, stała data, stałe
+atrybuty, stały poziom kompresji.
+
+    python -I pakuj.py <katalog_cache> <plik_listy_źródeł> <paczka.scs>
+"""
+import os
+import re
+import sys
+import zipfile
+
+WYNIK = {".pim": ".pmg", ".pit": ".pmd", ".pic": ".pmc", ".tga": ".dds"}
+KOPIA = {".tobj", ".sii", ".sui", ".txt", ".jpg", ".mat", ".soundref", ".dat"}
+DATA = (1980, 1, 1, 0, 0, 0)
+
+
+def blad(tekst):
+    sys.exit("BŁĄD PAKOWANIA: " + tekst)
+
+
+def oczekiwane(zrodla):
+    wynik = set()
+    for z in zrodla:
+        baza, ext = os.path.splitext(z)
+        if ext in WYNIK:
+            wynik.add(baza + WYNIK[ext])
+        elif ext in KOPIA:
+            wynik.add(z)
+        elif ext == ".pis":
+            continue  # szkielet: wchodzi do .pmg/.pmd, osobnego pliku nie ma
+        else:
+            blad("nie wiem, co konwerter robi z plikiem %s" % z)
+    return wynik
+
+
+def materialy_automat(cache, pliki):
+    """Ścieżki /automat/...mat zapisane w plikach .pmd."""
+    znalezione = set()
+    for p in pliki:
+        if p.endswith(".pmd"):
+            dane = open(os.path.join(cache, p), "rb").read()
+            for m in re.finditer(rb"/(automat/[0-9a-f]{2}/[0-9a-f]+\.mat)", dane):
+                znalezione.add(m.group(1).decode())
+    return znalezione
+
+
+def tekstury_materialow(cache, pliki):
+    """Każdy .mat/.tobj z paczki może wskazywać pliki z paczki; zwraca brakujące."""
+    braki = []
+    for p in sorted(pliki):
+        sciezka = os.path.join(cache, p)
+        if p.endswith(".mat"):
+            for m in re.finditer(r'source\s*:\s*"([^"]+)"', open(sciezka, encoding="utf-8").read()):
+                cel = m.group(1)
+                cel = cel.lstrip("/") if cel.startswith("/") else os.path.join(os.path.dirname(p), cel)
+                if cel not in pliki:
+                    braki.append("%s -> %s" % (p, cel))
+    return braki
+
+
+def main():
+    cache, lista, paczka = sys.argv[1:4]
+    zrodla = [w.strip() for w in open(lista, encoding="utf-8") if w.strip()]
+    if not zrodla:
+        blad("pusta lista źródeł %s" % lista)
+
+    pliki = oczekiwane(zrodla)
+    pliki |= materialy_automat(cache, pliki)
+
+    braki = [p for p in sorted(pliki)
+             if not os.path.isfile(os.path.join(cache, p)) or os.path.getsize(os.path.join(cache, p)) == 0]
+    if braki:
+        blad("brak oczekiwanych plików w %s:\n  %s" % (cache, "\n  ".join(braki)))
+    for wymagany in ("manifest.sii", "mod_description.txt", "mod_icon.jpg"):
+        if wymagany not in pliki:
+            blad("w paczce musi być %s" % wymagany)
+    braki = tekstury_materialow(cache, pliki)
+    if braki:
+        blad("materiały wskazują pliki spoza paczki:\n  " + "\n  ".join(braki))
+
+    os.makedirs(os.path.dirname(os.path.abspath(paczka)), exist_ok=True)
+    tymczasowa = paczka + ".tmp"
+    with zipfile.ZipFile(tymczasowa, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        for p in sorted(pliki):
+            info = zipfile.ZipInfo(p, date_time=DATA)
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o644 << 16
+            info.create_system = 3
+            with open(os.path.join(cache, p), "rb") as f:
+                z.writestr(info, f.read(), compresslevel=9)
+    os.replace(tymczasowa, paczka)
+    print("PACZKA OK: %s (%d plików, %d B)" % (paczka, len(pliki), os.path.getsize(paczka)))
+
+
+if __name__ == "__main__":
+    main()

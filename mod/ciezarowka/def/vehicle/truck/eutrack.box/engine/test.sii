@@ -1,0 +1,21 @@
+SiiNunit
+{
+# EUTrack, test etapu 0. Silnik testowy: wartości dobrane tak, żeby pudełko
+# ruszało; to nie są dane silnika S359. Bez dźwięku (brak tablicy sounds[]).
+accessory_engine_data : test.eutrack.box.engine
+{
+	name: "Test 0"
+	price: 3000
+	unlock: 0
+	info[]: "160 @@hp@@"
+	info[]: "600 @@nm@@"
+	info[]: "1400 @@rpm@@"
+	icon: "engine_01"
+	torque: 600
+	volume: 6.8
+	rpm_idle: 600
+	rpm_limit: 2600
+	rpm_limit_neutral: 2600
+	adblue_consumption: 0
+}
+}

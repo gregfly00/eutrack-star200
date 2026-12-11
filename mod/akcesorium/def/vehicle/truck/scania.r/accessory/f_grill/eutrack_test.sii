@@ -1,0 +1,14 @@
+SiiNunit
+{
+# EUTrack, test etapu 0: płyta-pudełko w slocie osłony przedniej.
+# Katalog i nazwa jednostki według przykładu SCS dla Scanii R (scania.r);
+# model jest nasz, ikona wskazuje ikonę z gry (bez kopiowania pliku).
+accessory_addon_data : eut_box.scania.r.f_grill
+{
+	name: "EUTrack test 0"
+	price: 1
+	unlock: 0
+	icon: "f_grill_09"
+	exterior_model: "/vehicle/truck/upgrade/eutrack_test/eut_box_grill.pmd"
+}
+}

@@ -1,0 +1,97 @@
+SiiNunit
+{
+# EUTrack, test etapu 0. Konfiguracja u dealera MAN (katalog marki z przykładu SCS).
+# Każde akcesorium to osobna jednostka anonimowa (nazwa z kropką na początku).
+vehicle : .eutbox.tdealer
+{
+	accessories[]: .eutbox.dlr.data
+	accessories[]: .eutbox.dlr.chassis
+	accessories[]: .eutbox.dlr.cabin
+	accessories[]: .eutbox.dlr.interior
+	accessories[]: .eutbox.dlr.engine
+	accessories[]: .eutbox.dlr.transmission
+	accessories[]: .eutbox.dlr.head_light
+	accessories[]: .eutbox.dlr.paint_job
+	accessories[]: .eutbox.dlr.ftire
+	accessories[]: .eutbox.dlr.fdisc
+	accessories[]: .eutbox.dlr.fhub
+	accessories[]: .eutbox.dlr.fnuts
+	accessories[]: .eutbox.dlr.rtire
+	accessories[]: .eutbox.dlr.rdisc
+	accessories[]: .eutbox.dlr.rhub
+	accessories[]: .eutbox.dlr.rnuts
+}
+
+vehicle_accessory : .eutbox.dlr.data
+{
+	data_path: "/def/vehicle/truck/eutrack.box/data.sii"
+}
+vehicle_accessory : .eutbox.dlr.chassis
+{
+	data_path: "/def/vehicle/truck/eutrack.box/chassis/4x2.sii"
+}
+vehicle_accessory : .eutbox.dlr.cabin
+{
+	data_path: "/def/vehicle/truck/eutrack.box/cabin/box.sii"
+}
+vehicle_accessory : .eutbox.dlr.interior
+{
+	data_path: "/def/vehicle/truck/eutrack.box/interior/empty.sii"
+}
+vehicle_accessory : .eutbox.dlr.engine
+{
+	data_path: "/def/vehicle/truck/eutrack.box/engine/test.sii"
+}
+vehicle_accessory : .eutbox.dlr.transmission
+{
+	data_path: "/def/vehicle/truck/eutrack.box/transmission/test.sii"
+}
+vehicle_accessory : .eutbox.dlr.head_light
+{
+	data_path: "/def/vehicle/truck/eutrack.box/head_light/std.sii"
+}
+vehicle_paint_job_accessory : .eutbox.dlr.paint_job
+{
+	data_path: "/def/vehicle/truck/eutrack.box/paint_job/default.sii"
+}
+vehicle_wheel_accessory : .eutbox.dlr.ftire
+{
+	offset: 0
+	data_path: "/def/vehicle/f_tire/eutbox.sii"
+}
+vehicle_wheel_accessory : .eutbox.dlr.fdisc
+{
+	offset: 0
+	data_path: "/def/vehicle/f_disc/eutbox.sii"
+}
+vehicle_wheel_accessory : .eutbox.dlr.fhub
+{
+	offset: 0
+	data_path: "/def/vehicle/f_hub/eutbox.sii"
+}
+vehicle_wheel_accessory : .eutbox.dlr.fnuts
+{
+	offset: 0
+	data_path: "/def/vehicle/f_nuts/eutbox.sii"
+}
+vehicle_wheel_accessory : .eutbox.dlr.rtire
+{
+	offset: 0
+	data_path: "/def/vehicle/r_tire/eutbox.sii"
+}
+vehicle_wheel_accessory : .eutbox.dlr.rdisc
+{
+	offset: 0
+	data_path: "/def/vehicle/r_disc/eutbox.sii"
+}
+vehicle_wheel_accessory : .eutbox.dlr.rhub
+{
+	offset: 0
+	data_path: "/def/vehicle/r_hub/eutbox.sii"
+}
+vehicle_wheel_accessory : .eutbox.dlr.rnuts
+{
+	offset: 0
+	data_path: "/def/vehicle/r_nuts/eutbox.sii"
+}
+}

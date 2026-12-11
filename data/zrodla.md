@@ -61,3 +61,13 @@ Pochodzenie zdjęć nie zostało ustalone, więc służą wyłącznie do ogląda
 - dwa zdjęcia wnętrza: tablica z okrągłymi wskaźnikami, siatka na szybach; odmiany kabiny nie da się z nich ustalić.
 
 Zdjęcia pokazują więc dwie różne generacje kabiny. **Decyzja z 11.12.2026: wersja 1.0 odtwarza kabinę 678** (więcej zdjęć, prostszy przód, egzemplarz dostępny w Starachowicach).
+
+## F. Źródła formatu plików moda (nie danych pojazdu)
+
+Sprawdzone 11.12.2026. Z tych źródeł bierzemy wyłącznie wiedzę o formacie (nazwy klas, atrybutów i katalogów); definicje w `mod/` są napisane samodzielnie, bez kopiowania plików ani fragmentów.
+
+| Źródło | Podstawa użycia | Co z niego wynika |
+|---|---|---|
+| Dokumentacja modowania SCS, `modding.scssoft.com/wiki` (strony wymienione w `docs/definicje.md`) | oficjalna dokumentacja udostępniona przez SCS dla twórców modów | układ katalogów ciężarówki, klasy jednostek i atrybuty, manifest i ikona moda, zmiany między wersjami gry |
+| Samouczek SCS „Truck accessory" (`Tutorials/Beginners/Truck_accessory`) | jw. | układ paczki z akcesorium (test etapu 0) |
+| `sample_truck_base` i `sample_base` z SCS Blender Tools | oficjalny przykład dla modderów, tylko do czytania | wzorzec formatu: nazwy lokatorów kół, układ wariantów podwozie/kabina, struktura modelu koła |

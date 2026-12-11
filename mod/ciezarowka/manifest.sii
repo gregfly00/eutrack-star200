@@ -1,0 +1,13 @@
+SiiNunit
+{
+# Paczka testowa etapu 0 projektu EUTrack: najprostsza ciężarówka-pudełko.
+mod_package : .eutrack_box
+{
+	package_version: "0.0.1-test"
+	display_name: "EUTrack test 0: pudelko (best-effort)"
+	author: "EUTrack"
+	category[]: "truck"
+	icon: "mod_icon.jpg"
+	description_file: "mod_description.txt"
+}
+}

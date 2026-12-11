@@ -1,0 +1,26 @@
+SiiNunit
+{
+# EUTrack, test etapu 0. Podwozie 4x2: wariant "chassis" wspólnego modelu.
+# Masy i skoki zawieszenia to wartości testowe, nie dane Stara.
+accessory_chassis_data : 4x2.eutrack.box.chassis
+{
+	name: "4x2"
+	price: 10000
+	unlock: 0
+	icon: "chassis_man_tgx_4x2"
+	model: "/vehicle/truck/eutrack_box/truck.pmd"
+	collision: "/vehicle/truck/eutrack_box/truck.pmc"
+	variant: chassis
+	look: default
+
+	tank_size: 150
+
+	# osie od przodu: przednia skrętna, tylna napędzana
+	residual_travel[]: 0.10
+	residual_travel[]: 0.10
+	powered_axle[]: false
+	powered_axle[]: true
+	kerb_weight[]: 2600
+	kerb_weight[]: 2200
+}
+}

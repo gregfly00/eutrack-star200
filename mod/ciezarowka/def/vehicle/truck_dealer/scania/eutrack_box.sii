@@ -1,0 +1,97 @@
+SiiNunit
+{
+# EUTrack, test etapu 0. Ta sama konfiguracja u dealera scania, żeby test nie zależał od jednego odkrytego salonu (nazwa katalogu marki nie sprawdzona w plikach gry).
+# Każde akcesorium to osobna jednostka anonimowa (nazwa z kropką na początku).
+vehicle : .eutbox.t_sca
+{
+	accessories[]: .eutbox.d_sca.data
+	accessories[]: .eutbox.d_sca.chassis
+	accessories[]: .eutbox.d_sca.cabin
+	accessories[]: .eutbox.d_sca.interior
+	accessories[]: .eutbox.d_sca.engine
+	accessories[]: .eutbox.d_sca.transmission
+	accessories[]: .eutbox.d_sca.head_light
+	accessories[]: .eutbox.d_sca.paint_job
+	accessories[]: .eutbox.d_sca.ftire
+	accessories[]: .eutbox.d_sca.fdisc
+	accessories[]: .eutbox.d_sca.fhub
+	accessories[]: .eutbox.d_sca.fnuts
+	accessories[]: .eutbox.d_sca.rtire
+	accessories[]: .eutbox.d_sca.rdisc
+	accessories[]: .eutbox.d_sca.rhub
+	accessories[]: .eutbox.d_sca.rnuts
+}
+
+vehicle_accessory : .eutbox.d_sca.data
+{
+	data_path: "/def/vehicle/truck/eutrack.box/data.sii"
+}
+vehicle_accessory : .eutbox.d_sca.chassis
+{
+	data_path: "/def/vehicle/truck/eutrack.box/chassis/4x2.sii"
+}
+vehicle_accessory : .eutbox.d_sca.cabin
+{
+	data_path: "/def/vehicle/truck/eutrack.box/cabin/box.sii"
+}
+vehicle_accessory : .eutbox.d_sca.interior
+{
+	data_path: "/def/vehicle/truck/eutrack.box/interior/empty.sii"
+}
+vehicle_accessory : .eutbox.d_sca.engine
+{
+	data_path: "/def/vehicle/truck/eutrack.box/engine/test.sii"
+}
+vehicle_accessory : .eutbox.d_sca.transmission
+{
+	data_path: "/def/vehicle/truck/eutrack.box/transmission/test.sii"
+}
+vehicle_accessory : .eutbox.d_sca.head_light
+{
+	data_path: "/def/vehicle/truck/eutrack.box/head_light/std.sii"
+}
+vehicle_paint_job_accessory : .eutbox.d_sca.paint_job
+{
+	data_path: "/def/vehicle/truck/eutrack.box/paint_job/default.sii"
+}
+vehicle_wheel_accessory : .eutbox.d_sca.ftire
+{
+	offset: 0
+	data_path: "/def/vehicle/f_tire/eutbox.sii"
+}
+vehicle_wheel_accessory : .eutbox.d_sca.fdisc
+{
+	offset: 0
+	data_path: "/def/vehicle/f_disc/eutbox.sii"
+}
+vehicle_wheel_accessory : .eutbox.d_sca.fhub
+{
+	offset: 0
+	data_path: "/def/vehicle/f_hub/eutbox.sii"
+}
+vehicle_wheel_accessory : .eutbox.d_sca.fnuts
+{
+	offset: 0
+	data_path: "/def/vehicle/f_nuts/eutbox.sii"
+}
+vehicle_wheel_accessory : .eutbox.d_sca.rtire
+{
+	offset: 0
+	data_path: "/def/vehicle/r_tire/eutbox.sii"
+}
+vehicle_wheel_accessory : .eutbox.d_sca.rdisc
+{
+	offset: 0
+	data_path: "/def/vehicle/r_disc/eutbox.sii"
+}
+vehicle_wheel_accessory : .eutbox.d_sca.rhub
+{
+	offset: 0
+	data_path: "/def/vehicle/r_hub/eutbox.sii"
+}
+vehicle_wheel_accessory : .eutbox.d_sca.rnuts
+{
+	offset: 0
+	data_path: "/def/vehicle/r_nuts/eutbox.sii"
+}
+}

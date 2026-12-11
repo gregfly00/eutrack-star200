@@ -1,0 +1,97 @@
+SiiNunit
+{
+# EUTrack, test etapu 0. Ta sama konfiguracja u dealera mercedes, żeby test nie zależał od jednego odkrytego salonu (nazwa katalogu marki nie sprawdzona w plikach gry).
+# Każde akcesorium to osobna jednostka anonimowa (nazwa z kropką na początku).
+vehicle : .eutbox.t_mer
+{
+	accessories[]: .eutbox.d_mer.data
+	accessories[]: .eutbox.d_mer.chassis
+	accessories[]: .eutbox.d_mer.cabin
+	accessories[]: .eutbox.d_mer.interior
+	accessories[]: .eutbox.d_mer.engine
+	accessories[]: .eutbox.d_mer.transmission
+	accessories[]: .eutbox.d_mer.head_light
+	accessories[]: .eutbox.d_mer.paint_job
+	accessories[]: .eutbox.d_mer.ftire
+	accessories[]: .eutbox.d_mer.fdisc
+	accessories[]: .eutbox.d_mer.fhub
+	accessories[]: .eutbox.d_mer.fnuts
+	accessories[]: .eutbox.d_mer.rtire
+	accessories[]: .eutbox.d_mer.rdisc
+	accessories[]: .eutbox.d_mer.rhub
+	accessories[]: .eutbox.d_mer.rnuts
+}
+
+vehicle_accessory : .eutbox.d_mer.data
+{
+	data_path: "/def/vehicle/truck/eutrack.box/data.sii"
+}
+vehicle_accessory : .eutbox.d_mer.chassis
+{
+	data_path: "/def/vehicle/truck/eutrack.box/chassis/4x2.sii"
+}
+vehicle_accessory : .eutbox.d_mer.cabin
+{
+	data_path: "/def/vehicle/truck/eutrack.box/cabin/box.sii"
+}
+vehicle_accessory : .eutbox.d_mer.interior
+{
+	data_path: "/def/vehicle/truck/eutrack.box/interior/empty.sii"
+}
+vehicle_accessory : .eutbox.d_mer.engine
+{
+	data_path: "/def/vehicle/truck/eutrack.box/engine/test.sii"
+}
+vehicle_accessory : .eutbox.d_mer.transmission
+{
+	data_path: "/def/vehicle/truck/eutrack.box/transmission/test.sii"
+}
+vehicle_accessory : .eutbox.d_mer.head_light
+{
+	data_path: "/def/vehicle/truck/eutrack.box/head_light/std.sii"
+}
+vehicle_paint_job_accessory : .eutbox.d_mer.paint_job
+{
+	data_path: "/def/vehicle/truck/eutrack.box/paint_job/default.sii"
+}
+vehicle_wheel_accessory : .eutbox.d_mer.ftire
+{
+	offset: 0
+	data_path: "/def/vehicle/f_tire/eutbox.sii"
+}
+vehicle_wheel_accessory : .eutbox.d_mer.fdisc
+{
+	offset: 0
+	data_path: "/def/vehicle/f_disc/eutbox.sii"
+}
+vehicle_wheel_accessory : .eutbox.d_mer.fhub
+{
+	offset: 0
+	data_path: "/def/vehicle/f_hub/eutbox.sii"
+}
+vehicle_wheel_accessory : .eutbox.d_mer.fnuts
+{
+	offset: 0
+	data_path: "/def/vehicle/f_nuts/eutbox.sii"
+}
+vehicle_wheel_accessory : .eutbox.d_mer.rtire
+{
+	offset: 0
+	data_path: "/def/vehicle/r_tire/eutbox.sii"
+}
+vehicle_wheel_accessory : .eutbox.d_mer.rdisc
+{
+	offset: 0
+	data_path: "/def/vehicle/r_disc/eutbox.sii"
+}
+vehicle_wheel_accessory : .eutbox.d_mer.rhub
+{
+	offset: 0
+	data_path: "/def/vehicle/r_hub/eutbox.sii"
+}
+vehicle_wheel_accessory : .eutbox.d_mer.rnuts
+{
+	offset: 0
+	data_path: "/def/vehicle/r_nuts/eutbox.sii"
+}
+}

@@ -1,0 +1,19 @@
+SiiNunit
+{
+# EUTrack, test etapu 0. Reflektory: najmniejszy zestaw parametrów.
+# Klasa jednostki wzięta z przykładu SCS (brak strony w dokumentacji);
+# model nie ma lokatorów świateł, więc świecić nie będzie nic widocznego.
+accessory_head_lights_data : std.eutrack.box.head_lights
+{
+	name: "Standard"
+	price: 100
+	unlock: 0
+	icon: "lamp_standard_01"
+	low_beam_color: (2.5, 2.4, 1.8)
+	low_beam_range: 80.0
+	low_beam_angle: 75.0
+	hi_beam_color: (5.0, 4.8, 3.6)
+	hi_beam_range: 200.0
+	hi_beam_angle: 65.0
+}
+}
