@@ -1,0 +1,79 @@
+# Struktura działającego moda ciężarówki (wzorzec formatu)
+
+Stan na 11.12.2026. Źródło: mod ciężarówki dostarczony przez użytkownika jako przykład paczki, którą jego gra wczytuje (wpis `WZORZEC_MOD` w `data/zrodla.md`). Pliki w paczce mają daty z grudnia 2026, więc odpowiada aktualnej grze.
+
+**Zasada korzystania:** z moda odczytujemy wyłącznie fakty o formacie gry: układ katalogów, klasy jednostek, nazwy atrybutów i ścieżki zasobów gry, na które wskazuje. Nie kopiujemy plików, fragmentów definicji, wartości liczbowych, modeli, tekstur ani dźwięków. Mod nie trafia do repozytorium. Definicje piszemy sami, z własnymi wartościami.
+
+Ten plik uzupełnia `docs/definicje.md`. Tam, gdzie się różnią, obowiązuje ten plik, bo opisuje paczkę działającą dziś, a nie przykład SCS z dawnych wersji.
+
+## 1. Paczka
+
+- Archiwum ZIP: kompresja deflate, bez wpisów katalogów, bez pól dodatkowych, system utworzenia 0 (DOS), atrybuty zewnętrzne 0, zwykłe daty plików. Nasze paczki z etapu 0 miały system 3 (Unix), atrybuty `0x1a40000` i datę 1980-01-01. Nie wiemy, czy to grze przeszkadza; ujednolicamy na wszelki wypadek.
+- W korzeniu: `manifest.sii`, opis `.txt`, ikona `.jpg`. Manifest jak u nas (`mod_package` z nazwą anonimową, `category[]`, `icon`, `description_file`), bez `compatible_versions`.
+- Zawartość leży w katalogu `base/`, a dodatki zależne od DLC w katalogach `dlc_<nazwa>/`. Według wiki SCS (Mod manager) ten układ działa od 1.48; układ płaski, bez `base/`, też jest poprawny.
+
+## 2. Katalogi definicji
+
+```
+def/camera/camera_storage.<id_moda>.sii        własna kamera wnętrza (dołącza plik z units/)
+def/camera/units/<plik>.sui
+def/vehicle/truck/<marka>.<model>/data.sii
+def/vehicle/truck/<marka>.<model>/{chassis,cabin,interior,engine,transmission,head_light,paint_job,accessory,badge}/
+def/vehicle/truck/<marka>.<model>/lamp_setup.sii
+def/vehicle/truck_dealer/<marka>/<plik>.sii     katalog WŁASNEJ marki, nie marki z gry
+def/vehicle/truck_desktop/<plik>.sii
+def/vehicle/truck_company/<plik>.sii            ciężarówki dla zatrudnionych kierowców (opcjonalne)
+locale/<język>/local_module.<id_moda>.sii       tłumaczenia kluczy @@...@@ (opcjonalne)
+```
+
+Nazwa ciężarówki ma dwa człony: `vehicle.<marka>.<model>`, katalog `<marka>.<model>`. Katalog dealera nazywa się tak jak marka. W etapie 0 wpisaliśmy ciężarówkę do katalogów siedmiu marek z gry; wzorzec tego nie robi.
+
+## 3. Różnice wobec naszych definicji z etapu 0
+
+| Miejsce | Wzorzec | Etap 0 (według przykładu SCS) | Wniosek |
+|---|---|---|---|
+| Kabina | `detail_model` i własny `collision`; osobny plik modelu kabiny | `model`, wspólny plik z podwoziem | zmienić na `detail_model`, rozdzielić modele |
+| Podwozie | własny plik modelu i kolizji; `lamp_setup`; cień (`extended_shadow_*`, `ui_shadow`); `defaults[]`; dźwięki | wspólny plik, bez lamp i dźwięków | osobny model; dodać `lamp_setup` i dźwięki |
+| Wnętrze | `model`, `collision`, `animated_model`, `look`, `variant`, animacje, dźwięki, szyby (`glass_panes[]`), fotel, `suitable_for[]` | sama nazwa i cena, bez modelu | wnętrze musi mieć model |
+| Dźwięk | `sounds[]: "nazwa|ścieżka.soundref"` w podwoziu, kabinie, silniku, skrzyni i wnętrzu | brak | dodać, wskazując zasoby gry |
+| Reflektory | jednostka `<nazwa>.<marka>.<model>.head_light` | końcówka `.head_lights` | poprawić końcówkę |
+| Koła | definicje kół z gry (`/def/vehicle/f_tire/1.sii` itd.) | własne definicje i modele kół | w paczce testowej użyć kół z gry |
+| Kamera wnętrza | własna jednostka `vehicle_interior_camera` | nazwa kamery z gry, niesprawdzona | zdefiniować własną |
+| Dealer | katalog własnej marki | katalogi marek z gry | dodać katalog własnej marki |
+| Silnik | krzywa momentu (`torque_curve[]`), zakresy obrotów (`rpm_range_*`), hamulec silnikowy | tylko moment i obroty graniczne | uzupełnić |
+
+Zgodne z naszymi: format plików binarnych (PMG `0x15`, PMD 4, PMC 6, PMA 5, TOBJ), format materiałów (`effect : "eut2.….rfx"`), katalog `automat/`, postać definicji akcesorium (`accessory_addon_data : <nazwa>.<marka>.<model>.f_grill`, `exterior_model`), układ pliku dealera (`vehicle` z listą `accessories[]`, jednostki `vehicle_accessory`, `vehicle_paint_job_accessory`, `vehicle_wheel_accessory` z `offset`).
+
+## 4. Atrybuty według klas
+
+- **`accessory_truck_data`**: `info[]`, kamery (`behind_camera`, `interior_camera`, `interior_camera_oculus`, `bumper_camera`, `window_camera`, `cabin_camera`, `wheel_camera`, `top_camera`, `tv_camera`, `wander_camera`, `debug_camera`), `fallback[]` (postać `"typ|plik.sii"`, dla akcesoriów `"accessory|<slot>/<plik>.sii"`), `require[]`.
+- **`accessory_cabin_data`**: `name`, `price`, `unlock`, `detail_model`, `collision`, `variant`, `look`, `icon`, opcjonalnie wycieraczki (`wiper_model`, `wiper_anim`), szyby (`windows_model`, `left_window_anim`, `right_window_anim`), `defaults[]`, `sounds[]`.
+- **`accessory_chassis_data`**: `name`, `price`, `unlock`, `info[]`, `model`, `collision`, `residual_travel[]`, `icon`, `tank_size`, `variant`, `look`, `powered_axle[]`, `kerb_weight[]`, `lamp_setup`, `defaults[]`, `sounds[]`, cień.
+- **`accessory_interior_data`**: `name`, `price`, `unlock`, `icon`, `model`, `collision`, `animated_model`, `look`, `variant`, animacje (`wiper_anim`, `speedometer_anim` z `_min`/`_max`, `tachometer_anim`, `blinker_anim` i inne), `sounds[]`, `dashboard_path`, `glass_panes[]`, `ext_model`, granice fotela (`seat_left_limit`, `seat_right_limit`, `seat_up_limit`, `seat_down_limit`, `seat_front_limit`, `seat_back_limit`), `suitable_for[]`.
+- **`glass_pane_data`**: `locator`, `depth_texture`, `mask_texture`, `size`, `edge_angle`, `wipers[]` (jednostki `wiper_data`: `center_bone`, `length`).
+- **`accessory_engine_data`**: `name`, `price`, `unlock`, `info[]`, `icon`, `torque`, `volume`, `torque_curve[]`, `rpm_idle`, `rpm_limit`, `rpm_limit_neutral`, `rpm_range_low_gear`, `rpm_range_high_gear`, `rpm_range_power`, `rpm_range_engine_brake`, `engine_brake`, `engine_brake_downshift`, `engine_brake_positions`, `consumption_coef`, `adblue_consumption`, `no_adblue_power_limit`, `sounds[]`.
+- **`accessory_transmission_data`**: `name`, `price`, `unlock`, `icon`, `transmission_names` (jednostka `transmission_names`), `shift_time`, `differential_ratio`, `ratios_reverse[]`, `ratios_forward[]`, `sounds[]`.
+- **`accessory_head_lights_data`**: `name`, `price`, `unlock`, `part_type`, `reflectors_offset`, `reflectors_distance`, dla każdej wiązki (`low_beam`, `hi_beam`, `front_beam`, `roof_beam`, `front_roof_beam`) zestaw `_left_rot`, `_right_rot`, `_color`, `_color_specular`, `_color_ambient`, `_bias`, `_range`, `_angle`, `_aspect` oraz `_refracted_*`.
+- **`accessory_paint_job_data`**: `name`, `price`, `unlock`, `base_color`, `airbrush`, `flipflake`, `flake_*`, `flip_color`, `*_locked`.
+- **`vehicle_lamp_setup`** z `vehicle_lamp_wire_composite`: kolory (`color_front_positional`, `color_rear_positional`, `color_side_positional`, `color_low_beam`, `color_high_beam`, `color_front_turn_signal`, `color_rear_turn_signal`, `color_brake`, `color_reverse`, `color_daytime_running`), `wire_composites[]`, kanały `channel_r_wire` … `channel_a_wire`.
+- **`vehicle_interior_camera`**: `mouse_right_limit`, `mouse_left_limit`, `mouse_up_limit`, `mouse_down_limit`, `camera_fov`, `near_plane`, `far_plane`, `mouse_sensitivity`, `head_offset`, `mouse_up_down_default`, opcjonalnie `shake_anim*` i `azimuth_overrides[]` (jednostki `camera_azimuth_range`).
+- **`localization_db`**: pary `key[]` / `val[]`. Nazwa w przeglądarce ciężarówek: klucz `truck_browser_brand_<nazwa pliku z truck_desktop>`.
+
+## 5. Zasoby gry, na które wskazuje wzorzec
+
+Istnieją w grze, skoro działający mod się do nich odwołuje. Wolno je wskazywać, bez kopiowania.
+
+- Koła: `/def/vehicle/f_tire/1.sii`, `/def/vehicle/f_disc/front_disc_01_matt_gray.sii`, `/def/vehicle/f_hub/front_hub_01.sii`, `/def/vehicle/f_nuts/front_nuts_01_steel.sii`, `/def/vehicle/r_tire/1.sii`, `/def/vehicle/r_disc/rear_disc_01_matt_gray.sii`, `/def/vehicle/r_hub/rear_hub_01.sii`, `/def/vehicle/r_nuts/rear_nuts_01_steel.sii`.
+- Kamery: `camera.behind.basic`, `camera.bumper.basic`, `camera.window.basic`, `camera.cabin.basic`, `camera.wheel.basic`, `camera.top.basic`, `camera.tv.basic`, `camera.wander`, `camera.debug`.
+- Dźwięki `/sound/truck/default/`: `noise_aero`, `noise_rain`, `interior_noise`, `interior_weigh_green`, `interior_weigh_red`, `interior_window_click`, `interior_window_move`, `effects_air_cutoff`, `effects_air_gear`, `effects_gear_grind`, `effects_gear_wrong`, `effects_hook_attach`, `effects_hook_detach`, `effects_trailer_cables` (wszystkie z rozszerzeniem `.soundref`).
+- Klakson: `/def/vehicle/truck/daf.xf_euro6/cabin/sound_horn.soundref`.
+- Ikona skrzyni biegów: `transmission_generic`.
+
+Nazwy dźwięków w `sounds[]`: podwozie `air_brake`, `air_cutoff`, `reverse`, `lift_axle`, `hook_attach`, `hook_detach`, `trailer_cables`; kabina `horn`, `aero_noise`, `rain_noise`; silnik `engine`, `exhaust`, `start_bad`, `turbo`, `remote`; skrzynia `retarder`, `air_gear`, `gear_grind`, `gear_wrong`; wnętrze `noise`, `blinker_on`, `blinker_off`, `air_warning`, `stick_*`, `weigh_green`, `weigh_red`, `window_click`, `window_move`, `wipers_up`, `wipers_down`. Wartość `""` albo `"-"` oznacza brak dźwięku. Plik `.soundref` to jeden wiersz `source="<plik.bank>#<zdarzenie>"`.
+
+## 6. Czego wzorzec nie rozstrzyga
+
+- Które z różnic w punkcie 3 naprawdę blokowały wczytanie paczek etapu 0. To pokaże dopiero `game.log.txt`.
+- Dźwięki silnika: wzorzec ma własne banki dźwięków. Ścieżek dźwięków silnika z gry nie znamy (będą w definicjach z gry, GRE-214).
+- Nazwy lokatorów i części w plikach modeli (zapisane binarnie, nie czytaliśmy ich).
+- Które atrybuty wnętrza są obowiązkowe, a które opcjonalne.
