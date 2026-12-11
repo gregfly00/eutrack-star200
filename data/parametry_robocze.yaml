@@ -1,0 +1,196 @@
+# STAR 200 — parametry robocze modelu blokowego (etap 2, GRE-184..186)
+# Stan na 2026-12-11.
+#
+# Wymiary, których potrzebuje geometria, a których data/spec.yaml jeszcze nie ma.
+# Wszystkie mają status `szacunek` i są TYMCZASOWE: dobrane tak, żeby bryła miała
+# sensowne proporcje, bez pomiaru i bez źródła. Nie są danymi o pojeździe i nie
+# należy ich przepisywać do spec.yaml jako faktów.
+#
+# Zastępowanie pomiarem: wystarczy dopisać do spec.yaml (w dowolnej sekcji) klucz
+# o tej samej nazwie z polem `wartosc`. Czytnik (src/star/parametry.py) zawsze
+# bierze najpierw wartość ze spec.yaml, więc wpis tutaj przestaje działać bez
+# zmian w kodzie. Gdy w spec.yaml klucz ma inną nazwę, można tu dopisać
+# `spec: <pełna.ścieżka.w.spec>`. Można też po prostu usunąć wpis stąd.
+#
+# Jednostki: milimetry, chyba że nazwa mówi inaczej (_deg = stopnie,
+# liczba_ = sztuki). Listy: [szerokość, wysokość] albo jak w opisie.
+#
+# Wartości oznaczone "wizualny" dotyczą tylko wyglądu bryły blokowej
+# (grubości blach, szczeliny) i nie odpowiadają żadnemu wymiarowi do zmierzenia.
+
+kabina:
+  zaokraglenie_krawedzi_dachu_mm:
+    wartosc: 40
+    status: szacunek
+    uwagi: "ścięcie krawędzi dachu zamiast zaokrąglenia; wybrane tak, żeby górna krawędź drzwi (szyba + ramka) mieściła się na płaskim boku. Dla porównania: przednia krawędź dachu 2300 wobec dachu 2330 (przod_kabiny_678)"
+  pochylenie_szyby_przedniej_deg:
+    wartosc: 8
+    status: szacunek
+    uwagi: "odchylenie czoła kabiny od pionu powyżej dolnej krawędzi szyby czołowej (przod_kabiny_678.wysokosci_h.szyba_czolowa); bez pomiaru, do sprawdzenia na zdjęciu z boku"
+  szerokosc_slupka_a_mm:
+    wartosc: 90
+    status: szacunek
+    uwagi: "odstęp szyby czołowej od krawędzi płaskiej części przodu (1620 w spec.yaml); szerokości szyby pomiar przodu nie podaje"
+  szerokosc_slupka_srodkowego_mm:
+    wartosc: 0
+    status: szacunek
+    uwagi: "0 = jedna tafla. Na obu zdjęciach przodu kabiny 678 (FOTO_PRZOD_678) szyba czołowa jest jednoczęściowa, bez słupka środkowego (przegląd GRE-190, 11.12.2026)"
+  ramka_szyby_drzwi_mm:
+    wartosc: 40
+    status: szacunek
+    uwagi: "pas blachy drzwi wokół szyby bocznej; wyznacza też górną krawędź drzwi (szyba + ramka)"
+  szczelina_drzwi_mm:
+    wartosc: 8
+    status: szacunek
+    uwagi: "wizualny: szczelina między drzwiami a otworem"
+  tylna_szyba_szerokosc_mm:
+    wartosc: 800
+    status: szacunek
+    uwagi: "założenie, że w tylnej ścianie jest okno; wymiary na oko"
+  tylna_szyba_wysokosc_mm:
+    wartosc: 350
+    status: szacunek
+    uwagi: "jak wyżej"
+  tylna_szyba_dolna_krawedz_mm:
+    wartosc: 1750
+    status: szacunek
+    uwagi: "jak wyżej; mniej więcej na wysokości dolnej krawędzi szyb bocznych"
+  podloga_kabiny_mm:
+    wartosc: 1050
+    status: szacunek
+    uwagi: "wysokość podłogi kabiny nad jezdnią; przyjęta tuż nad szczytem nadkola (1045 ze zdjęcia)"
+  luz_nadkola_boczny_mm:
+    wartosc: 40
+    status: szacunek
+    uwagi: "odstęp wewnętrznej ścianki nadkola od opony"
+  grubosc_scian_bryly_mm:
+    wartosc: 30
+    status: szacunek
+    uwagi: "wizualny: grubość ścian powłoki kabiny, drzwi i nadkoli w modelu blokowym"
+
+rama:
+  rozstaw_podluznic_mm:
+    wartosc: 860
+    status: szacunek
+    uwagi: "zewnętrzny rozstaw podłużnic ramy; typowy dla ciężarówek tej klasy, bez pomiaru"
+  wysokosc_przekroju_ramy_mm:
+    wartosc: 200
+    status: szacunek
+    uwagi: "wysokość ceownika podłużnicy; bez pomiaru"
+  szerokosc_polki_ramy_mm:
+    wartosc: 70
+    status: szacunek
+    uwagi: "szerokość półki ceownika; używana też jako szerokość poprzeczek i podłużnic skrzyni"
+  grubosc_scianki_ramy_mm:
+    wartosc: 8
+    status: szacunek
+    uwagi: "grubość blachy ceownika"
+  gora_ramy_mm:
+    wartosc: 1000
+    status: szacunek
+    uwagi: "wysokość górnej półki ramy nad jezdnią (bez ładunku). Wyliczone z założeń: oś na 480, pochwa mostu i resor ok. 320 mm do spodu ramy, rama 200 mm. Uwaga: spec.yaml ma klucz wysokosc_ramy (brak) o nieokreślonym znaczeniu, więc go nie podpinamy"
+  cofniecie_konca_ramy_mm:
+    wartosc: 100
+    status: szacunek
+    uwagi: "o ile rama kończy się przed końcem skrzyni"
+  liczba_poprzeczek_ramy:
+    wartosc: 6
+    status: szacunek
+    uwagi: "liczba poprzeczek ramy, rozłożonych równo"
+  przekroj_osi_przedniej_mm:
+    wartosc: [90, 100]
+    status: szacunek
+    uwagi: "belka osi przedniej jako prostopadłościan: [wymiar wzdłuż pojazdu, wysokość]"
+  srednica_pochwy_mostu_mm:
+    wartosc: 150
+    status: szacunek
+    uwagi: "pochwa mostu jako walec"
+  srednica_obudowy_przekladni_glownej_mm:
+    wartosc: 380
+    status: szacunek
+    uwagi: "obudowa przekładni głównej jako walec wzdłuż pojazdu"
+  grubosc_pakietu_resoru_mm:
+    wartosc: 90
+    status: szacunek
+    uwagi: "pakiet piór resoru jako prostopadłościan"
+  szerokosc_resoru_mm:
+    wartosc: 80
+    status: szacunek
+    uwagi: "szerokość piór; resor leży pod środkiem podłużnicy"
+  dlugosc_resoru_przedniego_mm:
+    wartosc: 1400
+    status: szacunek
+    uwagi: "bez pomiaru"
+  dlugosc_resoru_tylnego_mm:
+    wartosc: 1500
+    status: szacunek
+    uwagi: "bez pomiaru"
+  zachodzenie_zderzaka_pod_kabine_mm:
+    wartosc: 50
+    status: szacunek
+    uwagi: "wizualny: o ile bryła zderzaka sięga za płaszczyznę przedniej ściany kabiny (przód zderzaka i ściana przednia są w spec.yaml)"
+  szerokosc_plaskiej_czesci_zderzaka_mm:
+    wartosc: 1960
+    status: szacunek
+    spec: przod_kabiny_678.elementy.zderzak.plaska_czesc_szerokosc
+    uwagi: "wartość z przod_kabiny_678.elementy.zderzak; wpis tam nie ma pola `wartosc`, dlatego czytnik sięga do niego przez `spec:` (ta liczba to tylko zapas, gdyby ścieżka znikła). Końce zderzaka skośne, do szerokości kabiny"
+  odstep_zbiornika_od_ramy_mm:
+    wartosc: 20
+    status: szacunek
+    uwagi: "zbiornik przy zewnętrznej ścianie lewej podłużnicy"
+  glebokosc_zbiornika_paliwa_mm:
+    wartosc: 420
+    status: szacunek
+    uwagi: "wymiar poprzeczny zbiornika; z uwagi w spec.yaml (szacunki_ze_zdjecia.wysokosci_mm.zbiornik_paliwa: 'przy głębokości ok. 420 daje ok. 150 l')"
+
+skrzynia:
+  grubosc_burty_mm:
+    wartosc: 25
+    status: szacunek
+    uwagi: "burta przednia i tylna; z różnicy koniec_skrzyni - przod_skrzyni (4550) i długości wewnętrznej 4500. Burty boczne mają grubość z różnicy szerokości całkowitej 2350 i wewnętrznej 2200"
+  grubosc_podlogi_skrzyni_mm:
+    wartosc: 40
+    status: szacunek
+    uwagi: "deski podłogi; pod nimi poprzeczki do spodu skrzyni (spod_skrzyni ze zdjęcia)"
+  liczba_poprzeczek_skrzyni:
+    wartosc: 8
+    status: szacunek
+    uwagi: "poprzeczki pod podłogą, rozłożone równo"
+
+kola:
+  srednica_osadzenia_obreczy_mm:
+    wartosc: 508
+    status: szacunek
+    uwagi: "20 cali z oznaczeń 8,25-20 i 6,5-20 (spec.yaml: kola.ogumienie, kola.obrecze); przeliczenie, nie pomiar"
+  szerokosc_obreczy_mm:
+    wartosc: 165
+    status: szacunek
+    uwagi: "6,5 cala z oznaczenia obręczy 6,5-20 (spec.yaml: kola.obrecze)"
+  zaokraglenie_barku_opony_mm:
+    wartosc: 40
+    status: szacunek
+    uwagi: "wizualny: zaokrąglenie barku opony"
+  grubosc_tarczy_kola_mm:
+    wartosc: 12
+    status: szacunek
+    uwagi: "wizualny: grubość tarczy i obręczy"
+  wysokosc_kolnierza_obreczy_mm:
+    wartosc: 20
+    status: szacunek
+    uwagi: "wizualny: kołnierz obręczy ponad osadzeniem opony"
+  odstep_kol_blizniaczych_mm:
+    wartosc: 280
+    status: szacunek
+    uwagi: "odległość środków opon w kole bliźniaczym; szerokość opony 235 + ok. 45 mm odstępu; bez pomiaru"
+  srednica_piasty_mm:
+    wartosc: 220
+    status: szacunek
+    uwagi: "piasta jako walec"
+  wysuniecie_piasty_przod_mm:
+    wartosc: 60
+    status: szacunek
+    uwagi: "o ile piasta wystaje na zewnątrz tarczy koła przedniego"
+  wysuniecie_piasty_tyl_mm:
+    wartosc: 150
+    status: szacunek
+    uwagi: "długość piasty tylnej od płaszczyzny tarcz (między oponami bliźniaczymi) na zewnątrz"

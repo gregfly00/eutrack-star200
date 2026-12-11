@@ -16,13 +16,20 @@ Paczka jest bajtowo powtarzalna: stała kolejność plików, stała data, stałe
 atrybuty, stały poziom kompresji.
 
     python -I pakuj.py <katalog_cache> <plik_listy_źródeł> <paczka.scs>
+                       [--bez-manifestu] [--zasoby-gry <prefiks> ...]
+
+--bez-manifestu: archiwum kontrolne samego modelu (cele modelowe w build.sh),
+    bez manifestu, opisu i ikony; nie jest paczką moda.
+--zasoby-gry: materiały mogą wskazywać pliki o tym prefiksie spoza paczki
+    (zasoby gry, np. /material/environment/ dla tekstur odbić); są wypisywane.
+Bez tych opcji zachowanie jest takie jak w etapie 0.
 """
 import os
 import re
 import sys
 import zipfile
 
-WYNIK = {".pim": ".pmg", ".pit": ".pmd", ".pic": ".pmc", ".tga": ".dds"}
+WYNIK = {".pim": ".pmg", ".pit": ".pmd", ".pic": ".pmc", ".tga": ".dds", ".pia": ".pma"}
 KOPIA = {".tobj", ".sii", ".sui", ".txt", ".jpg", ".mat", ".soundref", ".dat"}
 DATA = (1980, 1, 1, 0, 0, 0)
 
@@ -57,14 +64,20 @@ def materialy_automat(cache, pliki):
     return znalezione
 
 
-def tekstury_materialow(cache, pliki):
-    """Każdy .mat/.tobj z paczki może wskazywać pliki z paczki; zwraca brakujące."""
+def tekstury_materialow(cache, pliki, zasoby_gry=(), zewnetrzne=None):
+    """Każdy .mat/.tobj z paczki może wskazywać pliki z paczki; zwraca brakujące.
+
+    Odwołania z prefiksem z `zasoby_gry` nie są brakami; trafiają do `zewnetrzne`."""
     braki = []
     for p in sorted(pliki):
         sciezka = os.path.join(cache, p)
         if p.endswith(".mat"):
             for m in re.finditer(r'source\s*:\s*"([^"]+)"', open(sciezka, encoding="utf-8").read()):
                 cel = m.group(1)
+                if any(cel.startswith(z) for z in zasoby_gry):
+                    if zewnetrzne is not None:
+                        zewnetrzne.add(cel)
+                    continue
                 cel = cel.lstrip("/") if cel.startswith("/") else os.path.join(os.path.dirname(p), cel)
                 if cel not in pliki:
                     braki.append("%s -> %s" % (p, cel))
@@ -73,6 +86,9 @@ def tekstury_materialow(cache, pliki):
 
 def main():
     cache, lista, paczka = sys.argv[1:4]
+    opcje = sys.argv[4:]
+    bez_manifestu = "--bez-manifestu" in opcje
+    zasoby_gry = tuple(opcje[i + 1] for i, o in enumerate(opcje) if o == "--zasoby-gry")
     zrodla = [w.strip() for w in open(lista, encoding="utf-8") if w.strip()]
     if not zrodla:
         blad("pusta lista źródeł %s" % lista)
@@ -84,12 +100,16 @@ def main():
              if not os.path.isfile(os.path.join(cache, p)) or os.path.getsize(os.path.join(cache, p)) == 0]
     if braki:
         blad("brak oczekiwanych plików w %s:\n  %s" % (cache, "\n  ".join(braki)))
-    for wymagany in ("manifest.sii", "mod_description.txt", "mod_icon.jpg"):
-        if wymagany not in pliki:
-            blad("w paczce musi być %s" % wymagany)
-    braki = tekstury_materialow(cache, pliki)
+    if not bez_manifestu:
+        for wymagany in ("manifest.sii", "mod_description.txt", "mod_icon.jpg"):
+            if wymagany not in pliki:
+                blad("w paczce musi być %s" % wymagany)
+    zewnetrzne = set()
+    braki = tekstury_materialow(cache, pliki, zasoby_gry, zewnetrzne)
     if braki:
         blad("materiały wskazują pliki spoza paczki:\n  " + "\n  ".join(braki))
+    for z in sorted(zewnetrzne):
+        print("odwołanie do zasobu gry (nie w paczce): %s" % z)
 
     os.makedirs(os.path.dirname(os.path.abspath(paczka)), exist_ok=True)
     tymczasowa = paczka + ".tmp"

@@ -12,7 +12,8 @@ ROOT="${STAR_TOOLCHAIN:-$HOME/star-toolchain}"
 BLENDER_VERSION="5.1.2"          # ostatnia wersja zgodna z nieoficjalnym dodatkiem SCS
 ADDON_REPO="https://github.com/Michaleczeq/BlenderTools"
 ADDON_TAG="v2.4.1.9"
-CT_VERSION="2_21"                # SCS Conversion Tools dla ETS2 1.58+
+RUAMEL_VERSION="0.19.1"          # czytnik YAML, czysty Python (licencja MIT)
+CT_VERSION="2_21"               # SCS Conversion Tools dla ETS2 1.58+
 CT_URL="https://download.eurotrucksimulator2.com/conversion_tools_${CT_VERSION}.zip"
 
 mkdir -p "$ROOT"
@@ -23,6 +24,12 @@ if [ ! -x "$ROOT/venv/bin/python" ]; then
 fi
 if ! "$ROOT/venv/bin/python" -c "import bpy" >/dev/null 2>&1; then
     "$ROOT/venv/bin/pip" install -q "bpy==${BLENDER_VERSION}"
+fi
+# Czytnik YAML dla danych modelu (src/star/parametry.py): czysty Python,
+# bez rozszerzeń w C (--only-binary wymusza koło py3-none-any, --no-deps
+# pomija opcjonalne ruamel.yaml.clib).
+if ! "$ROOT/venv/bin/python" -c "import ruamel.yaml" >/dev/null 2>&1; then
+    "$ROOT/venv/bin/pip" install -q --no-deps --only-binary :all: "ruamel.yaml==${RUAMEL_VERSION}"
 fi
 
 echo "== 2/4 Dodatek SCS Blender Tools (${ADDON_TAG})"

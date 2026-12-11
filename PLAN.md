@@ -29,12 +29,14 @@ Cały tor produkcyjny działa w przestrzeni roboczej w chmurze, bez Windowsa. Te
 | SCS Conversion Tools 2.21 pod Wine 9 → pliki gry (PMG/PMD) | działa |
 | Konwersja tekstury TGA → DDS | działa |
 | Podgląd modelu: render na procesorze, 960×540 | 7–12 s na klatkę |
+| Materiały SCS ustawiane skryptem (lakier, guma, metal, szyba) | eksport i konwersja bez ostrzeżeń (11.12.2026) |
+| Części, warianty, lokatory i bryły kolizji | eksport i konwersja działają (11.12.2026) |
+| Animacja (PIS/PIA → PMA) bez interfejsu Blendera | eksport i konwersja działają na obiekcie próbnym (11.12.2026) |
 
 **Jeszcze niesprawdzone:**
 
 - czy gra wczytuje wynik (to pierwszy krok etapu 0),
-- materiały i shadery SCS ustawiane skryptem,
-- animacje (wskaźniki, kierownica) i bryły kolizji,
+- czy gra przyjmuje materiały, kolizję i animację, które przechodzą przez konwerter,
 - zgodność narzędzi 2.21 (opisanych jako „1.58+") z Twoją wersją gry.
 
 ## 3. Czyste źródła
@@ -44,6 +46,7 @@ Nic nie trafia do projektu bez wpisu w rejestrze źródeł (`data/zrodla.md`): s
 | Źródło | Status | Jak korzystamy |
 |---|---|---|
 | Blender, Wine | wolne oprogramowanie | narzędzia |
+| ruamel.yaml 0.19.1 | licencja MIT | narzędzie: czytnik danych modelu, instalowany przez `tools/setup_cloud.sh`, nie trafia do repozytorium ani do moda |
 | SCS Blender Tools (wydanie nieoficjalne) | GPL v2, plik licencji w repozytorium | narzędzie |
 | SCS Conversion Tools, dokumentacja modowania SCS | oficjalnie udostępnione przez SCS do tworzenia modów | narzędzie i opis formatów |
 | Przykładowa ciężarówka SCS (`sample_truck_base`) | oficjalny przykład dla modderów | tylko do czytania jako wzorzec układu plików; nic z niej nie kopiujemy do moda |

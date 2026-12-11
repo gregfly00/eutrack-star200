@@ -301,7 +301,7 @@ przod_kabiny_678:
     panel_dolny_z_wlotami: {wartosc: [835, 1080], uwagi: "między zderzakiem a panelem środkowym"}
     panel_srodkowy: {wartosc: [1080, 1540], uwagi: "tłoczony, szerokość równa płaskiej części przodu"}
     pas_pod_szyba: {wartosc: [1540, 1715]}
-    szyba_czolowa: {wartosc: [1750, 2245], uwagi: "zgodne z szybą boczną 1730-2235 z pomiaru bocznego"}
+    szyba_czolowa: {wartosc: [1750, 2245], uwagi: "zgodne z szybą boczną 1730-2235 z pomiaru bocznego; szyba jednoczęściowa, bez słupka środkowego; szerokość niezmierzona"}
     przednia_krawedz_dachu: {wartosc: 2300, uwagi: "wysokość odniesienia"}
   elementy:
     znak_firmowy: {x: 0, h: 1465, srednica: 110}

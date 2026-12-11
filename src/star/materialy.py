@@ -1,0 +1,159 @@
+"""Materiały modelu: cztery rodzaje SCS (lakier, guma, metal, szyba) ustawiane skryptem.
+
+Rodzaj = preset shadera z biblioteki dodatku SCS (shader_presets.txt) plus
+nasze wartości atrybutów. Wybór (GRE-187, opis w CLAUDE.md, pułapka 17):
+
+  lakier -> "truckpaint" (eut2.truckpaint), bez dodatkowych odmian (flavors).
+            Shader lakieru ciężarówek; gra nakłada na niego kolor lakieru
+            wybranego w warsztacie. Wymaga tekstury odbić - preset wskazuje
+            zasób gry /material/environment/vehicle_reflection (odwołanie,
+            nie kopia; konwerter go nie sprawdza).
+  guma   -> "dif" (eut2.dif): sama tekstura, bez odblasku z tekstury.
+            Opony, wykładzina, drewniana podłoga skrzyni (matowe).
+  metal  -> "dif.spec" (eut2.dif.spec): odblask sterowany kanałem alfa
+            tekstury; bez odbić otoczenia, więc nie potrzebuje zasobów gry.
+            Rama, osie, zbiornik, obręcze, zderzak.
+  szyba  -> "glass" (eut2.glass): przezroczystość, zabarwienie (tint) i
+            odbicia; teksturę bazową dajemy własną (preset podsuwa
+            /vehicle/truck/share/glass_ex z gry), teksturę odbić zostawiamy
+            z presetu (zasób gry, jak przy lakierze).
+
+Kolory są wyborem do podglądu i do tekstur blokowych (jednolity kolor,
+generowany skryptem), nie wymiarem, więc są tutaj, a nie w danych.
+
+Materiały do podglądu (Cycles) są osobne: zwykły Principled BSDF w tych
+samych kolorach, bez dodatku SCS.
+"""
+import os
+import sys
+
+import bpy
+
+# rodzaj -> (preset SCS, atrybuty shadera ustawiane po presecie)
+RODZAJE = {
+    "lakier": ("truckpaint", {}),
+    "guma": ("dif", {"specular": (0.05, 0.05, 0.05), "shininess": 5.0}),
+    "metal": ("dif.spec", {"specular": (0.5, 0.5, 0.5), "shininess": 60.0}),
+    "szyba": ("glass", {"tint": (0.80, 0.86, 0.86), "tint_opacity": 0.15}),
+}
+
+# materiał -> (rodzaj, kolor tekstury RGB 0..1)
+MATERIALY = {
+    "lakier_kabiny": ("lakier", (0.16, 0.34, 0.20)),   # zielony, jak na części zdjęć odmiany 678
+    "lakier_skrzyni": ("lakier", (0.62, 0.12, 0.08)),  # czerwona skrzynia
+    "rama": ("metal", (0.08, 0.08, 0.08)),
+    "obrecz": ("metal", (0.45, 0.45, 0.42)),
+    "opona": ("guma", (0.04, 0.04, 0.04)),
+    "drewno": ("guma", (0.42, 0.30, 0.18)),
+    "wnetrze": ("guma", (0.18, 0.18, 0.17)),
+    "szyba": ("szyba", (0.60, 0.66, 0.68)),
+}
+
+
+def rodzaj(nazwa_materialu):
+    return MATERIALY[nazwa_materialu][0]
+
+
+# --- podgląd (Cycles, bez dodatku SCS) ------------------------------------
+
+def _liniowy(c):
+    return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+
+
+def material_podgladu(nazwa):
+    """Principled BSDF w kolorze materiału (raz na nazwę)."""
+    mat = bpy.data.materials.get("podglad_" + nazwa)
+    if mat:
+        return mat
+    rodz, kolor = MATERIALY[nazwa]
+    mat = bpy.data.materials.new("podglad_" + nazwa)
+    mat.use_nodes = True
+    bsdf = mat.node_tree.nodes.get("Principled BSDF")
+    bsdf.inputs["Base Color"].default_value = tuple(_liniowy(c) for c in kolor) + (1.0,)
+    bsdf.inputs["Roughness"].default_value = {"lakier": 0.35, "guma": 0.9, "metal": 0.45, "szyba": 0.05}[rodz]
+    if rodz == "metal":
+        bsdf.inputs["Metallic"].default_value = 0.6
+    if rodz == "szyba":
+        bsdf.inputs["Base Color"].default_value = (0.02, 0.03, 0.035, 1.0)
+        bsdf.inputs["Specular IOR Level"].default_value = 0.8
+    mat.diffuse_color = tuple(_liniowy(c) for c in kolor) + (1.0,)
+    return mat
+
+
+# --- materiały SCS do eksportu ---------------------------------------------
+
+def _biblioteka_presetow():
+    """Wczytuje bibliotekę presetów bez interfejsu (pułapka 9)."""
+    from io_scs_tools.internals import shader_presets as _sp
+    from io_scs_tools.internals.containers import config as _config
+    from io_scs_tools.utils import path as _path_utils
+    if not _sp.has_preset("dif"):
+        _config.update_shader_presets_path(_path_utils.get_shader_presets_filepath())
+    return _sp
+
+
+def material_scs(nazwa, sciezka_tekstury, obiekt):
+    """Materiał SCS rodzaju z katalogu, z naszą teksturą bazową, przypisany do obiektu.
+
+    Ten sam materiał (po nazwie) jest współdzielony między obiektami. Ustawia
+    mapowanie UV wszystkich współrzędnych tekstury bazowej (truckpaint czyta ją
+    z trzech: 0, 1, 2) na aktywną warstwę UV siatki (pułapka 10) i dodaje warstwy
+    kolorów wierzchołków Col/Col_alpha.
+    """
+    from io_scs_tools.utils import material as _material_utils
+
+    _sp = _biblioteka_presetow()
+    preset, atrybuty = RODZAJE[MATERIALY[nazwa][0]]
+    warstwa_uv = obiekt.data.uv_layers.active.name
+
+    mat = bpy.data.materials.get(nazwa)
+    nowy = mat is None
+    if nowy:
+        mat = bpy.data.materials.new(nazwa)
+    obiekt.data.materials.clear()
+    obiekt.data.materials.append(mat)
+
+    bpy.ops.object.select_all(action="DESELECT")
+    obiekt.select_set(True)
+    bpy.context.view_layer.objects.active = obiekt
+    obiekt.active_material_index = 0
+
+    if nowy:
+        sekcja = _sp.get_section(preset)
+        if sekcja is None:
+            sys.exit("Brak presetu shadera '%s' w dodatku SCS" % preset)
+        mat.scs_props.mat_effect_name = sekcja.get_prop_value("Effect")
+        _material_utils.set_shader_data_to_material(mat, sekcja)
+        mat.scs_props.active_shader_preset_name = preset
+        mat.scs_props.shader_texture_base = sciezka_tekstury
+        for mapowanie in mat.scs_props.shader_texture_base_uv:
+            mapowanie.value = warstwa_uv
+        for klucz, wartosc in atrybuty.items():
+            setattr(mat.scs_props, "shader_attribute_" + klucz, wartosc)
+        # Tekstury, które preset wskazuje w zasobach gry (np. odbicia otoczenia),
+        # zapisujemy jako gotowe odwołanie. Bez tego dodatek szuka pliku w
+        # katalogu moda, zgłasza ERROR i zostawia puste pole (pułapka 17).
+        for tekst in sekcja.sections:
+            if tekst.type != "Texture":
+                continue
+            typ = tekst.get_prop_value("Tag").split(":")[1][len("texture_"):]
+            wartosc = tekst.get_prop_value("Value") or ""
+            if typ != "base" and wartosc.startswith("/"):
+                setattr(mat.scs_props, "shader_texture_%s_use_imported" % typ, True)
+                setattr(mat.scs_props, "shader_texture_%s_imported_tobj" % typ, wartosc)
+
+    bpy.ops.mesh.scs_tools_add_vertex_colors_to_active()
+    return mat
+
+
+def tekstury_scs(pomoc, katalog_wzgledny, nazwy):
+    """Jednolite tekstury TGA+TOBJ dla podanych materiałów; zwraca {nazwa: ścieżka SCS}."""
+    wynik = {}
+    for n in sorted(set(nazwy)):
+        kolor = MATERIALY[n][1]
+        wynik[n] = pomoc.tekstura(katalog_wzgledny, "s200_" + n, kolor, kolor, kratka=1, rozmiar=64)
+    return wynik
+
+
+if __name__ == "__main__":
+    print(os.path.basename(__file__), "- moduł; użycie w eksport.py i podglad.py")

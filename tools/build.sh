@@ -2,8 +2,15 @@
 # Buduje paczki moda jednym poleceniem:
 #   eksport z Blendera -> pliki z mod/ i ikona -> konwersja pod Wine -> paczka .scs w build/
 #
-#   bash tools/build.sh                  # wszystkie paczki
+#   bash tools/build.sh                  # wszystkie paczki i cele modelowe
 #   bash tools/build.sh akcesorium       # tylko wybrane
+#   bash tools/build.sh star200          # sam model Stara 200 (etap 2): eksport + konwersja
+#   bash tools/build.sh proba_animacji   # próba eksportu animacji (GRE-189)
+#
+# Cele modelowe nie dają paczki moda (brak definicji pojazdu - GRE-188), tylko
+# archiwum kontrolne build/<cel>_kontrola.zip z wynikiem konwersji: pakuj.py
+# sprawdza w nim komplet plików, a SHA-256 pokazuje powtarzalność budowania.
+# Dane modelu można podmienić: STAR_DANE=/katalog/z/kopią/danych.
 #
 # Wymaga `bash tools/setup_cloud.sh` (ścieżka narzędzi: STAR_TOOLCHAIN, domyślnie ~/star-toolchain).
 # Kończy się błędem, gdy eksport, konwerter, pakowanie albo kontrola definicji zgłosi błąd.
@@ -21,6 +28,14 @@ PACZKI=(
     "akcesorium|eutrack_akc|src/etap0/model_akcesorium.py|0.90 0.45 0.05|eutrack_test0_akcesorium.scs|/vehicle/truck/upgrade/eutrack_test /def/vehicle/truck/scania.r/accessory/f_grill/eutrack_test.sii"
     "ciezarowka|eutrack_box|src/etap0/model_ciezarowka.py|0.10 0.35 0.80|eutrack_test0_ciezarowka_best_effort.scs|/vehicle/truck/eutrack_box /def/vehicle/truck/eutrack.box /def/vehicle/f_ /def/vehicle/r_"
 )
+
+# cel | katalog montowania obok ct/base | skrypt eksportu | archiwum kontrolne
+MODELE=(
+    "star200|eutrack_s200|src/star/eksport.py|star200_kontrola.zip"
+    "proba_animacji|eutrack_anim|src/star/proba_animacji.py|proba_animacji_kontrola.zip"
+)
+# Prefiksy zasobów gry, które materiały mogą wskazywać bez kopiowania (tekstury odbić).
+ZASOBY_GRY="/material/environment/"
 
 for wymagane in "$PY" "$ROOT/wine_run.sh" "$TOOLS/resconvert.exe"; do
     [ -e "$wymagane" ] || { echo "Brak $wymagane - uruchom najpierw: bash tools/setup_cloud.sh"; exit 1; }
@@ -71,7 +86,48 @@ zbuduj() {
     sha256sum "$BUILD/$plik" | tee "$log/sha256.txt"
 }
 
+eksportuj_i_konwertuj() {
+    # wspólne kroki: eksport (bez ostrzeżeń dodatku) i konwersja (bez błędów)
+    local skrypt="$1" src="$2" log="$3" mount="$4"
+    echo "--- eksport modelu ($skrypt)"
+    if ! "$PY" -I "$REPO/$skrypt" "$src" "$log/eksport_lista.txt" > "$log/eksport.log" 2>&1; then
+        tail -20 "$log/eksport.log"; echo "BŁĄD: eksport nie powiódł się (log: $log/eksport.log)"; return 1
+    fi
+    if grep -E "^(ERROR|WARNING)\b" "$log/eksport.log"; then
+        echo "BŁĄD: dodatek SCS zgłosił ostrzeżenia lub błędy (log: $log/eksport.log)"; return 1
+    fi
+    grep "EKSPORT OK" "$log/eksport.log"
+    echo "--- konwersja pod Wine (Conversion Tools)"
+    local kod=0
+    (cd "$TOOLS" && "$ROOT/wine_run.sh" resconvert.exe -update -root "$mount") > "$log/konwersja.log" 2>&1 || kod=$?
+    cp "$TOOLS/mass_convert.log" "$log/mass_convert.log" 2>/dev/null || true
+    if [ "$kod" -ne 0 ] || grep -qiE "ERROR|WARNING" "$log/konwersja.log"; then
+        grep -iE "ERROR|WARNING" "$log/konwersja.log" | head -30
+        echo "BŁĄD: konwerter zakończył się kodem $kod albo zgłosił ostrzeżenie (log: $log/konwersja.log)"; return 1
+    fi
+    tail -1 "$log/konwersja.log"
+}
+
+zbuduj_model() {
+    local nazwa="$1" mount="$2" skrypt="$3" plik="$4"
+    local src="$ROOT/ct/$mount" cache="$ROOT/ct/rsrc/$mount/@cache" log="$BUILD/$nazwa"
+    mkdir -p "$src" "$log"
+    echo "=== $nazwa (cel modelowy, bez paczki moda)"
+    eksportuj_i_konwertuj "$skrypt" "$src" "$log" "$mount" || return 1
+    LC_ALL=C sort -u "$log/eksport_lista.txt" > "$log/zrodla.txt"
+    echo "--- kontrola wyniku konwersji"
+    "$PY" -I "$REPO/tools/pakuj.py" "$cache" "$log/zrodla.txt" "$BUILD/$plik" --bez-manifestu --zasoby-gry "$ZASOBY_GRY"
+    sha256sum "$BUILD/$plik" | tee "$log/sha256.txt"
+}
+
 wybrane=("$@")
+for wpis in "${MODELE[@]}"; do
+    IFS="|" read -r nazwa mount skrypt plik <<< "$wpis"
+    if [ ${#wybrane[@]} -gt 0 ] && [[ ! " ${wybrane[*]} " == *" $nazwa "* ]]; then
+        continue
+    fi
+    zbuduj_model "$nazwa" "$mount" "$skrypt" "$plik"
+done
 for wpis in "${PACZKI[@]}"; do
     IFS="|" read -r nazwa mount skrypt kolor plik wlasne <<< "$wpis"
     if [ ${#wybrane[@]} -gt 0 ] && [[ ! " ${wybrane[*]} " == *" $nazwa "* ]]; then
@@ -80,5 +136,5 @@ for wpis in "${PACZKI[@]}"; do
     zbuduj "$nazwa" "$mount" "$skrypt" "$kolor" "$plik" "$wlasne"
 done
 echo
-echo "GOTOWE. Paczki:"
-ls -l "$BUILD"/*.scs
+echo "GOTOWE. Paczki i archiwa kontrolne:"
+ls -l "$BUILD"/*.scs "$BUILD"/*_kontrola.zip 2>/dev/null || true

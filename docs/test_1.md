@@ -9,6 +9,8 @@ Dwie paczki o różnym ryzyku. Najpierw akcesorium (sprawdza tylko nasz tor budo
 
 Ciężarówka **nie ma wnętrza, dźwięku ani świateł** — tak ma być na tym etapie.
 
+**Wersja paczek do tego testu:** zbudowane z commita `4357f0d`. SHA-256: akcesorium `f5a41eeb99d02232…`, ciężarówka `02c56cfbb4abc15d…`. Model pudełka czyta wymiary z `data/spec.yaml`, a te zostały później poprawione, więc budowanie z nowszego commita daje inną paczkę ciężarówki (`0b59971d1748a8d3…`). Przy analizie logu z tego testu odtwarzaj paczkę z commita `4357f0d`.
+
 ## Ważne przed startem
 
 - **`game.log.txt` jest nadpisywany przy każdym uruchomieniu gry.** Po każdej rundzie (A i B) skopiuj go od razu, zanim włączysz grę ponownie. Plik: `Dokumenty\Euro Truck Simulator 2\game.log.txt`.

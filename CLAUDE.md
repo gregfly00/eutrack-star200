@@ -40,6 +40,7 @@ Decyzja użytkownika z 11.12.2026: **robimy wszystko samodzielnie; jeśli status
   - SCS Blender Tools, wydanie nieoficjalne **v2.4.1.9** (`github.com/Michaleczeq/BlenderTools`),
   - SCS Conversion Tools **2.21** (opisane jako ETS2 1.58+), binaria 64-bitowe,
   - Wine **9.0** z repozytorium Ubuntu 24.04 (`wine64`).
+  - ruamel.yaml **0.19.1** (czytnik YAML danych modelu; czysty Python, licencja MIT; `setup_cloud.sh` instaluje go do środowiska Blendera).
 
 ## Tor budowania
 
@@ -51,6 +52,9 @@ skrypty bpy ──► PIM/PIT/PIA + TGA/TOBJ + .sii ──► resconvert.exe (Wi
 - Wynik: `ct/rsrc/<nazwa>/@cache`. Paczka moda to archiwum ZIP zawartości `@cache` (plus manifest), z rozszerzeniem `.scs`.
 - Log konwersji przy bezpośrednim uruchomieniu `resconvert.exe`: `ct/bin/win_x64/tools/mass_convert.log`.
 - **Jedno polecenie:** `bash tools/build.sh [akcesorium|ciezarowka]` — eksport (`src/etap0/`), pliki z `mod/<paczka>/`, ikona, konwersja, pakowanie (`tools/pakuj.py`), kontrola definicji (`tools/sprawdz_sii.py`). Paczki i logi w `build/`. Kończy się błędem przy ostrzeżeniu dodatku SCS, błędzie konwertera, braku oczekiwanego pliku albo błędzie w `.sii`. Paczka jest bajtowo powtarzalna (sprawdzone: drugi przebieg i przebieg od pustego katalogu dają ten sam SHA-256).
+- **Model Stara 200 (etap 2):** `bash tools/build.sh star200` — eksport i konwersja samej geometrii (`src/star/eksport.py`, katalog `vehicle/truck/eutrack_s200/`), bez paczki moda, bo definicji pojazdu jeszcze nie ma (GRE-188). Zamiast `.scs` powstaje archiwum kontrolne `build/star200_kontrola.zip` (pakuj.py `--bez-manifestu`), które sprawdza komplet plików; jego SHA-256 jest powtarzalny. `bash tools/build.sh proba_animacji` buduje obiekt próbny z animacją (pułapka 19).
+- **Podgląd i pomiar modelu:** `bash tools/podglad.sh [--dane <katalog>] [--wyjscie <katalog>] [--szybko]` — rendery z pięciu stron, `pomiar.md` (wymiary zmierzone na geometrii wobec danych) i `parametry.txt` (skąd wzięto każdą wartość) w `build/podglad/`. Około 8 s.
+- **Dane modelu:** każdy wymiar czyta `src/star/parametry.py`, najpierw ze `spec.yaml` (po nazwie klucza albo końcówce ścieżki, w dowolnej sekcji), potem z `data/parametry_robocze.yaml` (wartości tymczasowe, status `szacunek`). Pomiar dopisany do `spec.yaml` pod tą samą nazwą zastępuje wartość roboczą bez zmian w kodzie. Kopię danych do prób wskazuje `--dane` albo `STAR_DANE`.
 - Opis definicji ciężarówki dla aktualnej gry i różnic względem przykładu SCS: `docs/definicje.md`.
 
 ## Pułapki ustalone w testach (11.12.2026)
@@ -73,13 +77,19 @@ skrypty bpy ──► PIM/PIT/PIA + TGA/TOBJ + .sii ──► resconvert.exe (Wi
 15. **Nazwy jednostek: każdy człon (między kropkami) najwyżej 12 znaków**, także w `mod_package` w manifeście.
 16. **Ikona moda musi być JPG dokładnie 276×162 px**; konwerter kopiuje `.jpg` i `.txt` z korzenia moda bez zmian.
 
-Wzorzec działającego eksportu: `tools/smoke/export_box.py`; z materiałem, częściami, wariantami, lokatorami i kolizją: `src/etap0/`.
+Ustalone przy etapie 2 (11.12.2026, GRE-187 i GRE-189):
+
+17. **Tekstury z zasobów gry w presetach shaderów.** Presety `truckpaint` i `glass` wskazują teksturę odbić `/material/environment/vehicle_reflection` (zasób gry). Dodatek szuka jej w katalogu moda, zgłasza `ERROR … doesn't exists inside current Project Base Path` i zostawia puste pole. Rozwiązanie bez kopiowania pliku: `shader_texture_<typ>_use_imported = True` i `shader_texture_<typ>_imported_tobj = "/material/environment/vehicle_reflection"` (**bez rozszerzenia** — konwerter sam dopisuje `.tobj`; z rozszerzeniem powstaje `….tobj.tobj`). Konwerter nie sprawdza, czy zasób istnieje; `pakuj.py --zasoby-gry /material/environment/` dopuszcza takie odwołanie i wypisuje je. Kolory atrybutów (`specular`, `tint`, `diffuse`) podaje się jak w interfejsie (sRGB); w `.mat` trafiają przeliczone na liniowe (0,5 → 0,214). Zestaw: `src/star/materialy.py` (lakier `truckpaint`, guma `dif`, metal `dif.spec`, szyba `glass`).
+18. **Procedura dodatku `object_data_check` (`bpy.app.handlers.depsgraph_update_pre`) śledzi kopiowanie i usuwanie obiektów w interfejsie.** Gdy skrypt usuwa obiekty (bryły pomocnicze do odejmowania) albo zmienia nazwę korzenia SCS, rzuca wyjątki `KeyError` (`.scs_connection_storage`, stara nazwa korzenia). Pliki wynikowe są takie same, ale log jest zaśmiecony. `src/star/scs_start.py` wyłącza tę procedurę po starcie dodatku. Wiersz `ERROR Invalid operator call 'WM_OT_scs_tools_show_3dview_report'` z logu Blendera pojawia się też w etapie 0 i nie jest błędem dodatku (build.sh sprawdza tylko wiersze zaczynające się od `ERROR`/`WARNING`).
+19. **Animacja (PIS + PIA) eksportuje się bez interfejsu** przez ten sam `pix.export` (sprawdzone 11.12.2026, `src/star/proba_animacji.py`): korzeń SCS z `scs_root_animated = "anim"`, szkielet (Armature) jako dziecko korzenia, siatki przypięte grupami wierzchołków o nazwach kości i modyfikatorem Armature, wpis w `root.scs_object_animation_inventory` (`name`, `action`, `anim_start`, `anim_end`, `length`). Konwerter robi `pia2pma` (wynik `.pma`); `.pis` nie daje osobnego pliku. Warunki: **każdy wierzchołek** modelu animowanego musi mieć wagę jakiejś kości (inaczej `ERROR … not skinned`) — części nieruchome przypina się do kości nieruchomej; **obroty jako kąty Eulera** z interpolacją liniową: kwaterniony dodatek zapisuje bez normalizacji (między kluczami macierze ze skalą). Niesprawdzone: czy gra odtwarza tę animację (wymaga definicji, np. wskaźnika we wnętrzu).
+
+Wzorzec działającego eksportu: `tools/smoke/export_box.py`; z materiałem, częściami, wariantami, lokatorami i kolizją: `src/etap0/`; parametryczny model z czterema rodzajami materiałów: `src/star/`; animacja: `src/star/proba_animacji.py`.
 
 ## Czego jeszcze nie wiemy
 
 - Czy gra wczytuje wynik toru (pierwszy krok etapu 0).
 - Czy gra przyjmuje to, co już przechodzi przez konwerter: materiał `eut2.dif` z naszą teksturą, części i warianty, lokatory, kolizja `.pmc` (eksport bez interfejsu działa od 11.12.2026; patrz `src/etap0/`).
-- Eksport animacji (PIA) bez interfejsu.
+- Czy gra przyjmuje materiały `truckpaint`, `dif.spec` i `glass` z odwołaniem do tekstury odbić gry (pułapka 17) i animację `.pma` z eksportu bez interfejsu (pułapka 19); konwerter przyjmuje oba.
 - Szczegóły definicji ciężarówki w aktualnej grze: różnice względem przykładu ustalone z dokumentacji są w `docs/definicje.md` (punkt 2), pytania otwarte w punkcie 3; rozstrzygną je definicje wyciągnięte z gry (punkt 4).
 - Dokładny numer wersji gry użytkownika.
 
