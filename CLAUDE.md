@@ -1,0 +1,76 @@
+# EUTrack — STAR 200 dla Euro Truck Simulator 2
+
+Własny mod ciężarówki Star 200 (wariant skrzyniowy, kabina 678) budowany od zera. Plan etapów i kryteria ukończenia: `PLAN.md`. Ten plik to kontekst techniczny dla sesji developerskich.
+
+## Zasady projektu
+
+- Rozmowa z użytkownikiem po polsku.
+- **Żadnych cudzych modeli, tekstur ani definicji.** Szczegóły w sekcji „Czyste źródła".
+- **Model jako kod:** geometria powstaje ze skryptów `bpy` i danych w `data/spec.yaml`. Nie zapisujemy ręcznie edytowanych plików `.blend` jako źródła.
+- Dane pojazdu: `data/spec.yaml` (każda wartość ma status i źródła), rejestr źródeł: `data/zrodla.md`. Nowa liczba bez źródła dostaje status `szacunek` albo `brak`, nigdy `potwierdzone`.
+- **Cel wersji 1.0: Star 200 skrzyniowy z kabiną 678** (decyzja użytkownika z 11.12.2026).
+- **Projekt testowy:** najlepsza osiągalna jakość, ale kompromis jest dopuszczalny. Dokumentacji fabrycznej nie kupujemy; brakujące wymiary szacujemy ze zdjęć (`tools/pomiar_zdjecia/estimate.py` pokazuje metodę) i zapisujemy ze statusem `szacunek`. Wymiary w kodzie modelu mają być parametrami czytanymi z `data/spec.yaml`.
+- Trzymamy jedną wersję gry do końca wersji 1.0 moda.
+- Gry nie widać z chmury. Wynik w grze potwierdza użytkownik (zrzuty ekranu i `game.log.txt`); nie zgłaszaj etapu jako ukończonego bez tego potwierdzenia.
+
+## Czyste źródła
+
+Decyzja użytkownika z 11.12.2026: **robimy wszystko samodzielnie; jeśli status prawny czegoś jest niejasny, nie korzystamy z tego.** W razie wątpliwości przerwij i zapytaj, zamiast zakładać, że wolno.
+
+- Każdy materiał spoza projektu ma wpis w `data/zrodla.md` (pochodzenie, podstawa użycia, data sprawdzenia). Bez wpisu nic nie trafia do repozytorium.
+- **Istniejący mod „F.S.C. Star 200" (Ekualizer i inni) jest całkowicie poza projektem.** Nie znaleźliśmy dla niego żadnej licencji, a autorów jest kilku. Nie pobieraj go, nie czytaj jego plików, nie bierz z jego opisów danych technicznych.
+- `sample_truck_base` SCS i definicje z gry użytkownika: wyłącznie do czytania jako wzorzec formatu. Definicje moda piszemy sami; żadnych skopiowanych plików ani fragmentów.
+- Zasoby gry (wnętrze, dźwięk) wolno wskazywać w definicjach, bez kopiowania plików do moda.
+- Tekstury: generowane skryptami, malowane od zera albo ze zdjęć autorstwa użytkownika. Zdjęcia z internetu służą tylko do oglądania przy modelowaniu.
+- Dane techniczne: z jawnych źródeł wpisanych do rejestru i z własnych pomiarów na zdjęciach; w repozytorium liczby i opis źródła, bez skanów i cudzych zdjęć. Wikipedia tylko jako trop (angielska strona o Starze 200 zawiera sprzeczności).
+- Bez generatorów 3D ze zdjęć i bez modeli, tekstur czy dźwięków z internetu bez jednoznacznej licencji.
+- Publikacja moda jest poza zakresem do czasu wyjaśnienia znaku „Star", zasad SCS i Steam Workshop (patrz `PLAN.md`, punkt 3).
+
+## Środowisko
+
+- Chmura: Linux x86_64, 2 rdzenie, bez karty graficznej. Stan instalacji znika z sesją — zawsze zaczynaj od `bash tools/setup_cloud.sh` (około minuty), potem `bash tools/smoke/run_smoke.sh`.
+- Gra: Euro Truck Simulator 2; numer wersji i sposób uruchamiania nie są jeszcze ustalone. Przyjmij aktualną wersję (w grudniu 2026 katalogi modów mają dział 1.61) i potwierdź ją z pierwszych linii `game.log.txt` przy pierwszym teście.
+- Repozytorium: `gregfly00/eutrack-star200` na GitHubie, **publiczne** z decyzji użytkownika. Nie umieszczaj w nim danych osobowych, ścieżek z komputera użytkownika, cudzych zdjęć, skanów ani paczek `.scs`.
+- Komputer użytkownika: MacBook z Apple Silicon. Folder projektu na tym komputerze nazywa się `EUTrack` i bywa podłączony do sesji. Windows nie jest potrzebny; UTM pozostaje planem awaryjnym dla konwersji.
+- Przypięte wersje (zmiana tylko świadomie, z ponownym testem toru):
+  - Blender **5.1.2** jako moduł `bpy` — nieoficjalny dodatek SCS nie działa na 5.2,
+  - SCS Blender Tools, wydanie nieoficjalne **v2.4.1.9** (`github.com/Michaleczeq/BlenderTools`),
+  - SCS Conversion Tools **2.21** (opisane jako ETS2 1.58+), binaria 64-bitowe,
+  - Wine **9.0** z repozytorium Ubuntu 24.04 (`wine64`).
+
+## Tor budowania
+
+```
+skrypty bpy ──► PIM/PIT/PIA + TGA/TOBJ + .sii ──► resconvert.exe (Wine) ──► @cache ──► zip = .scs
+```
+
+- Katalog moda musi leżeć obok `ct/base` w katalogu narzędzi konwersji; konwersja: `resconvert.exe -update -root <nazwa_katalogu>` uruchamiane z `ct/bin/win_x64/tools`.
+- Wynik: `ct/rsrc/<nazwa>/@cache`. Paczka moda to archiwum ZIP zawartości `@cache` (plus manifest), z rozszerzeniem `.scs`.
+- Log konwersji przy bezpośrednim uruchomieniu `resconvert.exe`: `ct/bin/win_x64/tools/mass_convert.log`.
+
+## Pułapki ustalone w testach (11.12.2026)
+
+1. **Dodatek musi leżeć w `scripts/addons` Blendera.** Dopisanie go do `sys.path` kończy się błędem rejestracji („installation directory couldn't be detected"). `setup_cloud.sh` kopiuje go we właściwe miejsce.
+2. **`import bpy` przed `import addon_utils`.**
+3. **Operatory eksportu wymagają okna.** `scene.scs_tools_export_by_scope` zwraca `PASS_THROUGH`, a `exp.batch_export` wywraca się na operatorze raportu. Eksportuj przez `io_scs_tools.exp.pix.export(katalog, "", root, obiekty)`; listę obiektów daje `utils.object.sort_out_game_objects_for_export`.
+4. **Komunikaty postępu odświeżają okno** (`wm.redraw_timer`) i bez interfejsu rzucają wyjątek. Przed eksportem: `printout.immediate_messenger.can_report = lambda timeout: False`.
+5. **Wine przerywa pracę („free(): invalid pointer"), gdy dziedziczy zmienne `MALLOC_*`** z powłoki tej przestrzeni roboczej. Uruchamiaj wyłącznie przez `wine_run.sh` (czyste środowisko).
+6. **Konwerter nie przyjmuje PNG.** Tekstury źródłowe w TGA, obok plik `.tobj`.
+7. **Podgląd tylko przez Cycles na CPU.** 960×540 przy 24 próbkach to 7–12 s; rendery testowe trzymaj małe.
+8. Zabezpieczenia sesji blokują `rm` na ścieżkach ze zmiennych powłoki. Skrypty mają nadpisywać pliki albo pisać do nowych katalogów, nie kasować.
+
+Wzorzec działającego eksportu: `tools/smoke/export_box.py`.
+
+## Czego jeszcze nie wiemy
+
+- Czy gra wczytuje wynik toru (pierwszy krok etapu 0).
+- Jak ustawiać skryptem materiały i shadery SCS (test eksportował obiekt bez materiału; dodatek podstawił domyślny i ostrzegł o braku warstw `Col` i `Col_alpha`).
+- Eksport animacji (PIA) i brył kolizji bez interfejsu.
+- Które definicje z `sample_truck_base` są nieaktualne względem wersji gry użytkownika. Przykład pochodzi z czasów sprzed dźwięku FMOD; wzorcem mają być definicje wyciągnięte z gry.
+- Wersja gry użytkownika i sposób jej uruchamiania.
+
+## Źródła
+
+- Dokumentacja modowania SCS: `modding.scssoft.com/wiki`
+- Narzędzia konwersji: `modding.scssoft.com/wiki/Documentation/Tools/Conversion_Tools`
+- Przykład kompletnej ciężarówki: `BlenderTools/data/sample_truck_base` (definicje, modele, wnętrze, wersja z kierownicą po prawej)

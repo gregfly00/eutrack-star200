@@ -1,0 +1,16 @@
+# wyniki budowania i podglądy
+build/
+out/
+*.scs
+
+# środowisko i pliki tymczasowe
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+*.blend1
+
+# materiały, których nie trzymamy w repozytorium (patrz data/zrodla.md)
+data/skany/
+data/zdjecia_obce/

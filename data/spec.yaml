@@ -1,0 +1,289 @@
+# STAR 200 — dane techniczne i wymiary do budowy moda
+# Stan na 2026-12-11. Identyfikatory źródeł: data/zrodla.md.
+#
+# Status każdej wartości:
+#   potwierdzone  - co najmniej dwa źródła zgodne, w tym jedno mocne albo zgodność z wyliczeniem
+#   jedno_zrodlo  - jedno źródło (lub kilka stron powtarzających ten sam zapis)
+#   rozbiezne     - źródła podają różne liczby; `wartosc` to wartość robocza, reszta w `inne`
+#   szacunek      - wyliczenie albo przybliżenie, bez źródła wprost
+#   brak          - nie znaleziono; potrzebna dokumentacja fabryczna lub pomiar
+#
+# Uwaga: wiele stron internetowych przepisuje dane od siebie nawzajem, więc
+# "dwa źródła" nie zawsze oznacza dwa niezależne pomiary. Żadna wartość nie
+# została jeszcze sprawdzona w instrukcji fabrycznej.
+
+pojazd:
+  nazwa: Star 200
+  producent: Fabryka Samochodów Ciężarowych "Star", Starachowice
+  uklad_napedowy: 4x2
+  wersja_bazowa_moda: skrzyniowy, rozstaw osi 3400 mm
+
+produkcja:
+  pierwszy_egzemplarz_seryjny: {wartosc: "marzec 1975", status: jedno_zrodlo, zrodla: [FLEETLOG]}
+  lata_produkcji:
+    wartosc: "1976-1994"
+    status: rozbiezne
+    zrodla: [WIKI_EN, WIKI_PL]
+    inne: [{wartosc: "1975-1994", zrodla: [FLEETLOG], uwagi: "pierwsza seria w 1975 r., tysięczny egzemplarz 28.08.1975"}]
+  koniec_produkcji: {wartosc: 1994, status: potwierdzone, zrodla: [FLEETLOG, WIKI_EN]}
+
+wersje:
+  - {nazwa: Star 200, rozstaw_osi_mm: 3400, uwagi: "podstawowa; skrzyniowa i podwozia pod zabudowy", zrodla: [FLEETLOG, LGT, WIKI_PL]}
+  - {nazwa: Star C200, rozstaw_osi_mm: 3000, uwagi: "ciągnik siodłowy; ten sam rozstaw w wywrotkach", zrodla: [FLEETLOG, WIKI_PL]}
+  - {nazwa: Star 200L, rozstaw_osi_mm: 3900, uwagi: "od 1984 r.", zrodla: [FLEETLOG, WIKI_PL]}
+  - {nazwa: wywrotka (egzemplarz z ogłoszenia), rozstaw_osi_mm: 3350, uwagi: "pojedynczy egzemplarz; niezgodne z 3000 mm podawanym dla wywrotek", zrodla: [PZ_OGL]}
+
+kabina:
+  typ:
+    wartosc: "642"
+    status: potwierdzone
+    zrodla: [FLEETLOG, LGT]
+    uwagi: "krótka; ta sama w Starach 244, 28 i 29"
+  projekt: {wartosc: "Krzysztof Meissner, Instytut Wzornictwa Przemysłowego, 1964; przystosowanie do produkcji: Chausson (Francja)", status: jedno_zrodlo, zrodla: [FLEETLOG]}
+  liczba_miejsc:
+    wartosc: 2
+    status: jedno_zrodlo
+    zrodla: [WIKI_PL, WIKI_EN]
+    uwagi: "zdjęcia wnętrza od użytkownika pokazują fotel kierowcy i szeroką kanapę pasażera; do sprawdzenia w instrukcji"
+  odmiany:
+    - nazwa: "642"
+      okres: "1975 - ok. 1985"
+      cechy: "ozdobna atrapa, reflektory w zderzaku (w prototypach były w ścianie przedniej)"
+      zrodla: [FLEETLOG]
+    - nazwa: "642M"
+      okres: "1985-1986"
+      cechy: "krótsze u dołu drzwi, trzy wycieraczki, część wytłoczek z kabiny 671, wykładzina podłogi"
+      zrodla: [FLEETLOG]
+    - nazwa: "678"
+      okres: "od 2. połowy 1986"
+      cechy: "prosta tłoczona osłona przodu zamiast atrapy, inne błotniki, niżej położone klamki kasetowe, lampy obrysowe na dachu"
+      zrodla: [FLEETLOG]
+  zmiany_wyposazenia: {wartosc: "po zmianie przepisów: lampy na dachu, tachograf w miejscu prędkościomierza, tylne światła obrysowe, przeciwmgielne i cofania; w późnych egzemplarzach także prostokątne reflektory", status: jedno_zrodlo, zrodla: [FLEETLOG]}
+  wymiary_zewnetrzne_mm: {wartosc: "patrz szacunki_ze_zdjecia", status: szacunek, zrodla: [FOTO_BOK], uwagi: "szerokość kabiny, kąty szyb i kształt naroży nadal bez pomiaru"}
+  decyzja_dla_moda:
+    wartosc: "678"
+    data: 2026-12-11
+    uzasadnienie: "więcej materiału: 4 z 6 zdjęć zewnętrznych pokazują tę odmianę, jej przód to prosta tłoczona osłona (łatwiejsza do wiernego odtworzenia niż ozdobna atrapa 642), a egzemplarz tej odmiany stoi na wolnym powietrzu w Starachowicach"
+    zalozenie: "bryła kabiny (długość, wysokość, drzwi, szyby boczne) jest taka sama jak w 642; różnice dotyczą przodu, błotników, klamek i lamp na dachu - do potwierdzenia na zdjęciach"
+
+wymiary_mm:
+  rozstaw_osi: {wartosc: 3400, status: potwierdzone, zrodla: [LGT, FLEETLOG, WIKI_PL, POLAUTA]}
+  dlugosc:
+    wartosc: 6470
+    status: rozbiezne
+    zrodla: [LGT]
+    inne: [{wartosc: 6430, zrodla: [WIKI_PL, WIKI_EN, POLAUTA], uwagi: "6430 podawane także dla prototypu z 1965 r."}]
+  szerokosc:
+    wartosc: 2350
+    status: rozbiezne
+    zrodla: [LGT]
+    inne:
+      - {wartosc: 2480, zrodla: [WIKI_PL, WIKI_EN], uwagi: "być może z lusterkami"}
+      - {wartosc: 2380, zrodla: [WIKI_EN], uwagi: "podawane dla Stara 28/29 i 1142, które mają tę samą ramę lub kabinę"}
+  wysokosc_calkowita:
+    wartosc: 3100
+    status: jedno_zrodlo
+    zrodla: [LGT]
+    uwagi: "najpewniej z opończą lub zabudową; nie jest to wysokość kabiny. 3800 z Wikipedii odrzucone jako niewiarygodne"
+  wysokosc_kabiny:
+    wartosc: 2330
+    status: szacunek
+    zrodla: [FOTO_BOK, WIKI_EN]
+    uwagi: "pomiar ze zdjęcia: 2330 (2260-2400); zgodne z 2330 podawanym dla Stara 28/29 z tą samą kabiną"
+  srednica_zawracania: {wartosc: 12100, status: jedno_zrodlo, zrodla: [LGT]}
+  rozstaw_kol_przod: {wartosc: 1850, status: szacunek, zrodla: [OBLICZENIA], uwagi: "słaby szacunek z szerokości pojazdu i opony, +/- 80; bez pomiaru"}
+  rozstaw_kol_tyl: {wartosc: 1750, status: szacunek, zrodla: [OBLICZENIA], uwagi: "słaby szacunek dla kół bliźniaczych, +/- 80; bez pomiaru"}
+  zwis_przedni: {wartosc: 1250, status: szacunek, zrodla: [FOTO_BOK, OBLICZENIA], uwagi: "długość całkowita 6450 minus rozstaw osi minus zwis tylny; zakres 1170-1310"}
+  zwis_tylny: {wartosc: 1800, status: szacunek, zrodla: [FOTO_BOK], uwagi: "od osi tylnej do końca skrzyni; zakres 1760-1865"}
+  przeswit: {wartosc: null, status: brak}
+  wysokosc_podlogi_skrzyni: {wartosc: 1200, status: szacunek, zrodla: [FOTO_BOK], uwagi: "pojazd bez ładunku; zakres 1160-1250"}
+  wysokosc_ramy: {wartosc: null, status: brak}
+
+skrzynia_ladunkowa:
+  dlugosc_wewn_mm:
+    wartosc: 4500
+    status: potwierdzone
+    zrodla: [LGT, CENEO_OGL, TM2017, OBLICZENIA]
+    uwagi: "TM2017: skrzynia Stara 1142 ma 527 cm i jest o 77 cm dłuższa, czyli 450 cm"
+  szerokosc_wewn_mm: {wartosc: 2200, status: potwierdzone, zrodla: [LGT, CENEO_OGL]}
+  wysokosc_burt_mm:
+    wartosc: 500
+    status: rozbiezne
+    zrodla: [LGT]
+    inne: [{wartosc: 540, zrodla: [CENEO_OGL]}]
+  powierzchnia_m2: {wartosc: 9.9, status: potwierdzone, zrodla: [LGT, OBLICZENIA]}
+  konstrukcja:
+    wartosc: "podłoga drewniana, burty metalowe"
+    status: jedno_zrodlo
+    zrodla: [LGT]
+    uwagi: "tak samo opisano skrzynię prototypu (POLAUTA)"
+
+masy_kg:
+  ladownosc: {wartosc: 6000, status: potwierdzone, zrodla: [LGT, WIKI_EN, FLEETLOG, POLAUTA]}
+  masa_wlasna:
+    wartosc: 4650
+    status: rozbiezne
+    zrodla: [LGT]
+    uwagi: "4650 + 6000 = 10650, czyli zgodne z DMC 10660 z tego samego źródła z dokładnością do 10 kg"
+    inne:
+      - {wartosc: 4200, zrodla: [WIKI_EN], uwagi: "tekst hasła; być może masa podwozia"}
+      - {wartosc: 4800, zrodla: [WIKI_PL, WIKI_EN, CENEO_OGL]}
+      - {wartosc: 3775, zrodla: [POLAUTA], uwagi: "prototyp 1965"}
+  dopuszczalna_masa_calkowita: {wartosc: 10660, status: jedno_zrodlo, zrodla: [LGT]}
+  masa_przyczepy:
+    wartosc: 8500
+    status: rozbiezne
+    zrodla: [WIKI_EN]
+    inne: [{wartosc: 8300, zrodla: [LGT]}]
+  naciski_osi: {wartosc: null, status: brak}
+
+osiagi:
+  predkosc_maksymalna_kmh:
+    wartosc: 90
+    status: potwierdzone
+    zrodla: [LGT, FLEETLOG, POLAUTA, OBLICZENIA]
+    uwagi: "wyliczenie: V bieg 1,00, most 5,43, 2800 obr/min, opona 8,25-20 daje ok. 88-92 km/h"
+  zuzycie_paliwa_l_100km:
+    wartosc: 21
+    status: rozbiezne
+    zrodla: [LGT]
+    inne: [{wartosc: "18-19 przy 85-90 km/h", zrodla: [WIKI_EN]}]
+  zbiornik_paliwa_l: {wartosc: 150, status: jedno_zrodlo, zrodla: [WIKI_PL, CENEO_OGL]}
+  predkosci_na_biegach_przy_2800_obr_kmh:
+    wartosc: {I: 11, II: 19, III: 33, IV: 57, V: 91}
+    status: szacunek
+    zrodla: [OBLICZENIA]
+    uwagi: "dla średnicy opony ok. 962-974 mm; służy do strojenia w grze"
+
+silnik:
+  typ:
+    wartosc: "S359 (od 1983 r. S359M)"
+    status: potwierdzone
+    zrodla: [POLMO1980, LGT, FLEETLOG, MASZYNY]
+  uklad: {wartosc: "wysokoprężny, rzędowy, 6-cylindrowy, wtrysk bezpośredni, wolnossący", status: potwierdzone, zrodla: [POLMO1980, LGT, FLEETLOG]}
+  srednica_cylindra_mm:
+    wartosc: 110
+    status: potwierdzone
+    zrodla: [MASZYNY, WIKI_T359E, POLMO1980, OBLICZENIA]
+    uwagi: "110 x 120 mm daje 6842 cm3, zgodnie z pojemnością"
+  skok_tloka_mm: {wartosc: 120, status: potwierdzone, zrodla: [MASZYNY, WIKI_T359E, POLMO1980, OBLICZENIA]}
+  pojemnosc_cm3: {wartosc: 6842, status: potwierdzone, zrodla: [POLMO1980, LGT, OBLICZENIA]}
+  stopien_sprezania: {wartosc: 17, status: jedno_zrodlo, zrodla: [MASZYNY]}
+  moc_KM: {wartosc: 150, status: potwierdzone, zrodla: [POLMO1980, LGT, MASZYNY]}
+  moc_kW: {wartosc: 110, status: potwierdzone, zrodla: [POLMO1980, OBLICZENIA]}
+  obroty_mocy_max: {wartosc: 2800, status: potwierdzone, zrodla: [POLMO1980, LGT, MASZYNY]}
+  moment_Nm:
+    wartosc: 432
+    status: potwierdzone
+    zrodla: [LGT, MASZYNY, POLMO1980, OBLICZENIA]
+    uwagi: "POLMO1980 podaje 44 kGm, czyli 431,5 Nm"
+    inne: [{wartosc: 440, zrodla: [WIKI_EN, TM2017], uwagi: "440 Nm to według TM2017 moment wejściowy skrzyni S5-45, nie silnika"}]
+  obroty_momentu_max:
+    wartosc: "1800-2100"
+    status: rozbiezne
+    zrodla: [LGT, MASZYNY]
+    inne: [{wartosc: 1600, zrodla: [MASZYNY], uwagi: "podawane dla S359 przed modernizacją"}]
+  obroty_biegu_jalowego: {wartosc: 500, status: jedno_zrodlo, zrodla: [LGT]}
+  zuzycie_jednostkowe_min_g_kWh: {wartosc: 224, status: jedno_zrodlo, zrodla: [POLMO1980]}
+  kadlub: {wartosc: "aluminiowy do 1983 r., potem żeliwny (359M)", status: potwierdzone, zrodla: [FLEETLOG, POLMO1980]}
+  obroty_maksymalne_regulatora: {wartosc: null, status: brak}
+  silnik_alternatywny:
+    wartosc: "SW-400, 6540 cm3, 125 KM przy 2400 obr/min"
+    status: rozbiezne
+    zrodla: [LGT, POLMO1980]
+    inne: [{wartosc: "115 KM (85 kW)", zrodla: [WIKI_PL, WIKI_EN]}]
+    uwagi: "poza zakresem wersji 1.0"
+
+skrzynia_biegow:
+  typ:
+    wartosc: "S5-45, mechaniczna, 5 biegów do przodu i wsteczny, licencja ZF, produkcja FPS Tczew"
+    status: potwierdzone
+    zrodla: [LGT, FLEETLOG, TM2017, WIKI_EN]
+  synchronizacja:
+    wartosc: "biegi II-V zsynchronizowane (S5-45); część egzemplarzy z niesynchronizowaną AK5-45"
+    status: rozbiezne
+    zrodla: [FLEETLOG]
+    inne: [{wartosc: "najpierw AK5-45, później S5-45", zrodla: [WIKI_EN], uwagi: "odwrotna kolejność niż w FLEETLOG"}]
+  przelozenia:
+    wartosc: {I: 8.47, II: 4.68, III: 2.72, IV: 1.59, V: 1.00, R: 7.87}
+    status: potwierdzone
+    zrodla: [LGT, TM2017]
+    uwagi: "TM2017 potwierdza skrajne przełożenia 8,47 i 1,00"
+  moment_wejsciowy_max_Nm: {wartosc: 440, status: jedno_zrodlo, zrodla: [TM2017]}
+
+most_napedowy:
+  typ: {wartosc: "sztywny, jednostopniowy, produkcji FSC Starachowice", status: potwierdzone, zrodla: [LGT, WIKI_EN]}
+  przelozenie:
+    wartosc: 5.43
+    status: jedno_zrodlo
+    zrodla: [LGT, OBLICZENIA]
+    uwagi: "spójne z prędkością maksymalną 90 km/h; prototyp miał 5,58 (POLAUTA)"
+
+podwozie:
+  rama: {wartosc: "podłużnicowa, nitowana", status: potwierdzone, zrodla: [FLEETLOG, POLAUTA]}
+  zawieszenie_przod: {wartosc: "oś sztywna, wzdłużne resory piórowe półeliptyczne, amortyzatory teleskopowe", status: potwierdzone, zrodla: [LGT, FLEETLOG]}
+  zawieszenie_tyl: {wartosc: "resory piórowe z dodatkowymi resorami gumowymi", status: potwierdzone, zrodla: [LGT, POLAUTA]}
+  uklad_kierowniczy: {wartosc: "przekładnia śrubowo-kulkowa ZF; wspomaganie w części egzemplarzy", status: jedno_zrodlo, zrodla: [FLEETLOG]}
+  hamulce:
+    wartosc: "bębnowe na wszystkich kołach, uruchamiane hydraulicznie, ze wspomaganiem"
+    status: rozbiezne
+    zrodla: [FLEETLOG, POLAUTA]
+    uwagi: "rodzaj wspomagania niejasny: źródła mówią o mechanizmie nadciśnieniowym (prototyp) i o podciśnieniowym; hasło o Starze 1142 wspomina wielokomorowy zbiornik sprężonego powietrza w Starze 200. Ważne dla dźwięku hamulców w grze - do sprawdzenia w instrukcji"
+  srednica_bebnow_mm: {wartosc: 420, status: jedno_zrodlo, zrodla: [POLAUTA], uwagi: "dane prototypu"}
+
+kola:
+  ogumienie: {wartosc: "8,25-20", status: potwierdzone, zrodla: [LGT, CENEO_OGL, POLAUTA]}
+  obrecze: {wartosc: "6,5-20", status: jedno_zrodlo, zrodla: [LGT]}
+  kola_tylne: {wartosc: "bliźniacze", status: szacunek, uwagi: "widoczne na zdjęciach; brak zapisu w źródłach"}
+  srednica_zewnetrzna_opony_mm:
+    wartosc: 960
+    status: szacunek
+    zrodla: [OBLICZENIA]
+    uwagi: "z oznaczenia rozmiaru wychodzi 930-975 mm; potwierdzić w tabeli opon"
+  szerokosc_przekroju_opony_mm: {wartosc: 235, status: szacunek, zrodla: [OBLICZENIA], uwagi: "8,25 cala to ok. 210 mm nominalnie, rzeczywisty przekrój ok. 230-240 mm"}
+
+instalacja_elektryczna:
+  napiecie_V: {wartosc: null, status: brak}
+
+# Pomiary ze zdjęcia bocznego (FOTO_BOK). Metoda i skrypt: tools/pomiar_zdjecia/estimate.py.
+# Wartość środkowa i zakres z 27 wariantów niepewnych parametrów perspektywy.
+# Sprawdzian metody: trzy wielkości znane skądinąd wyszły zgodnie -
+#   długość skrzyni 4499 (znana 4500), wysokość burty 489 (znana 500),
+#   wysokość dachu kabiny 2329 (2330 podawane dla Stara 28/29).
+# Wymiary wzdłużne liczone od osi przedniej (ujemne = przed osią), wysokości od jezdni.
+szacunki_ze_zdjecia:
+  status: szacunek
+  zrodla: [FOTO_BOK]
+  wzdluz_mm:
+    przednia_krawedz_drzwi: {wartosc: -880, zakres: [-895, -855]}
+    tylna_krawedz_drzwi: {wartosc: 25, zakres: [20, 25]}
+    szerokosc_drzwi: {wartosc: 900, zakres: [875, 920]}
+    tylna_sciana_kabiny: {wartosc: 420, zakres: [410, 425]}
+    odstep_kabina_skrzynia: {wartosc: 285, zakres: [280, 290]}
+    przod_skrzyni: {wartosc: 705, zakres: [690, 715]}
+    koniec_skrzyni: {wartosc: 5200, zakres: [5160, 5265]}
+    dlugosc_kabiny: {wartosc: 1570, zakres: [1500, 1650], uwagi: "wyprowadzone: zwis przedni minus ok. 100 mm wysunięcia zderzaka plus 420; narożniki kabiny są ścięte, więc płaska część boku zaczyna się dopiero 880 mm przed osią"}
+    zbiornik_paliwa: {wartosc: [1220, 2265], uwagi: "lewa strona, między osiami; długość ok. 1045"}
+  wysokosci_mm:
+    dach_kabiny: {wartosc: 2330, zakres: [2260, 2400]}
+    gorna_krawedz_szyby_bocznej: {wartosc: 2235, zakres: [2170, 2300]}
+    dolna_krawedz_szyby_bocznej: {wartosc: 1730, zakres: [1680, 1780]}
+    szczyt_nadkola_przedniego: {wartosc: 1045, zakres: [1015, 1070]}
+    zderzak_gora: {wartosc: 840, zakres: [815, 860]}
+    zderzak_dol: {wartosc: 600, zakres: [585, 615]}
+    prog_drzwi: {wartosc: 590, zakres: [575, 605]}
+    gora_burty: {wartosc: 1695, zakres: [1620, 1800]}
+    podloga_skrzyni: {wartosc: 1200, zakres: [1160, 1250]}
+    spod_skrzyni: {wartosc: 1130, zakres: [1095, 1165]}
+    zbiornik_paliwa: {wartosc: [560, 905], uwagi: "wysokość ok. 340; przy długości 1045 i głębokości ok. 420 daje ok. 150 l, zgodnie z danymi"}
+  nieustalone:
+    - szerokość kabiny (zgrubnie 2300, z dokładnością nie lepszą niż 10 procent)
+    - średnica opony (góra opony schowana w nadkolu, dół w trawie)
+    - kształt przodu odmiany 678 (zdjęcie pomiarowe pokazuje odmianę 642)
+
+braki_po_szacowaniu:
+  - szerokość kabiny, rozstaw kół, prześwit, wysokość ramy (tylko zgrubne szacunki albo brak)
+  - geometria przodu kabiny 678: osłona, błotniki, rozmieszczenie lamp - do wymierzenia ze zdjęć frontalnych
+  - układ tablicy przyrządów (które wskaźniki, zakresy skal, kontrolki, przełączniki)
+  - rozmieszczenie akumulatorów, zbiornika powietrza, koła zapasowego
+  - naciski osi, napięcie instalacji, obroty maksymalne regulatora
