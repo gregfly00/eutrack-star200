@@ -1,0 +1,14 @@
+SiiNunit
+{
+# EUTrack, test 1b. Własne koło Stara 200 (src/star/kola.py), opcja w warsztacie;
+# u dealera i w przeglądarce są koła z gry. Model z wariantami left/right.
+accessory_rim_data : eut_s200.rhub
+{
+	name: "Star 200: Piasta"
+	price: 200
+	unlock: 0
+	icon: "f_rim_steel"
+	model: "/vehicle/truck/eutrack_s200/wheel/r_hub.pmd"
+	suitable_for[]: "4x2.eutrack.star200.chassis"
+}
+}

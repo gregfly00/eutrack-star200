@@ -4,6 +4,7 @@
 #
 #   bash tools/build.sh                  # wszystkie paczki i cele modelowe
 #   bash tools/build.sh akcesorium       # tylko wybrane
+#   bash tools/build.sh star200_test     # paczka testowa 1b: Star 200 w układzie działającego moda
 #   bash tools/build.sh star200          # sam model Stara 200 (etap 2): eksport + konwersja
 #   bash tools/build.sh proba_animacji   # próba eksportu animacji (GRE-189)
 #
@@ -11,6 +12,8 @@
 # archiwum kontrolne build/<cel>_kontrola.zip z wynikiem konwersji: pakuj.py
 # sprawdza w nim komplet plików, a SHA-256 pokazuje powtarzalność budowania.
 # Dane modelu można podmienić: STAR_DANE=/katalog/z/kopią/danych.
+# Próba powtarzalności od pustego katalogu: STAR_MONTAZ_PRZYROSTEK=_swiezy1 dopisuje
+# przyrostek do katalogów montowania w narzędziach konwersji (nowe, puste katalogi).
 #
 # Wymaga `bash tools/setup_cloud.sh` (ścieżka narzędzi: STAR_TOOLCHAIN, domyślnie ~/star-toolchain).
 # Kończy się błędem, gdy eksport, konwerter, pakowanie albo kontrola definicji zgłosi błąd.
@@ -25,8 +28,9 @@ BUILD="$REPO/build"
 
 # paczka | katalog montowania obok ct/base | skrypt modelu | kolor ikony (RGB 0..1) | nazwa pliku .scs | własne ścieżki
 PACZKI=(
-    "akcesorium|eutrack_akc|src/etap0/model_akcesorium.py|0.90 0.45 0.05|eutrack_test0_akcesorium.scs|/vehicle/truck/upgrade/eutrack_test /def/vehicle/truck/scania.r/accessory/f_grill/eutrack_test.sii"
+    "akcesorium|eutrack_akc|src/etap0/model_akcesorium.py|0.90 0.45 0.05|eutrack_test1b_akcesorium.scs|/vehicle/truck/upgrade/eutrack_test /def/vehicle/truck/scania.r/accessory/f_grill/eutrack_test.sii"
     "ciezarowka|eutrack_box|src/etap0/model_ciezarowka.py|0.10 0.35 0.80|eutrack_test0_ciezarowka_best_effort.scs|/vehicle/truck/eutrack_box /def/vehicle/truck/eutrack.box /def/vehicle/f_ /def/vehicle/r_"
+    "star200_test|eutrack_t1b|src/star/eksport_paczka.py|0.16 0.34 0.20|eutrack_test1b_star200.scs|--scisle /vehicle/truck/eutrack_s200 /def/vehicle/truck/eutrack.star200 /def/vehicle/truck_dealer/eutrack /def/vehicle/truck_desktop/eutrack /def/vehicle/truck_company/eutrack /def/camera/ /locale/ /def/vehicle/f_tire/eutrack /def/vehicle/f_disc/eutrack /def/vehicle/f_hub/eutrack /def/vehicle/r_tire/eutrack /def/vehicle/r_disc/eutrack /def/vehicle/r_hub/eutrack"
 )
 
 # cel | katalog montowania obok ct/base | skrypt eksportu | archiwum kontrolne
@@ -43,7 +47,7 @@ done
 mkdir -p "$BUILD"
 
 zbuduj() {
-    local nazwa="$1" mount="$2" skrypt="$3" kolor="$4" plik="$5" wlasne="$6"
+    local nazwa="$1" mount="$2${STAR_MONTAZ_PRZYROSTEK:-}" skrypt="$3" kolor="$4" plik="$5" wlasne="$6"
     local src="$ROOT/ct/$mount" cache="$ROOT/ct/rsrc/$mount/@cache"
     local log="$BUILD/$nazwa" lista="$BUILD/$nazwa/zrodla.txt"
     mkdir -p "$src" "$log"
@@ -77,7 +81,7 @@ zbuduj() {
     tail -1 "$log/konwersja.log"
 
     echo "--- 4/5 pakowanie"
-    "$PY" -I "$REPO/tools/pakuj.py" "$cache" "$lista" "$BUILD/$plik"
+    "$PY" -I "$REPO/tools/pakuj.py" "$cache" "$lista" "$BUILD/$plik" --zasoby-gry "$ZASOBY_GRY"
 
     echo "--- 5/5 kontrola definicji"
     # shellcheck disable=SC2086
@@ -109,7 +113,7 @@ eksportuj_i_konwertuj() {
 }
 
 zbuduj_model() {
-    local nazwa="$1" mount="$2" skrypt="$3" plik="$4"
+    local nazwa="$1" mount="$2${STAR_MONTAZ_PRZYROSTEK:-}" skrypt="$3" plik="$4"
     local src="$ROOT/ct/$mount" cache="$ROOT/ct/rsrc/$mount/@cache" log="$BUILD/$nazwa"
     mkdir -p "$src" "$log"
     echo "=== $nazwa (cel modelowy, bez paczki moda)"

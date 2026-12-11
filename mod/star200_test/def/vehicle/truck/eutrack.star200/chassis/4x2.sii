@@ -1,0 +1,33 @@
+SiiNunit
+{
+# EUTrack, test 1b. Podwozie 4x2 ze skrzynią ładunkową: własny model i kolizja
+# (vehicle/truck/eutrack_s200/podwozie.*). Masa własna 4650 kg (spec.yaml,
+# masy_kg.masa_wlasna) podzielona 55/45 na osie (podział roboczy, szacunek);
+# zbiornik 150 l (spec.yaml).
+accessory_chassis_data : 4x2.eutrack.star200.chassis
+{
+	name: "4x2 skrzyniowy"
+	price: 12000
+	unlock: 0
+	info[]: "4x2"
+	icon: "chassis_man_tgx_4x2"
+
+	model: "/vehicle/truck/eutrack_s200/podwozie.pmd"
+	collision: "/vehicle/truck/eutrack_s200/podwozie.pmc"
+	variant: default
+	look: default
+
+	tank_size: 150
+	lamp_setup: "/def/vehicle/truck/eutrack.star200/lamp_setup.sii"
+
+	# osie od przodu: przednia skrętna, tylna napędzana
+	residual_travel[]: 0.09
+	residual_travel[]: 0.11
+	powered_axle[]: false
+	powered_axle[]: true
+	kerb_weight[]: 2560
+	kerb_weight[]: 2090
+
+@include "sound.sui"
+}
+}

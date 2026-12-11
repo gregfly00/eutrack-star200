@@ -1,0 +1,28 @@
+SiiNunit
+{
+# EUTrack, test 1b. Proste wnętrze kabiny 678 (src/star/wnetrze.py): powłoka,
+# pulpit, tablica z prędkościomierzem, kolumna, fotel; część animowana:
+# kierownica na kości "steering_w" i wskazówka prędkościomierza.
+# Początek układu modelu = oko kierowcy (lokator "interior" kabiny).
+# Bez szyb (glass_panes), wycieraczek i wyświetlacza (dashboard_path).
+accessory_interior_data : standard.eutrack.star200.interior
+{
+	name: "Standard"
+	price: 3000
+	unlock: 0
+	icon: "interior_man_tgx_std"
+
+	model: "/vehicle/truck/eutrack_s200/interior/model.pmd"
+	collision: "/vehicle/truck/eutrack_s200/interior/model.pmc"
+	animated_model: "/vehicle/truck/eutrack_s200/interior/anim.pmd"
+	look: default
+	variant: default
+
+@include "animations.sui"
+@include "sound.sui"
+
+	suitable_for[]: "c678.eutrack.star200.cabin"
+
+@include "seat.sui"
+}
+}

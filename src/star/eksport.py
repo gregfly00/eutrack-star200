@@ -24,7 +24,7 @@ sys.path.insert(0, TU)
 import scs_pomoc as s  # noqa: E402
 import scs_start  # noqa: E402
 
-import geometria as g  # noqa: E402
+import kola_scs  # noqa: E402
 import materialy as m  # noqa: E402
 import parametry  # noqa: E402
 import scena  # noqa: E402
@@ -53,28 +53,7 @@ for nazwa, (czesc, od, do) in sorted(model.kolizje.items()):
 s.eksport(truck, KAT)
 
 # ================================ koła ======================================
-s.nowa_scena()
-modele, szerokosc = scena.zbuduj_kola(p)
-tekstury_kol = m.tekstury_scs(s, KAT_KOLA, [o["star_material"] for ob in modele.values() for o in ob])
-for nazwa in sorted(modele):
-    prawe = modele[nazwa]
-    lewe = []
-    for o in prawe:
-        lewy = g.lustro_x(o, o.name + "_l")
-        lewy["star_material"] = o["star_material"]
-        lewe.append(lewy)
-        o.name = o.name + "_r"
-    for o in prawe + lewe:
-        m.material_scs(o["star_material"], tekstury_kol[o["star_material"]], o)
-    root = s.korzen(nazwa, prawe + lewe, czesci=["l", "r"], warianty={"left": ["l"], "right": ["r"]})
-    for o in prawe:
-        s.do_czesci(o, "r")
-    for o in lewe:
-        s.do_czesci(o, "l")
-    if nazwa in szerokosc:
-        # jak w etapie 0: na zewnętrznej krawędzi opony, w odległości promienia, w części l
-        s.lokator("bb", (szerokosc[nazwa] / 2, -scena.Uklad(p).promien_kola, 0.0), root, "l")
-    s.eksport(root, KAT_KOLA)
+kola_scs.eksportuj(s, p, KAT_KOLA)
 
 print(p.raport())
 s.zakoncz(plik_listy)

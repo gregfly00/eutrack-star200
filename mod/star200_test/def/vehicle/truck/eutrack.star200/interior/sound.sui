@@ -1,0 +1,6 @@
+	# Dźwięki wnętrza: zasoby gry (/sound/truck/default/).
+	sounds[]: "noise|/sound/truck/default/interior_noise.soundref"
+	sounds[]: "weigh_green|/sound/truck/default/interior_weigh_green.soundref"
+	sounds[]: "weigh_red|/sound/truck/default/interior_weigh_red.soundref"
+	sounds[]: "window_click|/sound/truck/default/interior_window_click.soundref"
+	sounds[]: "window_move|/sound/truck/default/interior_window_move.soundref"

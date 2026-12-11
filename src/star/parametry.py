@@ -120,6 +120,9 @@ class Parametry:
                 return s, w, st
         wezel, status = self._spec, None
         for czlon in sciezka.split("."):
+            if isinstance(wezel, list) and czlon.isdigit() and int(czlon) < len(wezel):
+                wezel = wezel[int(czlon)]  # element listy, np. wnetrze...wskazniki.0.u
+                continue
             if not isinstance(wezel, dict) or czlon not in wezel:
                 return None
             if isinstance(wezel.get("status"), str):

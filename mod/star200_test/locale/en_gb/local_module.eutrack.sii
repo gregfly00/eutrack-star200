@@ -1,0 +1,16 @@
+SiiNunit
+{
+# EUTrack, test 1b. Tłumaczenia kluczy @@...@@ z definicji Stara 200 (język: angielski).
+# Teksty bez polskich znaków (bezpieczne dla każdej czcionki gry).
+localization_db : .eutrack.local
+{
+	key[]: "brand_eutrack"
+	val[]: "EUTrack"
+
+	key[]: "series_eutrack_star200"
+	val[]: "Star 200"
+
+	key[]: "truck_browser_brand_eutrack_star200"
+	val[]: "EUTrack Star 200 (test)"
+}
+}

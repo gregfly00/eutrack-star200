@@ -1,0 +1,21 @@
+SiiNunit
+{
+# EUTrack, test 1b. Kabina 678: własny model i kolizja (vehicle/truck/eutrack_s200/kabina.*),
+# jak we wzorcu przez detail_model. Lokator "interior" w modelu wskazuje
+# punkt oka kierowcy, w którym gra stawia model wnętrza.
+# Bez wycieraczek i opuszczanych szyb (brak modeli).
+accessory_cabin_data : c678.eutrack.star200.cabin
+{
+	name: "Kabina 678"
+	price: 6000
+	unlock: 0
+	icon: "cab_man_tgx_c"
+
+	detail_model: "/vehicle/truck/eutrack_s200/kabina.pmd"
+	collision: "/vehicle/truck/eutrack_s200/kabina.pmc"
+	variant: default
+	look: default
+
+@include "sound.sui"
+}
+}

@@ -1,0 +1,8 @@
+	# Ruch głowy kierowcy (metry od oka). Kabina niska i ciasna: mały zapas
+	# w górę i do tyłu (ściana tylna ok. 0,4 m za okiem).
+	seat_left_limit: -0.12
+	seat_right_limit: 0.12
+	seat_up_limit: 0.06
+	seat_down_limit: -0.12
+	seat_front_limit: -0.08
+	seat_back_limit: 0.15

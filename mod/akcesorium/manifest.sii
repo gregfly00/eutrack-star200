@@ -1,11 +1,11 @@
 SiiNunit
 {
-# Paczka testowa etapu 0 projektu EUTrack: akcesorium dla ciężarówek z gry.
+# Paczka testowa projektu EUTrack (etap 0, wydanie 1b: nowy kontener ZIP): akcesorium dla ciężarówek z gry.
 # Plik napisany samodzielnie według opisu w dokumentacji SCS (Mod manager).
 mod_package : .eutrack_akc
 {
-	package_version: "0.0.1-test"
-	display_name: "EUTrack test 0: akcesorium"
+	package_version: "0.0.2-test1b"
+	display_name: "EUTrack test 1b: akcesorium"
 	author: "EUTrack"
 	category[]: "tuning_parts"
 	icon: "mod_icon.jpg"

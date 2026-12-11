@@ -1,0 +1,105 @@
+SiiNunit
+{
+# EUTrack, test 1b. Konfiguracja u dealera, w katalogu własnej marki (eutrack).
+# Części ciężarówki z naszych katalogów, koła z definicji gry (wzorzec działającego moda).
+# Każde akcesorium to osobna jednostka anonimowa (nazwa z kropką na początku).
+vehicle : .eut_s200.dlr
+{
+	accessories[]: .eut_s200.dlr.data
+	accessories[]: .eut_s200.dlr.chassis
+	accessories[]: .eut_s200.dlr.cabin
+	accessories[]: .eut_s200.dlr.interior
+	accessories[]: .eut_s200.dlr.engine
+	accessories[]: .eut_s200.dlr.transm
+	accessories[]: .eut_s200.dlr.head_light
+	accessories[]: .eut_s200.dlr.paint_job
+	accessories[]: .eut_s200.dlr.ftire
+	accessories[]: .eut_s200.dlr.fdisc
+	accessories[]: .eut_s200.dlr.fhub
+	accessories[]: .eut_s200.dlr.fnuts
+	accessories[]: .eut_s200.dlr.rtire
+	accessories[]: .eut_s200.dlr.rdisc
+	accessories[]: .eut_s200.dlr.rhub
+	accessories[]: .eut_s200.dlr.rnuts
+}
+
+vehicle_accessory : .eut_s200.dlr.data
+{
+	data_path: "/def/vehicle/truck/eutrack.star200/data.sii"
+}
+vehicle_accessory : .eut_s200.dlr.chassis
+{
+	data_path: "/def/vehicle/truck/eutrack.star200/chassis/4x2.sii"
+}
+vehicle_accessory : .eut_s200.dlr.cabin
+{
+	data_path: "/def/vehicle/truck/eutrack.star200/cabin/c678.sii"
+}
+vehicle_accessory : .eut_s200.dlr.interior
+{
+	data_path: "/def/vehicle/truck/eutrack.star200/interior/standard.sii"
+}
+vehicle_accessory : .eut_s200.dlr.engine
+{
+	data_path: "/def/vehicle/truck/eutrack.star200/engine/s359.sii"
+}
+vehicle_accessory : .eut_s200.dlr.transm
+{
+	data_path: "/def/vehicle/truck/eutrack.star200/transmission/s5_45.sii"
+}
+vehicle_accessory : .eut_s200.dlr.head_light
+{
+	data_path: "/def/vehicle/truck/eutrack.star200/head_light/standard.sii"
+}
+vehicle_paint_job_accessory : .eut_s200.dlr.paint_job
+{
+	# kolory lakieru (wzorzec podaje je też tutaj); jedna barwa, bez maski
+	base_color: (0.16, 0.34, 0.20)
+	mask_r_color: (0.16, 0.34, 0.20)
+	mask_g_color: (0.16, 0.34, 0.20)
+	mask_b_color: (0.16, 0.34, 0.20)
+	flake_color: (0.16, 0.34, 0.20)
+	flip_color: (0.16, 0.34, 0.20)
+	data_path: "/def/vehicle/truck/eutrack.star200/paint_job/zielony.sii"
+}
+vehicle_wheel_accessory : .eut_s200.dlr.ftire
+{
+	offset: 0
+	data_path: "/def/vehicle/f_tire/1.sii"
+}
+vehicle_wheel_accessory : .eut_s200.dlr.fdisc
+{
+	offset: 0
+	data_path: "/def/vehicle/f_disc/front_disc_01_matt_gray.sii"
+}
+vehicle_wheel_accessory : .eut_s200.dlr.fhub
+{
+	offset: 0
+	data_path: "/def/vehicle/f_hub/front_hub_01.sii"
+}
+vehicle_wheel_accessory : .eut_s200.dlr.fnuts
+{
+	offset: 0
+	data_path: "/def/vehicle/f_nuts/front_nuts_01_steel.sii"
+}
+vehicle_wheel_accessory : .eut_s200.dlr.rtire
+{
+	offset: 0
+	data_path: "/def/vehicle/r_tire/1.sii"
+}
+vehicle_wheel_accessory : .eut_s200.dlr.rdisc
+{
+	offset: 0
+	data_path: "/def/vehicle/r_disc/rear_disc_01_matt_gray.sii"
+}
+vehicle_wheel_accessory : .eut_s200.dlr.rhub
+{
+	offset: 0
+	data_path: "/def/vehicle/r_hub/rear_hub_01.sii"
+}
+vehicle_wheel_accessory : .eut_s200.dlr.rnuts
+{
+	offset: 0
+	data_path: "/def/vehicle/r_nuts/rear_nuts_01_steel.sii"
+}
+}

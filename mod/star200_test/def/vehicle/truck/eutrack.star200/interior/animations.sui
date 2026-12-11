@@ -1,0 +1,6 @@
+	# Animacje wnętrza. Prędkościomierz: animacja 0..1 odpowiada 0..100 km/h
+	# (koniec skali: parametr roboczy predkosciomierz_zakres_kmh).
+	# Kierownicę obraca gra (kość "steering_w"); wheel_anim jest od 1.42 przestarzałe.
+	speedometer_anim: "/vehicle/truck/eutrack_s200/interior/predkosc.pma"
+	speedometer_anim_min: 0
+	speedometer_anim_max: 100

@@ -1,0 +1,15 @@
+SiiNunit
+{
+# Paczka testowa 1b projektu EUTrack: Star 200 (model blokowy) w układzie
+# definicji zgodnym z działającym modem ciężarówki (docs/wzorzec_dzialajacego_moda.md).
+# Plik napisany samodzielnie według opisu w dokumentacji SCS (Mod manager).
+mod_package : .eutrack_t1b
+{
+	package_version: "0.1.0-test1b"
+	display_name: "EUTrack test 1b: Star 200"
+	author: "EUTrack"
+	category[]: "truck"
+	icon: "mod_icon.jpg"
+	description_file: "mod_description.txt"
+}
+}

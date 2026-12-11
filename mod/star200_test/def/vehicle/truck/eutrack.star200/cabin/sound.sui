@@ -1,0 +1,4 @@
+	# Dźwięki kabiny: zasoby gry. Klakson z DAF XF Euro 6 (jedyny znany).
+	sounds[]: "horn|/def/vehicle/truck/daf.xf_euro6/cabin/sound_horn.soundref"
+	sounds[]: "aero_noise|/sound/truck/default/noise_aero.soundref"
+	sounds[]: "rain_noise|/sound/truck/default/noise_rain.soundref"

@@ -1,0 +1,7 @@
+SiiNunit
+{
+# EUTrack, test 1b. Dołącza własne kamery wnętrza Stara 200. Nazwa pliku
+# według zasady gry: <plik bazowy>.<identyfikator moda>.sii, czyli plik
+# dopisuje jednostki do /def/camera/camera_storage.sii zamiast go zastępować.
+@include "units/eutrack_star200.sui"
+}

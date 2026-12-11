@@ -15,6 +15,11 @@ ich ścieżki odczytujemy z plików .pmd, w których są zapisane jawnym tekstem
 Paczka jest bajtowo powtarzalna: stała kolejność plików, stała data, stałe
 atrybuty, stały poziom kompresji.
 
+Postać wpisów ZIP jak w działającym modzie (docs/wzorzec_dzialajacego_moda.md, punkt 1):
+deflate, system utworzenia 0 (DOS), atrybuty zewnętrzne 0, zwykła data
+(2026-01-01 00:00:00 zamiast 1980-01-01), bez wpisów katalogów i bez pól
+dodatkowych; manifest, opis i ikona na początku archiwum.
+
     python -I pakuj.py <katalog_cache> <plik_listy_źródeł> <paczka.scs>
                        [--bez-manifestu] [--zasoby-gry <prefiks> ...]
 
@@ -31,7 +36,8 @@ import zipfile
 
 WYNIK = {".pim": ".pmg", ".pit": ".pmd", ".pic": ".pmc", ".tga": ".dds", ".pia": ".pma"}
 KOPIA = {".tobj", ".sii", ".sui", ".txt", ".jpg", ".mat", ".soundref", ".dat"}
-DATA = (1980, 1, 1, 0, 0, 0)
+DATA = (2026, 1, 1, 0, 0, 0)
+NA_POCZATKU = ("manifest.sii", "mod_description.txt", "mod_icon.jpg")
 
 
 def blad(tekst):
@@ -114,13 +120,19 @@ def main():
     os.makedirs(os.path.dirname(os.path.abspath(paczka)), exist_ok=True)
     tymczasowa = paczka + ".tmp"
     with zipfile.ZipFile(tymczasowa, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as z:
-        for p in sorted(pliki):
+        kolejnosc = [p for p in NA_POCZATKU if p in pliki] + sorted(pliki - set(NA_POCZATKU))
+        for p in kolejnosc:
             info = zipfile.ZipInfo(p, date_time=DATA)
             info.compress_type = zipfile.ZIP_DEFLATED
-            info.external_attr = 0o644 << 16
-            info.create_system = 3
+            info.external_attr = 0
+            info.create_system = 0
+            info.extra = b""
             with open(os.path.join(cache, p), "rb") as f:
                 z.writestr(info, f.read(), compresslevel=9)
+            # writestr podstawia uprawnienia 0o600, gdy atrybuty są zerowe; atrybuty
+            # trafiają tylko do katalogu centralnego (zapisywanego przy zamknięciu),
+            # więc zerujemy je w zapisanym opisie wpisu.
+            z.filelist[-1].external_attr = 0
     os.replace(tymczasowa, paczka)
     print("PACZKA OK: %s (%d plików, %d B)" % (paczka, len(pliki), os.path.getsize(paczka)))
 

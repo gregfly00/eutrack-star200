@@ -1,0 +1,36 @@
+SiiNunit
+{
+# EUTrack, test 1b. Skrzynia S5-45 według spec.yaml (skrzynia_biegow.przelozenia):
+# I 8,47, II 4,68, III 2,72, IV 1,59, V 1,00, R 7,87; most 5,43 (most_napedowy).
+# Przy 2800 obr/min na V biegu ok. 93 km/h (opona 960 mm).
+# Czas zmiany biegu nasz (skrzynia mechaniczna, częściowo bez synchronizacji).
+accessory_transmission_data : s5_45.eutrack.star200.transmission
+{
+	name: "S5-45"
+	price: 2500
+	unlock: 0
+	icon: "transmission_generic"
+	transmission_names: .eut_s200.gears
+	shift_time: 1.2
+	differential_ratio: 5.43
+	ratios_reverse[]: -7.87
+	ratios_forward[]: 8.47
+	ratios_forward[]: 4.68
+	ratios_forward[]: 2.72
+	ratios_forward[]: 1.59
+	ratios_forward[]: 1.0
+
+@include "sound.sui"
+}
+
+transmission_names : .eut_s200.gears
+{
+	neutral: "N"
+	forward[]: "1"
+	forward[]: "2"
+	forward[]: "3"
+	forward[]: "4"
+	forward[]: "5"
+	reverse[]: "R"
+}
+}

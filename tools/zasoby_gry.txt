@@ -1,0 +1,45 @@
+# Zasoby gry, które definicje i materiały moda mogą wskazywać bez kopiowania.
+# Źródło: docs/wzorzec_dzialajacego_moda.md, punkt 5 (działający mod się do nich
+# odwołuje, więc istnieją w grze), oraz preset shadera dodatku SCS (pułapka 17).
+# Używa: tools/sprawdz_sii.py --scisle. Jedna pozycja w wierszu.
+
+# koła
+/def/vehicle/f_tire/1.sii
+/def/vehicle/f_disc/front_disc_01_matt_gray.sii
+/def/vehicle/f_hub/front_hub_01.sii
+/def/vehicle/f_nuts/front_nuts_01_steel.sii
+/def/vehicle/r_tire/1.sii
+/def/vehicle/r_disc/rear_disc_01_matt_gray.sii
+/def/vehicle/r_hub/rear_hub_01.sii
+/def/vehicle/r_nuts/rear_nuts_01_steel.sii
+
+# kamery
+camera.behind.basic
+camera.bumper.basic
+camera.window.basic
+camera.cabin.basic
+camera.wheel.basic
+camera.top.basic
+camera.tv.basic
+camera.wander
+camera.debug
+
+# dźwięki
+/sound/truck/default/noise_aero.soundref
+/sound/truck/default/noise_rain.soundref
+/sound/truck/default/interior_noise.soundref
+/sound/truck/default/interior_weigh_green.soundref
+/sound/truck/default/interior_weigh_red.soundref
+/sound/truck/default/interior_window_click.soundref
+/sound/truck/default/interior_window_move.soundref
+/sound/truck/default/effects_air_cutoff.soundref
+/sound/truck/default/effects_air_gear.soundref
+/sound/truck/default/effects_gear_grind.soundref
+/sound/truck/default/effects_gear_wrong.soundref
+/sound/truck/default/effects_hook_attach.soundref
+/sound/truck/default/effects_hook_detach.soundref
+/sound/truck/default/effects_trailer_cables.soundref
+/def/vehicle/truck/daf.xf_euro6/cabin/sound_horn.soundref
+
+# tekstura odbić z presetów truckpaint i glass (materiały .mat)
+/material/environment/vehicle_reflection.tobj

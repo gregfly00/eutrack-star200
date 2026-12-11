@@ -47,6 +47,13 @@ MATERIALY = {
     "drewno": ("guma", (0.42, 0.30, 0.18)),
     "wnetrze": ("guma", (0.18, 0.18, 0.17)),
     "szyba": ("szyba", (0.60, 0.66, 0.68)),
+    # wnętrze kabiny (paczka testowa 1b): kolory z opisu zdjęć wnętrza w spec.yaml
+    "pulpit": ("guma", (0.42, 0.43, 0.42)),            # szary pulpit
+    "tablica": ("guma", (0.06, 0.06, 0.06)),           # ciemna płyta tablicy
+    "tarcza": ("guma", (0.92, 0.86, 0.52)),            # jasnożółta tarcza prędkościomierza
+    "wskazowka": ("guma", (0.90, 0.12, 0.05)),
+    "obicie": ("guma", (0.03, 0.03, 0.03)),            # czarne obicie fotela
+    "kierownica": ("guma", (0.05, 0.05, 0.05)),
 }
 
 

@@ -194,3 +194,138 @@ kola:
     wartosc: 150
     status: szacunek
     uwagi: "długość piasty tylnej od płaszczyzny tarcz (między oponami bliźniaczymi) na zewnątrz"
+
+# Wnętrze kabiny dla paczki testowej 1b (model wnętrza i kamera, src/star/wnetrze.py).
+# Położenia liczone w układzie modelu (jak kabina). Oko kierowcy wyznacza początek
+# układu modelu wnętrza (lokator "interior" kabiny) i punkt kamery wnętrza.
+wnetrze_kabiny:
+  oko_kierowcy_od_srodka_mm:
+    wartosc: 520
+    status: szacunek
+    uwagi: "odległość oka kierowcy od osi kabiny w lewo (kierownica po lewej); mniej więcej środek lewej połowy kabiny 2150"
+  oko_przed_tylna_sciana_mm:
+    wartosc: 400
+    status: szacunek
+    uwagi: "oko kierowcy przed płaszczyzną tylnej ściany kabiny; postawa wyprostowana, oparcie blisko ściany"
+  oko_nad_podloga_mm:
+    wartosc: 1080
+    status: szacunek
+    uwagi: "wysokość oka nad podłogą kabiny (podloga_kabiny_mm); daje oko ok. 2130 nad jezdnią, w pasie szyb (1730-2245)"
+  pulpit_ponizej_szyby_mm:
+    wartosc: 30
+    status: szacunek
+    uwagi: "górna krawędź pulpitu poniżej dolnej krawędzi szyby czołowej"
+  pulpit_glebokosc_mm:
+    wartosc: 400
+    status: szacunek
+    uwagi: "pulpit jako bryła od przedniej ściany kabiny do tyłu"
+  pochylenie_tablicy_deg:
+    wartosc: 20
+    status: szacunek
+    uwagi: "odchylenie płyty tablicy przyrządów od pionu (górą do przodu)"
+  tablica_szerokosc_mm:
+    wartosc: 760
+    status: szacunek
+    spec: wnetrze.tablica_przyrzadow.wymiary_mm.szerokosc
+    uwagi: "zapas; właściwa wartość w spec.yaml (wnetrze.tablica_przyrzadow.wymiary_mm)"
+  tablica_wysokosc_mm:
+    wartosc: 330
+    status: szacunek
+    spec: wnetrze.tablica_przyrzadow.wymiary_mm.wysokosc
+    uwagi: "jak wyżej"
+  predkosciomierz_u:
+    wartosc: 0.27
+    status: szacunek
+    spec: wnetrze.tablica_przyrzadow.wskazniki.0.u
+    uwagi: "zapas; właściwa wartość w spec.yaml (pierwszy wskaźnik: prędkościomierz)"
+  predkosciomierz_v:
+    wartosc: 0.20
+    status: szacunek
+    spec: wnetrze.tablica_przyrzadow.wskazniki.0.v
+    uwagi: "jak wyżej"
+  predkosciomierz_srednica_mm:
+    wartosc: 140
+    status: szacunek
+    spec: wnetrze.tablica_przyrzadow.wskazniki.0.srednica
+    uwagi: "jak wyżej"
+  predkosciomierz_zakres_kmh:
+    wartosc: 100
+    status: szacunek
+    uwagi: "koniec skali; spec.yaml mówi tylko 'skala co 20 km/h'. Do sprawdzenia na zdjęciu tablicy"
+  predkosciomierz_kat_skali_deg:
+    wartosc: 240
+    status: szacunek
+    uwagi: "kąt obrotu wskazówki od 0 do końca skali"
+  wskazowka_dlugosc_mm:
+    wartosc: 55
+    status: szacunek
+    uwagi: "wizualny"
+  kierownica_srednica_mm:
+    wartosc: 500
+    status: szacunek
+    uwagi: "spec.yaml: 'cienki wieniec dużej średnicy', średnica niezmierzona"
+  kierownica_grubosc_wienca_mm:
+    wartosc: 25
+    status: szacunek
+    uwagi: "wizualny"
+  kierownica_przed_okiem_mm:
+    wartosc: 500
+    status: szacunek
+    uwagi: "środek kierownicy przed okiem kierowcy"
+  kierownica_pod_okiem_mm:
+    wartosc: 500
+    status: szacunek
+    uwagi: "środek kierownicy poniżej oka kierowcy"
+  kierownica_pochylenie_deg:
+    wartosc: 35
+    status: szacunek
+    uwagi: "kąt płaszczyzny wieńca od poziomu (kierownica prawie pozioma, jak w starszych ciężarówkach)"
+  kolumna_dlugosc_mm:
+    wartosc: 600
+    status: szacunek
+    uwagi: "kolumna kierownicy od piasty w dół i do przodu, wzdłuż osi kierownicy"
+  kolumna_srednica_mm:
+    wartosc: 80
+    status: szacunek
+    uwagi: "spec.yaml: okrągła obudowa pod piastą"
+  siedzisko_nad_podloga_mm:
+    wartosc: 380
+    status: szacunek
+    uwagi: "górna powierzchnia siedziska nad podłogą kabiny"
+  siedzisko_szerokosc_mm:
+    wartosc: 480
+    status: szacunek
+    uwagi: "bez pomiaru"
+  siedzisko_glebokosc_mm:
+    wartosc: 450
+    status: szacunek
+    uwagi: "bez pomiaru"
+  siedzisko_grubosc_mm:
+    wartosc: 100
+    status: szacunek
+    uwagi: "wizualny"
+  oparcie_wysokosc_mm:
+    wartosc: 550
+    status: szacunek
+    uwagi: "bez pomiaru"
+  oparcie_grubosc_mm:
+    wartosc: 100
+    status: szacunek
+    uwagi: "wizualny"
+  oparcie_przed_tylna_sciana_mm:
+    wartosc: 100
+    status: szacunek
+    uwagi: "tylna powierzchnia oparcia przed tylną ścianą kabiny"
+
+# Napęd dla definicji pojazdu w paczce testowej 1b. Moc, moment, obroty i
+# przełożenia są w spec.yaml (silnik, skrzynia_biegow, most_napedowy); tu tylko
+# wartości, których źródła nie podają.
+naped_roboczy:
+  obroty_odciecia_regulatora:
+    wartosc: 2950
+    status: szacunek
+    uwagi: "spec.yaml: obroty_maksymalne_regulatora = brak. Nieco powyżej obrotów mocy maksymalnej 2800"
+  podzial_masy_wlasnej_przod:
+    wartosc: 0.55
+    status: szacunek
+    uwagi: "udział osi przedniej w masie własnej (kabina nad osią przednią); bez pomiaru, spec.yaml: naciski_osi = brak"

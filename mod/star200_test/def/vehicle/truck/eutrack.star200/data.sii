@@ -1,0 +1,42 @@
+SiiNunit
+{
+# EUTrack, test 1b. Dane ogólne Stara 200: nazwa (klucze z locale/), kamery,
+# reguły zastępcze. Układ według działającego moda: info[] z kluczami
+# @@...@@, własna kamera wnętrza, koła z definicji gry.
+accessory_truck_data : vehicle.eutrack.star200
+{
+	info[]: "@@brand_eutrack@@"
+	info[]: "@@series_eutrack_star200@@"
+
+	# Kamera wnętrza: własna (def/camera/units/eutrack_star200.sui).
+	# Pozostałe kamery: podstawowe kamery gry.
+	behind_camera: camera.behind.basic
+	interior_camera: camera.interior.eutrack.star200
+	interior_camera_oculus: camera.interior.eutrack.star200.oculus
+	bumper_camera: camera.bumper.basic
+	window_camera: camera.window.basic
+	cabin_camera: camera.cabin.basic
+	wheel_camera: camera.wheel.basic
+	top_camera: camera.top.basic
+	tv_camera: camera.tv.basic
+	wander_camera: camera.wander
+	debug_camera: camera.debug
+
+	# Reguły zastępcze: części ciężarówki z naszych katalogów, koła z gry.
+	fallback[]: "chassis|4x2.sii"
+	fallback[]: "cabin|c678.sii"
+	fallback[]: "interior|standard.sii"
+	fallback[]: "engine|s359.sii"
+	fallback[]: "transmission|s5_45.sii"
+	fallback[]: "head_light|standard.sii"
+	fallback[]: "paint_job|zielony.sii"
+	fallback[]: "f_tire|1.sii"
+	fallback[]: "f_disc|front_disc_01_matt_gray.sii"
+	fallback[]: "f_hub|front_hub_01.sii"
+	fallback[]: "f_nuts|front_nuts_01_steel.sii"
+	fallback[]: "r_tire|1.sii"
+	fallback[]: "r_disc|rear_disc_01_matt_gray.sii"
+	fallback[]: "r_hub|rear_hub_01.sii"
+	fallback[]: "r_nuts|rear_nuts_01_steel.sii"
+}
+}

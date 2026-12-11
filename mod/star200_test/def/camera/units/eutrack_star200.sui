@@ -1,0 +1,32 @@
+# EUTrack, test 1b. Kamera wnętrza Stara 200. Punkt kamery to lokator "interior"
+# kabiny (oko kierowcy, początek układu modelu wnętrza), więc head_offset = 0.
+# Kąty w stopniach, odległości w metrach; wartości nasze, dobrane do ciasnej,
+# niskiej kabiny z kierownicą po lewej i oknem tylnym za plecami.
+vehicle_interior_camera : camera.interior.eutrack.star200
+{
+	mouse_right_limit: -170
+	mouse_left_limit: 190
+	mouse_up_limit: 60
+	mouse_down_limit: -70
+	camera_fov: 68
+	near_plane: 0.1
+	far_plane: 1500
+	mouse_sensitivity: 0.35
+	head_offset: (0, 0, 0)
+	mouse_up_down_default: -10
+}
+
+# To samo dla gogli VR (data.sii: interior_camera_oculus).
+vehicle_interior_camera : camera.interior.eutrack.star200.oculus
+{
+	mouse_right_limit: -170
+	mouse_left_limit: 190
+	mouse_up_limit: 60
+	mouse_down_limit: -70
+	camera_fov: 68
+	near_plane: 0.1
+	far_plane: 1500
+	mouse_sensitivity: 0.35
+	head_offset: (0, 0, 0)
+	mouse_up_down_default: 0
+}

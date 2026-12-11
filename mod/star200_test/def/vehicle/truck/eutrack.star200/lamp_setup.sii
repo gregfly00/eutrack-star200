@@ -1,0 +1,20 @@
+SiiNunit
+{
+# EUTrack, test 1b. Barwy lamp Stara 200 (wskazywane z podwozia: lamp_setup).
+# Kolory liniowe RGB, nasze wartości: żarówki (ciepła biel), pomarańczowe
+# kierunkowskazy, czerwone tylne. Bez wire_composites: model nie ma jeszcze
+# maski świateł, więc nie ma czego przypisywać do kanałów.
+vehicle_lamp_setup : .eut_s200.lamps
+{
+	color_front_positional: (0.95, 0.82, 0.60)
+	color_rear_positional: (0.80, 0.02, 0.01)
+	color_side_positional: (0.95, 0.42, 0.04)
+	color_low_beam: (1.00, 0.86, 0.66)
+	color_high_beam: (1.00, 0.88, 0.70)
+	color_front_turn_signal: (1.00, 0.40, 0.02)
+	color_rear_turn_signal: (1.00, 0.38, 0.02)
+	color_brake: (0.95, 0.03, 0.01)
+	color_reverse: (0.95, 0.90, 0.80)
+	color_daytime_running: (0.95, 0.85, 0.65)
+}
+}

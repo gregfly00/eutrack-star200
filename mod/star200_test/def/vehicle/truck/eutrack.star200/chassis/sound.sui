@@ -1,0 +1,6 @@
+	# Dźwięki podwozia: wyłącznie zasoby gry (/sound/truck/default/).
+	# Bez air_brake, reverse i lift_axle: nie znamy ścieżek w grze.
+	sounds[]: "air_cutoff|/sound/truck/default/effects_air_cutoff.soundref"
+	sounds[]: "hook_attach|/sound/truck/default/effects_hook_attach.soundref"
+	sounds[]: "hook_detach|/sound/truck/default/effects_hook_detach.soundref"
+	sounds[]: "trailer_cables|/sound/truck/default/effects_trailer_cables.soundref"

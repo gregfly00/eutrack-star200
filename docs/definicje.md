@@ -1,5 +1,7 @@
 # Definicje ciężarówki w aktualnej grze
 
+> **Pierwszeństwo:** układ paczki i definicji działającego moda opisany w `docs/wzorzec_dzialajacego_moda.md` jest ważniejszy niż ten dokument (przykład SCS jest z ok. 2015 r.). Paczka testowa 1b (`mod/star200_test/`, `bash tools/build.sh star200_test`) idzie za wzorcem; ten plik opisuje etap 0 i dokumentację.
+
 Stan na 11.12.2026 (zadanie GRE-176). Założona wersja gry: **ETS2 1.61** (niepotwierdzona; narzędzia konwersji 2.21 są opisane jako „1.58+"). Wiki SCS wspomina już atrybut dodany w 1.62 (`doors` w kabinie), więc gra może być nowsza.
 
 Źródła: strony dokumentacji modowania SCS (`modding.scssoft.com/wiki`, czytane 11.12.2026) oraz przykład `sample_truck_base` z SCS Blender Tools, czytany wyłącznie jako wzorzec formatu. Z przykładu niczego nie kopiujemy; nasze definicje są w `mod/` i są napisane od nowa.
