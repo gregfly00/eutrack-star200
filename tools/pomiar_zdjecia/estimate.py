@@ -9,6 +9,9 @@ Metoda (perspektywa jednopunktowa wzdłuż boku pojazdu):
   - wysokość nad jezdnią:  H = Hc + (yh - y) * m(x); linia horyzontu yh i wysokość aparatu Hc
     wynikają z warunku, że środki obu kół leżą na wysokości promienia opony pod obciążeniem.
 
+Uwaga (11.12.2026): wartości wzdłużne z tego skryptu zostały potem skorygowane o ok. 2 procent
+(patrz `poprawka_2026_12_11` w data/spec.yaml); skrypt zostaje jako zapis metody.
+
 Parametry niepewne (xv, m_f, promień) są zmieniane w rozsądnym zakresie; wynik to wartość
 środkowa i rozrzut. Współrzędne odczytane ręcznie z siatki co 10 px (dokładność ok. +/-2 px).
 """

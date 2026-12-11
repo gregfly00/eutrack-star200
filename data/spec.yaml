@@ -59,7 +59,7 @@ kabina:
       cechy: "prosta tłoczona osłona przodu zamiast atrapy, inne błotniki, niżej położone klamki kasetowe, lampy obrysowe na dachu"
       zrodla: [FLEETLOG]
   zmiany_wyposazenia: {wartosc: "po zmianie przepisów: lampy na dachu, tachograf w miejscu prędkościomierza, tylne światła obrysowe, przeciwmgielne i cofania; w późnych egzemplarzach także prostokątne reflektory", status: jedno_zrodlo, zrodla: [FLEETLOG]}
-  wymiary_zewnetrzne_mm: {wartosc: "patrz szacunki_ze_zdjecia", status: szacunek, zrodla: [FOTO_BOK], uwagi: "szerokość kabiny, kąty szyb i kształt naroży nadal bez pomiaru"}
+  wymiary_zewnetrzne_mm: {wartosc: {szerokosc: 2150, dlugosc: 1530, wysokosc_dachu_nad_jezdnia: 2330}, status: szacunek, zrodla: [FOTO_PRZOD_678, FOTO_BOK], uwagi: "szczegóły w sekcjach przod_kabiny_678 i szacunki_ze_zdjecia"}
   decyzja_dla_moda:
     wartosc: "678"
     data: 2026-12-11
@@ -91,10 +91,10 @@ wymiary_mm:
     zrodla: [FOTO_BOK, WIKI_EN]
     uwagi: "pomiar ze zdjęcia: 2330 (2260-2400); zgodne z 2330 podawanym dla Stara 28/29 z tą samą kabiną"
   srednica_zawracania: {wartosc: 12100, status: jedno_zrodlo, zrodla: [LGT]}
-  rozstaw_kol_przod: {wartosc: 1850, status: szacunek, zrodla: [OBLICZENIA], uwagi: "słaby szacunek z szerokości pojazdu i opony, +/- 80; bez pomiaru"}
-  rozstaw_kol_tyl: {wartosc: 1750, status: szacunek, zrodla: [OBLICZENIA], uwagi: "słaby szacunek dla kół bliźniaczych, +/- 80; bez pomiaru"}
-  zwis_przedni: {wartosc: 1250, status: szacunek, zrodla: [FOTO_BOK, OBLICZENIA], uwagi: "długość całkowita 6450 minus rozstaw osi minus zwis tylny; zakres 1170-1310"}
-  zwis_tylny: {wartosc: 1800, status: szacunek, zrodla: [FOTO_BOK], uwagi: "od osi tylnej do końca skrzyni; zakres 1760-1865"}
+  rozstaw_kol_przod: {wartosc: 1870, status: szacunek, zrodla: [OBLICZENIA], uwagi: "słaby szacunek: opona lico w lico z bokiem kabiny 2150, +/- 80; bez pomiaru"}
+  rozstaw_kol_tyl: {wartosc: 1780, status: szacunek, zrodla: [OBLICZENIA], uwagi: "słaby szacunek: zewnętrzna opona bliźniaka lico w lico z bokiem skrzyni 2350, +/- 80; bez pomiaru"}
+  zwis_przedni: {wartosc: 1230, status: szacunek, zrodla: [FOTO_BOK, FOTO_PRZOD_678, OBLICZENIA], uwagi: "do przodu zderzaka; zakres 1170-1290; razem z rozstawem osi i zwisem tylnym daje 6450"}
+  zwis_tylny: {wartosc: 1820, status: szacunek, zrodla: [FOTO_BOK], uwagi: "od osi tylnej do końca skrzyni; zakres 1760-1865"}
   przeswit: {wartosc: null, status: brak}
   wysokosc_podlogi_skrzyni: {wartosc: 1200, status: szacunek, zrodla: [FOTO_BOK], uwagi: "pojazd bez ładunku; zakres 1160-1250"}
   wysokosc_ramy: {wartosc: null, status: brak}
@@ -255,14 +255,16 @@ szacunki_ze_zdjecia:
   status: szacunek
   zrodla: [FOTO_BOK]
   wzdluz_mm:
-    przednia_krawedz_drzwi: {wartosc: -880, zakres: [-895, -855]}
-    tylna_krawedz_drzwi: {wartosc: 25, zakres: [20, 25]}
-    szerokosc_drzwi: {wartosc: 900, zakres: [875, 920]}
-    tylna_sciana_kabiny: {wartosc: 420, zakres: [410, 425]}
-    odstep_kabina_skrzynia: {wartosc: 285, zakres: [280, 290]}
-    przod_skrzyni: {wartosc: 705, zakres: [690, 715]}
-    koniec_skrzyni: {wartosc: 5200, zakres: [5160, 5265]}
-    dlugosc_kabiny: {wartosc: 1570, zakres: [1500, 1650], uwagi: "wyprowadzone: zwis przedni minus ok. 100 mm wysunięcia zderzaka plus 420; narożniki kabiny są ścięte, więc płaska część boku zaczyna się dopiero 880 mm przed osią"}
+    przednia_krawedz_drzwi: {wartosc: -900, zakres: [-930, -860], uwagi: "tu kończy się ścięcie naroża i zaczyna bok kabiny"}
+    tylna_krawedz_drzwi: {wartosc: 20, zakres: [10, 30]}
+    szerokosc_drzwi: {wartosc: 920, zakres: [880, 950]}
+    tylna_sciana_kabiny: {wartosc: 430, zakres: [410, 450]}
+    odstep_kabina_skrzynia: {wartosc: 240, zakres: [190, 290]}
+    przod_skrzyni: {wartosc: 670, zakres: [630, 715]}
+    koniec_skrzyni: {wartosc: 5220, zakres: [5160, 5265]}
+    dlugosc_kabiny: {wartosc: 1530, zakres: [1450, 1600], uwagi: "od płaskiej ściany przedniej do ściany tylnej: 1100 przed osią plus 430 za osią"}
+    przednia_sciana_kabiny: {wartosc: -1100, zakres: [-1170, -1030], uwagi: "przednia krawędź drzwi plus głębokość ścięcia naroża ok. 200"}
+    przod_zderzaka: {wartosc: -1230, zakres: [-1290, -1170], uwagi: "zderzak wysunięty ok. 100-200 przed ścianę przednią; zgodne z długością całkowitą 6450"}
     zbiornik_paliwa: {wartosc: [1220, 2265], uwagi: "lewa strona, między osiami; długość ok. 1045"}
   wysokosci_mm:
     dach_kabiny: {wartosc: 2330, zakres: [2260, 2400]}
@@ -276,14 +278,75 @@ szacunki_ze_zdjecia:
     podloga_skrzyni: {wartosc: 1200, zakres: [1160, 1250]}
     spod_skrzyni: {wartosc: 1130, zakres: [1095, 1165]}
     zbiornik_paliwa: {wartosc: [560, 905], uwagi: "wysokość ok. 340; przy długości 1045 i głębokości ok. 420 daje ok. 150 l, zgodnie z danymi"}
+  poprawka_2026_12_11: "wymiary wzdłużne skorygowane po pomiarze przodu: fragment między narożem a drzwiami to ścięcie naroża (wcześniej wzięte za część boku), a tylne koło bliźniacze leży ok. 120 mm bardziej na zewnątrz niż przednie, co zaniżało skalę o ok. 2 procent"
   nieustalone:
-    - szerokość kabiny (zgrubnie 2300, z dokładnością nie lepszą niż 10 procent)
     - średnica opony (góra opony schowana w nadkolu, dół w trawie)
-    - kształt przodu odmiany 678 (zdjęcie pomiarowe pokazuje odmianę 642)
+
+# Przód kabiny 678 (FOTO_PRZOD_678). Skrypt: tools/pomiar_zdjecia/przod_z_tablicy.py.
+# Skala pozioma z tablicy rejestracyjnej 520 mm w płaszczyźnie przodu; skala pionowa z dwóch
+# wysokości znanych z pomiaru bocznego (dół zderzaka 600, przednia krawędź dachu 2300).
+# Dwa zdjęcia różnych egzemplarzy dały zgodne szerokości (różnice 0,6-2,3 procent).
+# x = odległość od osi symetrii pojazdu, h = wysokość nad jezdnią. Dokładność: szerokości ok. 3 procent, wysokości ok. 4 procent.
+przod_kabiny_678:
+  status: szacunek
+  zrodla: [FOTO_PRZOD_678]
+  bryla:
+    szerokosc_kabiny: {wartosc: 2150, zakres: [2080, 2220], uwagi: "skrzynia 2350 wystaje ok. 100 mm z każdej strony"}
+    plaska_czesc_przodu_szerokosc: {wartosc: 1620, zakres: [1570, 1670]}
+    sciecie_naroza_poprzecznie: {wartosc: 265, zakres: [220, 310]}
+    sciecie_naroza_wzdluznie: {wartosc: 200, zakres: [150, 250]}
+    sciana_sciecia_szerokosc: {wartosc: 335, zakres: [310, 365], uwagi: "na niej kierunkowskaz"}
+  wysokosci_h:
+    zderzak: {wartosc: [600, 835]}
+    panel_dolny_z_wlotami: {wartosc: [835, 1080], uwagi: "między zderzakiem a panelem środkowym"}
+    panel_srodkowy: {wartosc: [1080, 1540], uwagi: "tłoczony, szerokość równa płaskiej części przodu"}
+    pas_pod_szyba: {wartosc: [1540, 1715]}
+    szyba_czolowa: {wartosc: [1750, 2245], uwagi: "zgodne z szybą boczną 1730-2235 z pomiaru bocznego"}
+    przednia_krawedz_dachu: {wartosc: 2300, uwagi: "wysokość odniesienia"}
+  elementy:
+    znak_firmowy: {x: 0, h: 1465, srednica: 110}
+    napis: {szerokosc: 825, h: [1300, 1375], uwagi: "cztery litery, wyśrodkowany"}
+    wloty_gorne: {szerokosc: 850, h: [1160, 1280], uwagi: "rząd szczelin pod napisem"}
+    wloty_boczne: {x: [540, 690], h: [1175, 1265], uwagi: "małe szczeliny po obu stronach wlotów górnych; odczytane tylko po jednej stronie"}
+    wloty_dolne: {szerokosc: 855, h: [865, 1060]}
+    kierunkowskazy: {h: [1110, 1235], dlugosc: 250, uwagi: "na ścianach ścięcia naroży"}
+    reflektory: {x_srodka_pary: 705, odstep_osi_w_parze: 170, srednica: 140, h_osi: 705, uwagi: "dwie pary okrągłych lamp w zderzaku"}
+    zderzak: {plaska_czesc_szerokosc: 1960, wysuniecie_przed_sciane: 150, uwagi: "końce skośne, sięgają mniej więcej szerokości kabiny; wysunięcie 100-200"}
+    lampy_obrysowe: {uwagi: "przy przednich narożach dachu; położenie niezmierzone"}
+
+# Wnętrze (FOTO_WNETRZE): spis elementów z dwóch zdjęć wnętrza. Odmiana kabiny na tych
+# zdjęciach nie jest ustalona, a tablica jest częściowo zasłonięta kierownicą, więc położenia
+# są przybliżone (ok. 15 procent). u, v = położenie na tablicy: u od lewej (0) do prawej (1), v od góry (0) do dołu (1).
+wnetrze:
+  status: szacunek
+  zrodla: [FOTO_WNETRZE]
+  tablica_przyrzadow:
+    ksztalt: "ciemna płyta w obudowie na szarym pulpicie przed kierowcą; lewa część ze wskaźnikami wyższa, prawa z przełącznikami niższa"
+    wymiary_mm: {szerokosc: 760, wysokosc: 330, uwagi: "przy założeniu prędkościomierza o średnicy 140 mm; +/- 20 procent"}
+    wskazniki:
+      - {nazwa: predkosciomierz, u: 0.27, v: 0.20, srednica: 140, uwagi: "największy, jasnożółta tarcza, skala co 20 km/h"}
+      - {nazwa: wskaznik_zespolony, u: 0.08, v: 0.20, srednica: 100, uwagi: "po lewej od prędkościomierza, tarcza żółto-czarna z symbolem; funkcja nieustalona"}
+      - {nazwa: wskaznik_z_sektorami, u: 0.45, v: 0.72, srednica: 90, uwagi: "biała tarcza z polami czerwonym i zielonym; prawdopodobnie ciśnienie powietrza lub oleju"}
+      - {nazwa: wskazniki_dodatkowe, liczba: 2, uwagi: "widoczne tylko na drugim zdjęciu, poniżej dwóch górnych; funkcje i położenia nieustalone"}
+    kontrolki:
+      - {rzad: gorny, u: [0.50, 0.75], v: 0.55, kolory: [czerwona_duza, czerwona, zielona, zielona, zielona], uwagi: "obok okrągły przycisk"}
+      - {rzad: dolny, u: [0.50, 0.75], v: 0.78, kolory: [czerwona, pomaranczowa, fioletowa, czerwona, czerwona]}
+      - {pojedyncza: czerwona, u: 0.38, v: 0.22, uwagi: "obok prędkościomierza"}
+    przelaczniki: {liczba: 5, typ: dzwigienkowe, u: [0.45, 0.85], v: [0.25, 0.45], uwagi: "ułożone schodkowo ku prawej, z tabliczkami opisowymi"}
+    stacyjka: {u: 0.50, v: 0.92, uwagi: "pod wskaźnikiem z sektorami"}
+  kierownica: {ramiona: 2, uwagi: "cienki wieniec dużej średnicy, żebrowane ramiona, duża okrągła piasta; średnica niezmierzona"}
+  kolumna: {uwagi: "okrągła obudowa pod piastą"}
+  drzwi: {uwagi: "boczek z płyty o rysunku drewna, korbka szyby, uchylna szybka narożna"}
+  siedzenia: {uwagi: "osobny fotel kierowcy, szerokie siedzisko pasażera; czarne obicie"}
+  nieustalone:
+    - odmiana kabiny na zdjęciach wnętrza (642, 642M czy 678)
+    - funkcje trzech z pięciu wskaźników i zakresy skal
+    - średnica kierownicy, położenie dźwigni zmiany biegów i hamulca ręcznego
+    - czy w kabinie 678 w miejscu prędkościomierza był tachograf (tak podaje FLEETLOG dla późnych egzemplarzy)
 
 braki_po_szacowaniu:
-  - szerokość kabiny, rozstaw kół, prześwit, wysokość ramy (tylko zgrubne szacunki albo brak)
-  - geometria przodu kabiny 678: osłona, błotniki, rozmieszczenie lamp - do wymierzenia ze zdjęć frontalnych
-  - układ tablicy przyrządów (które wskaźniki, zakresy skal, kontrolki, przełączniki)
+  - rozstaw kół, prześwit, wysokość ramy (tylko zgrubne szacunki albo brak)
+  - położenie lamp obrysowych na dachu, kształt błotników i klamek odmiany 678
+  - tablica przyrządów: funkcje części wskaźników, zakresy skal, dokładne położenia (potrzebne zdjęcie na wprost)
   - rozmieszczenie akumulatorów, zbiornika powietrza, koła zapasowego
   - naciski osi, napięcie instalacji, obroty maksymalne regulatora
