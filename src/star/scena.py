@@ -41,7 +41,9 @@ def zbuduj_ciezarowke(p):
     }
 
     # Lokator "cabin" jak w etapie 0: środek kabiny na wysokości górnej półki ramy.
-    kab = [o for o in obiekty if o["star_czesc"] == "cab"]
+    # bez detali zewnętrznych (lusterka, daszek, błotniki...): lokator i kolizja
+    # zależą tylko od bryły kabiny
+    kab = [o for o in obiekty if o["star_czesc"] == "cab" and not o.get("star_detal")]
     mn, mx = g.obwiednia(kab)
     lokator_kabiny = (0.0, (mn[1] + mx[1]) / 2, p.m("gora_ramy_mm"))
 

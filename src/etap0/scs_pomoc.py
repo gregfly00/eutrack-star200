@@ -79,10 +79,13 @@ def wymiar_ze_spec(klucz, plik=None):
 
 # --- tekstury -------------------------------------------------------------
 
-def tekstura(katalog_wzgledny, nazwa, kolor_a, kolor_b, kratka=8, ramka=None, rozmiar=256):
+def tekstura(katalog_wzgledny, nazwa, kolor_a, kolor_b, kratka=8, ramka=None, rozmiar=256, alfa=None):
     """Generuje teksturę TGA w kratkę (własny wzór) i plik TOBJ obok.
 
     kolor_a, kolor_b: RGB 0..1. ramka: kolor obwódki pól albo None.
+    alfa: None = TGA bez kanału alfa (jak dotąd); liczba 0..1 = TGA 32-bitowa
+    z tą wartością alfa (w shaderach SCS alfa tekstury bazowej to zwykle maska
+    odblasku i odbić otoczenia).
     Zwraca ścieżkę tekstury w zapisie dodatku SCS ("//katalog/nazwa.tga").
     """
     katalog = os.path.join(_korzen_moda, katalog_wzgledny)
@@ -97,7 +100,9 @@ def tekstura(katalog_wzgledny, nazwa, kolor_a, kolor_b, kratka=8, ramka=None, ro
         brzeg = ((x % pole) < 2) | ((y % pole) < 2)
         piksele[brzeg, :3] = ramka
 
-    obraz = bpy.data.images.new(nazwa, rozmiar, rozmiar, alpha=False)
+    if alfa is not None:
+        piksele[..., 3] = alfa
+    obraz = bpy.data.images.new(nazwa, rozmiar, rozmiar, alpha=alfa is not None)
     obraz.pixels.foreach_set(piksele.ravel())
     obraz.file_format = "TARGA"
     obraz.filepath_raw = os.path.join(katalog, nazwa + ".tga")

@@ -256,3 +256,71 @@ def obwiednia(obiekty):
                 mn[i] = min(mn[i], p[i])
                 mx[i] = max(mx[i], p[i])
     return mn, mx
+
+
+# --- pomocnicze dla kabiny 678 (GRE-192, GRE-193) ------------------------------
+
+def prostokat_zaokraglony(u0, u1, v0, v1, r, kroki=6):
+    """Wielokąt 2D (lista (u, v), przeciwnie do ruchu wskazówek zegara) prostokąta
+    o zaokrąglonych narożnikach promienia r (r ograniczany do połowy boku)."""
+    r = max(0.0, min(r, (u1 - u0) / 2 - 1e-6, (v1 - v0) / 2 - 1e-6))
+    if r <= 1e-6:
+        return [(u0, v0), (u1, v0), (u1, v1), (u0, v1)]
+    wynik = []
+    for (cu, cv, a0) in ((u1 - r, v0 + r, -90.0), (u1 - r, v1 - r, 0.0), (u0 + r, v1 - r, 90.0), (u0 + r, v0 + r, 180.0)):
+        for k in range(kroki + 1):
+            a = math.radians(a0 + 90.0 * k / kroki)
+            wynik.append((cu + r * math.cos(a), cv + r * math.sin(a)))
+    return wynik
+
+
+def pret(nazwa, a, b, promien, boki=8):
+    """Pręt (graniastosłup o przekroju wielokąta foremnego) od punktu a do b."""
+    a, b = Vector(a), Vector(b)
+    os_ = (b - a).normalized()
+    pom = Vector((0.0, 0.0, 1.0)) if abs(os_.z) < 0.9 else Vector((1.0, 0.0, 0.0))
+    e1 = os_.cross(pom).normalized()
+    e2 = os_.cross(e1)
+    pkt = []
+    for k in range(boki):
+        t = 2 * math.pi * (k + 0.5) / boki
+        d = e1 * (promien * math.cos(t)) + e2 * (promien * math.sin(t))
+        pkt += [tuple(a + d), tuple(b + d)]
+    return otoczka(nazwa, pkt)
+
+
+def pogrub(obj, grubosc, przesuniecie=0.0):
+    """Pogrubienie powierzchni (Solidify); przesuniecie: -1 do środka, 0 symetrycznie, 1 na zewnątrz."""
+    mod = obj.modifiers.new("pogrub", "SOLIDIFY")
+    mod.thickness = grubosc
+    mod.offset = przesuniecie
+    mod.use_even_offset = True
+    zastosuj_modyfikatory(obj)
+    _popraw_uv(obj)
+    return obj
+
+
+def z_wielokatow(nazwa, wielokaty, gladki=False):
+    """Obiekt z listy wielokątów 3D (każdy: lista punktów); wspólne punkty są łączone."""
+    bm = bmesh.new()
+    for w in wielokaty:
+        bm.faces.new([bm.verts.new(p) for p in w])
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return obiekt_z_bmesh(nazwa, bm, gladki)
+
+
+def pierscien_bryla(nazwa, wew, zew, gladki=False):
+    """Bryła zamknięta z czterech pętli o tej samej liczbie punktów:
+    wew = (pętla_przód, pętla_tył) krawędzi wewnętrznej, zew = to samo dla zewnętrznej
+    (np. uszczelka szyby: pierścień o grubości między przodem a tyłem)."""
+    (wp, wt), (zp, zt) = wew, zew
+    n = len(wp)
+    sciany = []
+    for i in range(n):
+        j = (i + 1) % n
+        sciany.append([wp[i], wp[j], zp[j], zp[i]])   # przód
+        sciany.append([wt[i], zt[i], zt[j], wt[j]])   # tył
+        sciany.append([wp[i], wt[i], wt[j], wp[j]])   # ściana wewnętrzna
+        sciany.append([zp[i], zp[j], zt[j], zt[i]])   # ściana zewnętrzna
+    return z_wielokatow(nazwa, sciany, gladki)

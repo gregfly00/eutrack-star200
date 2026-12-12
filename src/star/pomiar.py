@@ -31,7 +31,11 @@ def zmierz(p, model, kola):
     mm = 1000.0
     y_os_p = _srodek("wheel_f_1_0_f_tire", 1)
     y_os_t = _srodek("wheel_r_1_0_r_tire", 1)
-    mn_all, mx_all = g.obwiednia(model.obiekty + kola)
+    # bez detali zewnętrznych kabiny (lusterka, kierunkowskazy boczne...): wymiary nadwozia
+    bryly = [o for o in model.obiekty if not o.get("star_detal")]
+    mn_all, mx_all = g.obwiednia(bryly + kola)
+    lusterka = [o for o in model.obiekty if o.name.startswith("lusterko_obudowa")]
+    mn_lus, mx_lus = g.obwiednia(lusterka)
     kab = bpy.data.objects["kabina_powloka"]
     mn_k, mx_k = _ob("kabina_powloka")
     czolo = [kab.matrix_world @ v.co for v in kab.data.vertices if (kab.matrix_world @ v.co).y > mx_k[1] - 1e-4]
@@ -56,7 +60,9 @@ def zmierz(p, model, kola):
          (mx_all[1] - mn_all[1]) * mm),
         ("zwis przedni (do przodu zderzaka)", p.mm("zwis_przedni"), "spec: wymiary_mm.zwis_przedni", (mx_all[1] - y_os_p) * mm),
         ("zwis tylny (do końca skrzyni)", p.mm("zwis_tylny"), "spec: wymiary_mm.zwis_tylny", (y_os_t - mn_all[1]) * mm),
-        ("szerokość całkowita", p.mm("wymiary_mm.szerokosc"), "spec: wymiary_mm.szerokosc", (mx_all[0] - mn_all[0]) * mm),
+        ("szerokość całkowita (bez lusterek)", p.mm("wymiary_mm.szerokosc"), "spec: wymiary_mm.szerokosc", (mx_all[0] - mn_all[0]) * mm),
+        ("rozpiętość lusterek (informacyjnie)", 2480, "spec: wymiary_mm.szerokosc.inne 2480, 'być może z lusterkami' (niepewne)",
+         (mx_lus[0] - mn_lus[0]) * mm),
         ("wysokość kabiny (dach)", p.mm("wysokosc_kabiny"), "spec: wymiary_mm.wysokosc_kabiny", mx_k[2] * mm),
         ("szerokość kabiny", p.mm("szerokosc_kabiny"), "spec: przod_kabiny_678.bryla", (mx_k[0] - mn_k[0]) * mm),
         ("płaska część przodu kabiny", p.mm("plaska_czesc_przodu_szerokosc"), "spec: przod_kabiny_678.bryla", plaski_przod * mm),

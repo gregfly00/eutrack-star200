@@ -21,6 +21,23 @@ nasze wartości atrybutów. Wybór (GRE-187, opis w CLAUDE.md, pułapka 17):
 Kolory są wyborem do podglądu i do tekstur blokowych (jednolity kolor,
 generowany skryptem), nie wymiarem, więc są tutaj, a nie w danych.
 
+Lakier kabiny (GRE-193, poprawka po teście 1c, gdzie kabina w grze wyglądała na
+szaro-fioletową z mocnym odbiciem nieba):
+  - W shaderze truckpaint kolor tekstury bazowej jest MNOŻONY przez kolor lakieru
+    z definicji (base_color z paint_job), a kanał alfa tekstury bazowej jest maską
+    odblasku i odbić otoczenia (tak buduje ten shader dodatek SCS: węzeł
+    "BasePaintMult" mnoży kolor tekstury przez kolor lakieru, a "Weighted Alpha"
+    z alfy tekstury steruje odbiciem). We wzorcu SCS tekstura lakierowanej części
+    jest prawie biała (ok. 0,9) z alfą ok. 0,8, a materiał ma env_factor 0,3.
+  - Kolory w definicjach SCS są liniowe (wzorzec: base_color 0,0664 dla ciemnej
+    szarości). Dotąd tekstura miała ciemną zieleń (0,16; 0,34; 0,20 w sRGB), lakier
+    tę samą trójkę jako kolor liniowy, a alfa tekstury była pełna (1,0): kolor
+    bazowy wychodził bardzo ciemny, a odbicie nieba w pełnej sile - stąd szary fiolet.
+  - Teraz: zieleń z zdjęć (sRGB) jest w teksturze, lakier w definicjach jest biały
+    (1, 1, 1), więc kolor wychodzi ten sam bez względu na to, czy gra nakłada
+    lakier na dany model; alfa tekstury 0,3 ogranicza odbicie (nasz materiał nie
+    ma atrybutu env_factor, bo preset dodatku go nie zawiera, więc maską jest alfa).
+
 Materiały do podglądu (Cycles) są osobne: zwykły Principled BSDF w tych
 samych kolorach, bez dodatku SCS.
 """
@@ -37,9 +54,17 @@ RODZAJE = {
     "szyba": ("glass", {"tint": (0.80, 0.86, 0.86), "tint_opacity": 0.15}),
 }
 
-# materiał -> (rodzaj, kolor tekstury RGB 0..1)
+# alfa tekstury bazowej (maska odblasku i odbić) dla materiałów, które jej potrzebują;
+# pozostałe tekstury są bez kanału alfa (jak dotąd)
+ALFA = {
+    "lakier_kabiny": 0.3,
+}
+
+# materiał -> (rodzaj, kolor tekstury RGB 0..1, sRGB)
 MATERIALY = {
-    "lakier_kabiny": ("lakier", (0.16, 0.34, 0.20)),   # zielony, jak na części zdjęć odmiany 678
+    # zieleń kabiny z próbek zdjęć nr 6 i nr 3 (nasłonecznione drzwi i czoło, uśrednione:
+    # ok. (16..25, 99..191, 63..126) w 8 bitach); patrz opis lakieru wyżej
+    "lakier_kabiny": ("lakier", (0.07, 0.50, 0.32)),
     "lakier_skrzyni": ("lakier", (0.62, 0.12, 0.08)),  # czerwona skrzynia
     "rama": ("metal", (0.08, 0.08, 0.08)),
     "obrecz": ("metal", (0.45, 0.45, 0.42)),
@@ -54,6 +79,11 @@ MATERIALY = {
     "wskazowka": ("guma", (0.90, 0.12, 0.05)),
     "obicie": ("guma", (0.03, 0.03, 0.03)),            # czarne obicie fotela
     "kierownica": ("guma", (0.05, 0.05, 0.05)),
+    # detale kabiny 678 (GRE-192/193)
+    "guma_czarna": ("guma", (0.03, 0.03, 0.03)),       # uszczelki, szczeliny wlotów, napis, wycieraczki
+    "lampa": ("metal", (0.86, 0.86, 0.82)),            # klosze reflektorów i lamp obrysowych
+    "kierunkowskaz": ("metal", (0.95, 0.42, 0.05)),    # pomarańczowe klosze
+    "chrom": ("metal", (0.72, 0.72, 0.72)),            # obręcze lamp, lusterka, uchwyty klamek
 }
 
 
@@ -78,6 +108,10 @@ def material_podgladu(nazwa):
     bsdf = mat.node_tree.nodes.get("Principled BSDF")
     bsdf.inputs["Base Color"].default_value = tuple(_liniowy(c) for c in kolor) + (1.0,)
     bsdf.inputs["Roughness"].default_value = {"lakier": 0.35, "guma": 0.9, "metal": 0.45, "szyba": 0.05}[rodz]
+    if nazwa in ("lampa", "kierunkowskaz"):
+        bsdf.inputs["Roughness"].default_value = 0.2
+        bsdf.inputs["Emission Color"].default_value = tuple(_liniowy(c) for c in kolor) + (1.0,)
+        bsdf.inputs["Emission Strength"].default_value = 0.15
     if rodz == "metal":
         bsdf.inputs["Metallic"].default_value = 0.6
     if rodz == "szyba":
@@ -158,7 +192,7 @@ def tekstury_scs(pomoc, katalog_wzgledny, nazwy):
     wynik = {}
     for n in sorted(set(nazwy)):
         kolor = MATERIALY[n][1]
-        wynik[n] = pomoc.tekstura(katalog_wzgledny, "s200_" + n, kolor, kolor, kratka=1, rozmiar=64)
+        wynik[n] = pomoc.tekstura(katalog_wzgledny, "s200_" + n, kolor, kolor, kratka=1, rozmiar=64, alfa=ALFA.get(n))
     return wynik
 
 

@@ -92,5 +92,29 @@ def zbuduj(p, u):
         naroza += [(sx * pz, y_zderzak_przod, z) for sx in (-1, 1)]
         naroza += [(sx * pk, y_zderzak_przod - gl / 2, z) for sx in (-1, 1)]
         naroza += [(sx * pk, y_zderzak_tyl, z) for sx in (-1, 1)]
-    wynik.append(oznacz(g.otoczka("zderzak", naroza), "rama", "chs"))
+    zderzak = g.otoczka("zderzak", naroza)
+
+    # reflektory (GRE-193): dwie pary okrągłych lamp w gniazdach zderzaka, z chromowaną
+    # obręczą i lekko wypukłym kloszem (przod_kabiny_678.elementy.reflektory)
+    el = "przod_kabiny_678.elementy.reflektory."
+    r_l = p.m(el + "srednica") / 2
+    x_pary, odst, h_osi = p.m(el + "x_srodka_pary"), p.m(el + "odstep_osi_w_parze"), p.m(el + "h_osi")
+    wneka, obr = p.m("reflektor_wneka_mm"), p.m("reflektor_obrecz_mm")
+    srodki = [(sx * (x_pary + dx * odst / 2), h_osi) for sx in (-1, 1) for dx in (-1, 1)]
+    gniazda, lampy, obrecze = [], [], []
+    from mathutils import Matrix
+    do_y = Matrix.Rotation(1.5707963267948966, 4, "Z")    # oś X brył obrotowych -> oś Y
+    for i, (x, z) in enumerate(srodki):
+        gniazda.append(g.walec("ciecie_reflektor", r_l + obr * 0.5, 2 * wneka, srodek=(x, y_zderzak_przod, z), os="y", boki=32))
+        klosz = g.obrot("klosz_%d" % i, [(0.0, 0.0), (0.0, r_l), (0.006, r_l * 0.97), (0.012, r_l * 0.8), (0.016, r_l * 0.45),
+                                         (0.018, 0.0)], boki=32)
+        obrecz = g.obrot("obrecz_%d" % i, [(0.0, r_l - 0.004), (0.010, r_l - 0.004), (0.012, r_l + obr * 0.5),
+                                            (0.0, r_l + obr * 0.5)], boki=32)
+        for o, lista in ((klosz, lampy), (obrecz, obrecze)):
+            o.data.transform(Matrix.Translation((x, y_zderzak_przod - wneka + 0.004, z)) @ do_y)
+            lista.append(o)
+    g.odejmij(zderzak, gniazda)
+    wynik.append(oznacz(zderzak, "rama", "chs"))
+    wynik.append(oznacz(g.polacz("reflektory", lampy, gladki=True), "lampa", "chs"))
+    wynik.append(oznacz(g.polacz("reflektory_obrecze", obrecze), "chrom", "chs"))
     return wynik

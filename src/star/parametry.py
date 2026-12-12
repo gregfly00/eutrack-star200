@@ -16,6 +16,10 @@ spec.yaml w dowolnej sekcji (np. `szerokosc_kabiny: {wartosc: 2290, ...}`)
 zastępuje wartość roboczą bez zmian w kodzie. Wartości `null` i status `brak`
 traktujemy jak brak wpisu.
 
+Pełna ścieżka z kropkami może też wskazywać zwykłą liczbę bez pola `wartosc`
+(np. `przod_kabiny_678.elementy.napis.szerokosc`), jeśli żaden wpis z polem
+`wartosc` nie pasuje.
+
 Gdy nazwa pasuje w spec.yaml do kilku węzłów o różnych liczbach, odczyt kończy
 się błędem z listą ścieżek: trzeba wtedy użyć dłuższej nazwy albo dopisać do
 wpisu w parametry_robocze.yaml pole `spec: <pełna.ścieżka>`.
@@ -149,6 +153,10 @@ class Parametry:
                         break
             if trafienie is None:
                 trafienie, plik = rob, PLIK_ROBOCZE
+        if trafienie is None and "." in nazwa:
+            # pełna ścieżka w spec.yaml do zwykłej liczby bez pola `wartosc`
+            # (np. przod_kabiny_678.elementy.napis.szerokosc)
+            trafienie, plik = self._sciezka_spec(nazwa), PLIK_SPEC
         if trafienie is None:
             raise BladParametru("Brak parametru '%s' w %s i %s (katalog %s)" % (
                 nazwa, PLIK_SPEC, PLIK_ROBOCZE, self.katalog))

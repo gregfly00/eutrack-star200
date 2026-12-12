@@ -20,25 +20,69 @@
 
 kabina:
   zaokraglenie_krawedzi_dachu_mm:
+    wartosc: 50
+    status: szacunek
+    uwagi: "promień zaokrąglenia krawędzi dachu (dookoła). GRE-192: na zdjęciach nr 6 i nr 3 krawędź dachu nad drzwiami jest łagodnie zaokrąglona, a górna ramka drzwi kończy się tuż pod nią; 50 mieści górną krawędź drzwi (szyba 2235 + ramka górna 20) na płaskim boku (2330 - wypukłość 25 - 50 = 2255)"
+  wypuklosc_dachu_mm:
+    wartosc: 25
+    status: szacunek
+    uwagi: "łuk poprzeczny dachu: o ile środek dachu (2330) jest wyżej niż krawędź przy bokach. Wynika z danych: dach 2330 (wysokosc_kabiny) wobec przedniej krawędzi dachu 2300 (przod_kabiny_678); część różnicy to zaokrąglenie krawędzi"
+  promien_naroza_tylnego_mm:
+    wartosc: 60
+    status: szacunek
+    uwagi: "pionowe tylne naroża kabiny; na zdjęciu nr 6 tylny słupek jest wyraźnie zaokrąglony, promień na oko"
+  promien_krawedzi_sciecia_mm:
     wartosc: 40
     status: szacunek
-    uwagi: "ścięcie krawędzi dachu zamiast zaokrąglenia; wybrane tak, żeby górna krawędź drzwi (szyba + ramka) mieściła się na płaskim boku. Dla porównania: przednia krawędź dachu 2300 wobec dachu 2330 (przod_kabiny_678)"
+    uwagi: "pionowa krawędź między ścianą ścięcia naroża a bokiem (przy przedniej krawędzi drzwi); łagodna na zdjęciach nr 6 i nr 3. Krawędź czoło - ścięcie jest ostra (przetłoczenie)"
   pochylenie_szyby_przedniej_deg:
     wartosc: 8
     status: szacunek
-    uwagi: "odchylenie czoła kabiny od pionu powyżej dolnej krawędzi szyby czołowej (przod_kabiny_678.wysokosci_h.szyba_czolowa); bez pomiaru, do sprawdzenia na zdjęciu z boku"
-  szerokosc_slupka_a_mm:
+    uwagi: "odchylenie czoła kabiny od pionu powyżej dolnej krawędzi szyby czołowej (przod_kabiny_678.wysokosci_h.szyba_czolowa). GRE-192: na zdjęciu nr 6 obie krawędzie boczne szyby przesuwają się ku tyłowi o ok. 20-25 px na wysokości szyby (ok. 500 mm), co przy tej kamerze odpowiada kilku stopniom; 8 zostaje jako wartość robocza"
+  slupek_a_na_scieciu_mm:
+    wartosc: 70
+    status: szacunek
+    uwagi: "GRE-192: szyba czołowa 678 jest gięta i zachodzi na ściany ścięć naroży (zdjęcia nr 6 i nr 3: krawędź szyby po stronie bliższej leży za przetłoczeniem czoło - ścięcie, tuż przy drzwiach). Wartość = szerokość słupka A mierzona po ścianie ścięcia od jej tylnej krawędzi; na zdjęciu nr 6 słupek jest ok. 4-5 razy węższy niż ściana ścięcia (335)"
+  promien_narozy_szyby_czolowej_mm:
     wartosc: 90
     status: szacunek
-    uwagi: "odstęp szyby czołowej od krawędzi płaskiej części przodu (1620 w spec.yaml); szerokości szyby pomiar przodu nie podaje"
-  szerokosc_slupka_srodkowego_mm:
-    wartosc: 0
+    uwagi: "zaokrąglenie narożników szyby czołowej w rozwinięciu przodu; zdjęcia nr 6 i nr 3, na oko"
+  uszczelka_szyby_szerokosc_mm:
+    wartosc: 18
     status: szacunek
-    uwagi: "0 = jedna tafla. Na obu zdjęciach przodu kabiny 678 (FOTO_PRZOD_678) szyba czołowa jest jednoczęściowa, bez słupka środkowego (przegląd GRE-190, 11.12.2026)"
+    uwagi: "wizualny: widoczna szerokość czarnej uszczelki dookoła szyby czołowej"
+  zakladka_szyby_mm:
+    wartosc: 10
+    status: szacunek
+    uwagi: "wizualny: o ile szyby wchodzą pod krawędź otworu (w grubość powłoki). Tabela pomiaru (pomiar.py) zakłada 10 mm przy szybie czołowej"
   ramka_szyby_drzwi_mm:
     wartosc: 40
     status: szacunek
     uwagi: "pas blachy drzwi wokół szyby bocznej; wyznacza też górną krawędź drzwi (szyba + ramka)"
+  ramka_szyby_drzwi_przod_mm:
+    wartosc: 70
+    status: szacunek
+    uwagi: "pas blachy drzwi przed szybą drzwi. Zdjęcie nr 5 (642): szyba ok. 21 px (ok. 170 mm) za przednią krawędzią drzwi, ale w tym jest słupek A z lusterkiem; runda porównania 1 ze zdjęciem nr 3 (678): szyba drzwi zaczyna się tuż za słupkiem A, więc 70"
+  ramka_szyby_drzwi_gora_mm:
+    wartosc: 20
+    status: szacunek
+    uwagi: "pas blachy nad szybą drzwi; górna krawędź drzwi = gorna_krawedz_szyby_bocznej + ta wartość (pod zaokrągleniem dachu)"
+  promien_narozy_szyb_bocznych_mm:
+    wartosc: 55
+    status: szacunek
+    uwagi: "zaokrąglenie narożników szyby drzwi i tylnej szyby bocznej; zdjęcia nr 5 i nr 6, na oko"
+  szyba_boczna_tylna_odstep_mm:
+    wartosc: 50
+    status: szacunek
+    uwagi: "odstęp tylnej szyby bocznej od tylnej krawędzi drzwi. Zdjęcie nr 5: od krawędzi drzwi do tyłu kabiny 54 px, z tego słupek 6 px, szyba 35 px, tylny słupek 13 px; przeliczone na 410 mm (430 - 20 w szacunki_ze_zdjecia) daje 45 / 265 / 100 mm"
+  szyba_boczna_tylna_szerokosc_mm:
+    wartosc: 260
+    status: szacunek
+    uwagi: "szerokość tylnej szyby bocznej (za drzwiami), jak wyżej; wysokość jak szyba drzwi (zdjęcia nr 5 i nr 6: górna i dolna krawędź na tej samej wysokości)"
+  promien_narozy_szyby_tylnej_mm:
+    wartosc: 60
+    status: szacunek
+    uwagi: "zaokrąglenie narożników szyby w tylnej ścianie; tylnej ściany nie widać na żadnym zdjęciu (zgadywane)"
   szczelina_drzwi_mm:
     wartosc: 8
     status: szacunek
@@ -46,7 +90,7 @@ kabina:
   tylna_szyba_szerokosc_mm:
     wartosc: 800
     status: szacunek
-    uwagi: "założenie, że w tylnej ścianie jest okno; wymiary na oko"
+    uwagi: "założenie, że w tylnej ścianie jest okno; wymiary na oko (tylnej ściany nie widać na żadnym zdjęciu)"
   tylna_szyba_wysokosc_mm:
     wartosc: 350
     status: szacunek
@@ -67,6 +111,195 @@ kabina:
     wartosc: 30
     status: szacunek
     uwagi: "wizualny: grubość ścian powłoki kabiny, drzwi i nadkoli w modelu blokowym"
+
+# Detale zewnętrzne kabiny 678 (GRE-192, GRE-193; src/star/kabina_detale.py). Zdjęcia: nr 6 (zielony
+# na postumencie), nr 3 (zielony z przyczepą), nr 5 (pomarańczowy, kabina 642, tylko bok). Odczyty
+# pikseli z powiększeń z siatką; skale lokalne z wymiarów znanych w spec.yaml (opisane przy wpisach).
+kabina_678_detale:
+  daszek_wysuniecie_mm:
+    wartosc: 70
+    status: szacunek
+    uwagi: "o ile przednia krawędź dachu (daszek nad szybą) wystaje przed pochyloną płaszczyznę czoła; zdjęcia nr 6 i nr 3 (wyraźny okap nad szybą na całej szerokości i na ścięciach), na oko. Przy tej wartości daszek nie wychodzi przed dolną część czoła"
+  daszek_dolna_krawedz_mm:
+    wartosc: 2262
+    status: szacunek
+    uwagi: "dolna krawędź daszka nad jezdnią: tuż nad uszczelką szyby czołowej (2245 + 18); przednia krawędź dachu 2300 z przod_kabiny_678 wypada na czole daszka"
+  daszek_zasieg_na_boki_mm:
+    wartosc: 120
+    status: szacunek
+    uwagi: "jak daleko za ścięcie naroża daszek przechodzi na boki (zdjęcie nr 6: okap kończy się nad przednią częścią drzwi)"
+  panel_srodkowy_wysuniecie_mm:
+    wartosc: 15
+    status: szacunek
+    uwagi: "o ile tłoczony panel środkowy osłony (przod_kabiny_678.wysokosci_h.panel_srodkowy) wystaje przed ścianę; na zdjęciach nr 6 i nr 3 widać cień pod pasem pod szybą i jasną krawędź u dołu panelu; głębokość na oko"
+  szczeliny_wypelnienie:
+    wartosc: 0.5
+    status: szacunek
+    uwagi: "udział szczeliny w podziałce rzędu wlotu (reszta to listwa w kolorze nadwozia); zdjęcia nr 6 i nr 3"
+  szczeliny_glebokosc_mm:
+    wartosc: 6
+    status: szacunek
+    uwagi: "wizualny: jak głęboko czarne szczeliny wchodzą w panel"
+  wloty_gorne_rzedy:
+    wartosc: 3
+    status: szacunek
+    uwagi: "liczba rzędów szczelin wlotu górnego (pod napisem); policzone na zdjęciach nr 6 i nr 3"
+  wloty_gorne_podzial:
+    wartosc: [0.24, 0.48, 0.24]
+    status: szacunek
+    uwagi: "udziały trzech grup szczelin wlotu górnego w jego szerokości (850); zdjęcie nr 3: grupy 55, 115 i 55 px przy całości 235 px"
+  wloty_dolne_rzedy:
+    wartosc: 7
+    status: szacunek
+    uwagi: "liczba rzędów szczelin wlotu dolnego; policzone na zdjęciu nr 3 (6-7), na zdjęciu nr 6 podobnie"
+  wloty_dolne_podzial:
+    wartosc: [0.49, 0.49]
+    status: szacunek
+    uwagi: "wlot dolny z pionową przegrodą pośrodku (zdjęcie nr 3, słabo widoczna)"
+  wloty_boczne_rzedy:
+    wartosc: 4
+    status: szacunek
+    uwagi: "liczba szczelin wlotów bocznych (przod_kabiny_678.elementy.wloty_boczne); zdjęcie nr 6"
+  pokaz_napis:
+    wartosc: 1
+    status: szacunek
+    uwagi: "PRZEŁĄCZNIK, nie wymiar: 1 = napis na osłonie przodu, 0 = bez napisu. Publikacja z napisem jest sprawą nierozstrzygniętą (PLAN.md, punkt 3)"
+  pokaz_znak:
+    wartosc: 1
+    status: szacunek
+    uwagi: "PRZEŁĄCZNIK, nie wymiar: 1 = okrągły znak firmowy (gładki krążek z obrzeżem, bez rysunku), 0 = bez znaku"
+  napis_szerokosc_litery_mm:
+    wartosc: 120
+    status: szacunek
+    uwagi: "szerokość jednej z czterech liter; zdjęcie nr 3: litery ok. 30-37 px przy całym napisie 235 px (825 mm w spec.yaml); runda porównania 1: 120"
+  napis_grubosc_kreski_mm:
+    wartosc: 22
+    status: szacunek
+    uwagi: "grubość kreski liter (wysokość liter 75 mm w spec.yaml); runda porównania 1 ze zdjęciem nr 3: litery są grube, kreska ok. 6 px przy 3,7 mm/px"
+  napis_wypuklosc_mm:
+    wartosc: 8
+    status: szacunek
+    uwagi: "wizualny: o ile litery i znak wystają przed panel"
+  kierunkowskaz_wysuniecie_mm:
+    wartosc: 30
+    status: szacunek
+    uwagi: "o ile klosz kierunkowskazu wystaje przed ścianę ścięcia naroża; zdjęcie nr 6, na oko"
+  kierunkowskaz_od_czola_mm:
+    wartosc: 20
+    status: szacunek
+    uwagi: "odstęp oprawy kierunkowskazu od krawędzi czoło - ścięcie (po ścianie ścięcia); zdjęcia nr 6 i nr 3: oprawa zaczyna się tuż za przetłoczeniem"
+  kierunkowskaz_klosz_udzial:
+    wartosc: [0.85, 0.6]
+    status: szacunek
+    uwagi: "[długość, wysokość] pomarańczowego klosza jako część oprawy (wymiary oprawy w spec.yaml); przy czole biała część (światło pozycyjne, zdjęcie nr 6, strona dalsza); runda porównania 1: klosz na zdjęciach jest wyraźnie niższy niż zmierzona oprawa"
+  ramka_napisu_mm:
+    wartosc: 30
+    status: szacunek
+    uwagi: "margines ciemnej obwódki pola napisu i wlotów górnych (zdjęcie nr 3: napis i wloty górne w prostokątnym polu z widoczną krawędzią); na oko"
+  kierunkowskaz_boczny_od_tylu_mm:
+    wartosc: 110
+    status: szacunek
+    uwagi: "środek bocznego kierunkowskazu przed tylną ścianą kabiny; zdjęcia nr 6 i nr 3 (pomarańczowa lampa na boku tuż przy tylnej krawędzi)"
+  kierunkowskaz_boczny_wymiary_mm:
+    wartosc: [100, 110, 45]
+    status: szacunek
+    uwagi: "[długość wzdłuż pojazdu, wysokość, wysunięcie od boku]; zdjęcie nr 6, skala z szyby drzwi (505 mm = 68 px przy tylnej krawędzi)"
+  kierunkowskaz_boczny_srodek_mm:
+    wartosc: 1160
+    status: szacunek
+    uwagi: "wysokość środka bocznego kierunkowskazu nad jezdnią; zdjęcie nr 6: 77 px pod dolną krawędzią szyby drzwi (1730) przy 7,4 mm/px"
+  lampa_obrysowa_wymiary_mm:
+    wartosc: [90, 50, 45]
+    status: szacunek
+    uwagi: "[szerokość, głębokość, wysokość] lampy obrysowej na dachu; spec.yaml: położenie niezmierzone; zdjęcie nr 3 pokazuje małe lampy przy przednich narożach dachu"
+  lampa_obrysowa_od_naroza_mm:
+    wartosc: 60
+    status: szacunek
+    uwagi: "odległość środka lampy od krawędzi czoło - ścięcie w stronę osi; zdjęcie nr 3, na oko"
+  lampa_obrysowa_za_przodem_mm:
+    wartosc: 110
+    status: szacunek
+    uwagi: "środek lampy za przednią krawędzią dachu; zgadywane"
+  lusterko_szerokosc_mm:
+    wartosc: 190
+    status: szacunek
+    uwagi: "lusterko wsteczne (prostokątne); zdjęcia nr 6 i nr 3 pokazują głównie tył obudowy; szerokość na oko"
+  lusterko_wysokosc_mm:
+    wartosc: 380
+    status: szacunek
+    uwagi: "wysokość obudowy; zdjęcie nr 3: ok. 110 px przy 3,7 mm/px (ok. 400), górna krawędź prawie na wysokości dachu"
+  lusterko_odsuniecie_mm:
+    wartosc: 200
+    status: szacunek
+    uwagi: "środek lusterka na zewnątrz od boku kabiny; rundy porównania 1-2 (GRE-193): na zdjęciach nr 6 i nr 3 lusterko strony dalszej widać tuż przy słupku A, a bliższe nachodzi na przednią część szyby drzwi; zdjęcie szarej wywrotki z kabiną 678 od przodu (od użytkownika): ok. 100-200 mm za bokiem"
+  lusterko_dolna_krawedz_mm:
+    wartosc: 1830
+    status: szacunek
+    uwagi: "dolna krawędź lusterka nad jezdnią; zdjęcia nr 6 i nr 3: góra obudowy ok. 2210, tuż pod krawędzią dachu"
+  lusterko_za_przodem_drzwi_mm:
+    wartosc: 250
+    status: szacunek
+    uwagi: "lusterko za przednią krawędzią drzwi (wzdłuż pojazdu); runda porównania 2: na zdjęciach nr 6 i nr 3 obudowa zasłania przednią część szyby drzwi, więc stoi ok. 200-300 mm za krawędzią drzwi"
+  ramie_lusterka_srednica_mm:
+    wartosc: 22
+    status: szacunek
+    uwagi: "wizualny: rurki ramion lusterka"
+  ramie_lusterka_dolne_z_mm:
+    wartosc: 1600
+    status: szacunek
+    uwagi: "mocowanie dolnego ramienia lusterka na drzwiach (zdjęcie nr 6: ukośna rurka od drzwi pod szybą do dołu lusterka)"
+  wycieraczki_x_osi_mm:
+    wartosc: [-650, -140, 370]
+    status: szacunek
+    uwagi: "położenie osi trzech wycieraczek (x od osi pojazdu, ujemne = lewa strona); zdjęcie nr 6: trzy ramiona zaparkowane u dołu szyby, pióra skierowane w prawo pojazdu"
+  wycieraczka_dlugosc_mm:
+    wartosc: 460
+    status: szacunek
+    uwagi: "długość ramienia z piórem; zdjęcie nr 6, na oko"
+  wycieraczki_kat_deg:
+    wartosc: 9
+    status: szacunek
+    uwagi: "kąt zaparkowanych wycieraczek od poziomu (w rozwinięciu przodu)"
+  wycieraczki_nad_dolem_szyby_mm:
+    wartosc: 25
+    status: szacunek
+    uwagi: "wysokość osi wycieraczek względem dolnej krawędzi szyby"
+  klamka_wymiary_mm:
+    wartosc: [150, 45]
+    status: szacunek
+    uwagi: "klamka kasetowa [długość, wysokość]; spec.yaml: 678 ma niżej położone klamki kasetowe (FLEETLOG); zdjęcie nr 6"
+  klamka_wysokosc_mm:
+    wartosc: 1360
+    status: szacunek
+    uwagi: "środek klamki nad jezdnią; zdjęcie nr 6: 158 px pod dolną krawędzią szyby drzwi przy 2,35 mm/px w powiększeniu x3 (ok. 1360)"
+  klamka_od_tylu_drzwi_mm:
+    wartosc: 110
+    status: szacunek
+    uwagi: "środek klamki przed tylną krawędzią drzwi; zdjęcia nr 6 i nr 3"
+  blotnik_szerokosc_mm:
+    wartosc: 85
+    status: szacunek
+    uwagi: "szerokość rantu błotnika nad kołem (promieniowo); zdjęcie nr 6: górna krawędź błotnika z tyłu ok. 1095 nad jezdnią wobec szczytu wycięcia 1045, czyli ok. 50-80"
+  blotnik_wysuniecie_mm:
+    wartosc: 50
+    status: szacunek
+    uwagi: "o ile rant błotnika wystaje poza bok kabiny; runda porównania 1: na zdjęciu nr 3 błotnik wyraźnie wystaje (widać jego górną powierzchnię), na oko"
+  stopien_wysokosc_mm:
+    wartosc: 400
+    status: szacunek
+    uwagi: "stopień pod drzwiami przed kołem przednim (zdjęcie nr 3: rurowy stopień pod przednią częścią drzwi); wysokość nad jezdnią zgadywana (pojazd na zdjęciu ma wyższe podwozie)"
+  stopien_przod_od_osi_mm:
+    wartosc: -870
+    status: szacunek
+    uwagi: "przednia krawędź stopnia od osi przedniej (ujemne = przed osią); zdjęcie nr 3"
+  stopien_tyl_od_osi_mm:
+    wartosc: -620
+    status: szacunek
+    uwagi: "tylna krawędź stopnia; przed oponą (promień 480) z zapasem"
+  stopien_glebokosc_mm:
+    wartosc: 160
+    status: szacunek
+    uwagi: "wymiar poprzeczny stopnia; na oko"
 
 rama:
   rozstaw_podluznic_mm:
@@ -134,6 +367,14 @@ rama:
     status: szacunek
     spec: przod_kabiny_678.elementy.zderzak.plaska_czesc_szerokosc
     uwagi: "wartość z przod_kabiny_678.elementy.zderzak; wpis tam nie ma pola `wartosc`, dlatego czytnik sięga do niego przez `spec:` (ta liczba to tylko zapas, gdyby ścieżka znikła). Końce zderzaka skośne, do szerokości kabiny"
+  reflektor_wneka_mm:
+    wartosc: 25
+    status: szacunek
+    uwagi: "GRE-193: jak głęboko reflektory siedzą w zderzaku (zdjęcia nr 6 i nr 3: lampy w okrągłych gniazdach z chromowanym obrzeżem)"
+  reflektor_obrecz_mm:
+    wartosc: 12
+    status: szacunek
+    uwagi: "wizualny: szerokość chromowanej obręczy reflektora"
   odstep_zbiornika_od_ramy_mm:
     wartosc: 20
     status: szacunek

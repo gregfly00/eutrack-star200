@@ -53,13 +53,14 @@ vehicle_accessory : .eut_s200.cmp.head_light
 }
 vehicle_paint_job_accessory : .eut_s200.cmp.paint_job
 {
-	# kolory lakieru (wzorzec podaje je też tutaj); jedna barwa, bez maski
-	base_color: (0.16, 0.34, 0.20)
-	mask_r_color: (0.16, 0.34, 0.20)
-	mask_g_color: (0.16, 0.34, 0.20)
-	mask_b_color: (0.16, 0.34, 0.20)
-	flake_color: (0.16, 0.34, 0.20)
-	flip_color: (0.16, 0.34, 0.20)
+	# kolory lakieru (wzorzec podaje je też tutaj). Biały: kolor kabiny jest w teksturze
+	# lakier_kabiny, a truckpaint mnoży teksturę przez base_color (src/star/materialy.py)
+	base_color: (1.0, 1.0, 1.0)
+	mask_r_color: (1.0, 1.0, 1.0)
+	mask_g_color: (1.0, 1.0, 1.0)
+	mask_b_color: (1.0, 1.0, 1.0)
+	flake_color: (1.0, 1.0, 1.0)
+	flip_color: (1.0, 1.0, 1.0)
 	data_path: "/def/vehicle/truck/eutrack.star200/paint_job/zielony.sii"
 }
 vehicle_wheel_accessory : .eut_s200.cmp.ftire

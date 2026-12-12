@@ -8,7 +8,7 @@
 #   bash tools/podglad.sh --wnetrze             # wnętrze kabiny (paczka 1b): widok kierowcy,
 #                                               # tablica, przez szybę, przekrój; wynik w build/podglad_wnetrza/
 #
-# Wynik: lewy.png, prawy.png, przod.png, tyl.png, trzy_czwarte.png, pomiar.md, parametry.txt.
+# Wynik: lewy.png, prawy.png, przod.png, tyl.png, trzy_czwarte.png, kabina_przod_lewy.png, pomiar.md, parametry.txt.
 set -euo pipefail
 
 ROOT="${STAR_TOOLCHAIN:-$HOME/star-toolchain}"

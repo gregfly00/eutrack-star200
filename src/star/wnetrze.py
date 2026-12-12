@@ -104,9 +104,10 @@ def zbuduj_statyczne(p, u):
     w = Geometria(p, u)
     wynik = []
 
-    # powłoka, drzwi, podłoga i nadkola z modelu kabiny; szyby pomijamy
+    # powłoka, drzwi, podłoga i nadkola z modelu kabiny; szyby i detale zewnętrzne
+    # (kabina_detale.py, uszczelka szyby) pomijamy
     for o in kabina.zbuduj(p, u):
-        if o["star_material"] == "szyba":
+        if o["star_material"] == "szyba" or o.get("star_detal"):
             g.usun(o)
             continue
         o.name = "wn_" + o.name

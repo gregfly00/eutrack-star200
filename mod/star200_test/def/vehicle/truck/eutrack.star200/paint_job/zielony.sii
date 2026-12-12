@@ -1,15 +1,16 @@
 SiiNunit
 {
-# EUTrack, test 1b. Jeden lakier: zieleń zbliżona do koloru kabiny na zdjęciach
-# odmiany 678 (kolor tekstury lakier_kabiny w src/star/materialy.py).
-# Kabina i skrzynia mają materiał truckpaint, więc kolor powinien być widoczny.
+# EUTrack, test 1b. Jeden lakier. Zieleń kabiny jest w teksturze lakier_kabiny
+# (src/star/materialy.py); shader truckpaint mnoży teksturę przez base_color,
+# a kolory w definicjach są liniowe, więc lakier jest biały (1, 1, 1): kolor
+# kabiny i skrzyni wychodzi z tekstur bez względu na to, czy gra nakłada lakier.
 accessory_paint_job_data : zielony.eutrack.star200.paint_job
 {
 	name: "Zielony"
 	price: 500
 	unlock: 0
 	icon: "color_custom_icon"
-	base_color: (0.16, 0.34, 0.20)
+	base_color: (1.0, 1.0, 1.0)
 	base_color_locked: false
 }
 }
