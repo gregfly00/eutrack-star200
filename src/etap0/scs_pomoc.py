@@ -115,6 +115,27 @@ def tekstura(katalog_wzgledny, nazwa, kolor_a, kolor_b, kratka=8, ramka=None, ro
     return "//" + katalog_wzgledny.replace(os.sep, "/").strip("/") + "/" + nazwa + ".tga"
 
 
+def tekstura_obraz(katalog_wzgledny, nazwa, piksele, alfa=None):
+    """Tekstura TGA+TOBJ z gotowej tablicy pikseli (H, W, 4), 0..1, sRGB, wiersz 0 = dół
+    (np. tarcze wskaźników z src/star/wnetrze_tarcze.py). alfa jak w tekstura().
+    Zwraca ścieżkę tekstury w zapisie dodatku SCS."""
+    katalog = os.path.join(_korzen_moda, katalog_wzgledny)
+    os.makedirs(katalog, exist_ok=True)
+    wys, szer = piksele.shape[:2]
+    dane = np.array(piksele, dtype=np.float32, copy=True)
+    dane[..., 3] = 1.0 if alfa is None else alfa
+    obraz = bpy.data.images.new(nazwa, szer, wys, alpha=alfa is not None)
+    obraz.pixels.foreach_set(dane.ravel())
+    obraz.file_format = "TARGA"
+    obraz.filepath_raw = os.path.join(katalog, nazwa + ".tga")
+    obraz.save(filepath=os.path.join(katalog, nazwa + ".tga"))
+    with open(os.path.join(katalog, nazwa + ".tobj"), "w") as tobj:
+        tobj.write("map 2d\t%s.tga\naddr\n     repeat\n     repeat\n" % nazwa)
+    _zapisz_plik(os.path.join(katalog_wzgledny, nazwa + ".tga"))
+    _zapisz_plik(os.path.join(katalog_wzgledny, nazwa + ".tobj"))
+    return "//" + katalog_wzgledny.replace(os.sep, "/").strip("/") + "/" + nazwa + ".tga"
+
+
 # --- materiały ------------------------------------------------------------
 
 def material(nazwa, sciezka_tekstury, obiekt):

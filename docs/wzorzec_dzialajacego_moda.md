@@ -112,3 +112,14 @@ Odczytane z definicji tekstowych wzorca (same nazwy klas i atrybutów, bez warto
 - `fallback[]` dla kół: `"<slot>|<plik.sii>"`, plik szukany w `/def/vehicle/<slot>/`.
 
 Nasze koła (`mod/star200_test/def/vehicle/{f,r}_{tire,disc,hub}/eutrack_s200.sii`) mają ten sam układ: wspólny katalog slotu, nazwa `eut_s200.<slot bez podkreślnika>`, `accessory_wheel_data` dla opon i `accessory_rim_data` dla tarcz i piast, atrybuty `name`, `price`, `unlock`, `icon`, `model`; `suitable_for[]` usunięte (wzorzec go nie ma). Od GRE-196 są domyślne w trzech konfiguracjach i w `fallback[]`; nakrętek z gry nie ma (nasze są w modelu piasty, a nakrętki gry pasują do piast gry). Klasy definicji opony i piasty z gry nie są znane (wzorzec ich nie zawiera): przyjęte jak wyżej.
+
+## 10. Wnętrze: animacje i lampki (GRE-201..204, 12.12.2026)
+
+Źródła: wiki SCS (Documentation/Engine/Truck Interior Animations and IDs) i oficjalny przykład `sample_truck_base` (plik `interior/animations.sui` i materiały `interior/*.pit`); same nazwy i układ, bez wartości.
+
+- **Wskaźniki** (wiki): `speedometer_anim` (km/h), `tachometer_anim` (obr/min), `fuel_anim` (ułamek pełnego zbiornika), `water_temp_anim`, `oil_temp_anim` (stopnie C), `oil_pressure_anim`, `air_pressure_anim`, `brake_pressure_anim` (bar; dawne nazwy `*_psi_*` zmienione w ETS2 1.27), `battery_anim` (V) i inne; każdy z `<atrybut>_min`/`_max`, animacja 0..1 odpowiada min..max, wartości poza zakresem są obcinane.
+- **Lampki** (wiki): dwa stany (0 zgaszona, 1 zapalona), dwie klatki kluczowe, wszystkie zapalają się przy sprawdzaniu instalacji po włączeniu zapłonu. Nazwy bez końcówki `_anim`: `button_left_blinker`, `button_right_blinker`, `button_parking_brake`, `button_lights`, `button_high_beam_lights`, `button_low_fuel`, `button_water_temp`, `button_battery_warning`, `indicator_low_air_pressure`, `indicator_low_oil_pressure` i inne. `blinker_delay` = połowa okresu migania (s).
+- **Postać w definicji** (przykład SCS): `button_left_blinker: "<ścieżka>.pma"` w `animations.sui` dołączanym do `accessory_interior_data`; animacja lampki w przykładzie to przesunięcie jednej kości (dwie klatki), czyli lampka wysuwa się z ukrycia.
+- **Dźwignie** (wiki): `blinker_anim` (0 lewy, 0,5 środek, 1 prawy), `parking_stick_anim` (0 zwolniony, 1 zaciągnięty; są też `parking_stick_handbrake_anim` i `parking_stick_electric_anim`).
+- **Świecące elementy tablicy** (przykład SCS): efekt `eut2.dif.lum`; preset dodatku ma atrybut `aux[5]` „Luminance (Output, Night)”, konwerter zapisuje go w `.mat` jako `luminance_output` i `luminance_night`.
+- Wycieraczki i szyby (`glass_panes[]`, `glass_pane_data`) pominięte: wymagają tekstur głębi i maski szyby, których formatu nie sprawdzaliśmy.

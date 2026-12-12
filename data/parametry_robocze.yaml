@@ -769,10 +769,15 @@ kola:
     status: szacunek
     uwagi: "kołpak piasty; zdjęcia nr 6 i wywrotki: ok. połowa średnicy podziału nakrętek, na oko"
 
-# Wnętrze kabiny dla paczki testowej 1b (model wnętrza i kamera, src/star/wnetrze.py).
+# Wnętrze kabiny (model wnętrza i kamera, src/star/wnetrze.py; GRE-201..204).
 # Położenia liczone w układzie modelu (jak kabina). Oko kierowcy wyznacza początek
 # układu modelu wnętrza (lokator "interior" kabiny) i punkt kamery wnętrza.
+# "Zdjęcie 1" i "zdjęcie 2" to zdjęcia wnętrza z FOTO_WNETRZE (data/zrodla.md):
+# 1 - zza kierownicy na tablicę, 2 - od drzwi kierowcy w poprzek kabiny.
+# Wszystkie wartości są szacunkami (oglądanie zdjęć, proporcje wobec znanych wymiarów
+# kabiny); pomiar w spec.yaml pod tą samą nazwą zastąpi wartość roboczą.
 wnetrze_kabiny:
+  # --- oko kierowcy i figura kierowcy (lokatory interior i driver kabiny)
   oko_kierowcy_od_srodka_mm:
     wartosc: 520
     status: szacunek
@@ -784,7 +789,7 @@ wnetrze_kabiny:
   oko_nad_podloga_mm:
     wartosc: 1080
     status: szacunek
-    uwagi: "wysokość oka nad podłogą kabiny (podloga_kabiny_mm); daje oko ok. 2130 nad jezdnią, w pasie szyb (1730-2245)"
+    uwagi: "wysokość oka nad podłogą kabiny (podloga_kabiny_mm); daje oko ok. 2130 nad jezdnią, w pasie szyb (1730-2245); ok. 0,7 m nad siedziskiem"
   kierowca_przed_okiem_mm:
     wartosc: 690
     status: szacunek
@@ -797,18 +802,60 @@ wnetrze_kabiny:
     wartosc: 45
     status: szacunek
     uwagi: "lokator 'driver': przesunięcie od oka w stronę osi pojazdu (przykład SCS)"
+  # --- pulpit (zdjęcia 1 i 2: szaroniebieska nakładka na całą szerokość, pod nią ściana w kolorze kabiny)
   pulpit_ponizej_szyby_mm:
     wartosc: 30
     status: szacunek
-    uwagi: "górna krawędź pulpitu poniżej dolnej krawędzi szyby czołowej"
+    uwagi: "górna powierzchnia nakładki pulpitu poniżej dolnej krawędzi szyby czołowej"
   pulpit_glebokosc_mm:
     wartosc: 400
     status: szacunek
-    uwagi: "pulpit jako bryła od przedniej ściany kabiny do tyłu"
+    uwagi: "nakładka pulpitu od przedniej ściany kabiny do tylnej krawędzi"
+  pulpit_czolo_wysokosc_mm:
+    wartosc: 110
+    status: szacunek
+    uwagi: "wysokość zaokrąglonego czoła nakładki (od góry do dolnej krawędzi); zdjęcie 1"
+  pulpit_promien_krawedzi_mm:
+    wartosc: 35
+    status: szacunek
+    uwagi: "promień zaokrąglenia tylnej górnej krawędzi nakładki"
+  pulpit_sciana_cofniecie_mm:
+    wartosc: 40
+    status: szacunek
+    uwagi: "ściana pulpitu pod nakładką cofnięta (do przodu) względem tylnej krawędzi nakładki"
+  pulpit_sciana_dol_nad_podloga_mm:
+    wartosc: 330
+    status: szacunek
+    uwagi: "dolna krawędź ściany pulpitu nad podłogą (pod nią otwarta przestrzeń na nogi, zdjęcie 1)"
+  schowek_od_osi_mm:
+    wartosc: 700
+    status: szacunek
+    uwagi: "środek otworu schowka w ścianie pulpitu, w prawo od osi kabiny (zdjęcie 1: ciemny otwór przy prawym brzegu)"
+  schowek_szerokosc_mm:
+    wartosc: 300
+    status: szacunek
+    uwagi: "otwór schowka"
+  schowek_wysokosc_mm:
+    wartosc: 120
+    status: szacunek
+    uwagi: "otwór schowka"
+  nawiew_dlugosc_mm:
+    wartosc: 450
+    status: szacunek
+    uwagi: "szczelina nawiewu szyby na nakładce (po każdej stronie)"
+  nawiew_szerokosc_mm:
+    wartosc: 25
+    status: szacunek
+    uwagi: "szczelina nawiewu szyby"
+  nawiew_od_szyby_mm:
+    wartosc: 40
+    status: szacunek
+    uwagi: "szczelina nawiewu: odległość od przedniej ściany"
+  # --- tablica przyrządów (spec.yaml: wnetrze.tablica_przyrzadow; u, v - ułamki szerokości od lewej i wysokości od góry)
   pochylenie_tablicy_deg:
     wartosc: 20
     status: szacunek
-    uwagi: "odchylenie płyty tablicy przyrządów od pionu (górą do przodu)"
+    uwagi: "odchylenie płyty tablicy przyrządów od pionu (górą do przodu); zdjęcie 2"
   tablica_szerokosc_mm:
     wartosc: 760
     status: szacunek
@@ -819,65 +866,366 @@ wnetrze_kabiny:
     status: szacunek
     spec: wnetrze.tablica_przyrzadow.wymiary_mm.wysokosc
     uwagi: "jak wyżej"
+  tablica_przesuniecie_x_mm:
+    wartosc: 80
+    status: szacunek
+    uwagi: "środek tablicy w prawo od osi kierowcy (oko); na zdjęciu 2 lewe wskaźniki wypadają przy lewej krawędzi wieńca"
+  tablica_wysuniecie_mm:
+    wartosc: 10
+    status: szacunek
+    uwagi: "górna krawędź płyty za tylną krawędzią nakładki pulpitu (ku kierowcy)"
+  tablica_gora_pod_pulpitem_mm:
+    wartosc: 20
+    status: szacunek
+    uwagi: "górna krawędź płyty poniżej górnej powierzchni pulpitu (płyta wisi pod zaokrągleniem nakładki)"
+  tablica_margines_mm:
+    wartosc: 8
+    status: szacunek
+    uwagi: "najmniejszy odstęp oprawy wskaźnika od brzegu płyty (położenia ze spec.yaml są przybliżone i są do niego dociągane)"
+  tablica_prawy_dol_v:
+    wartosc: 0.86
+    status: szacunek
+    uwagi: "prawa część tablicy (przełączniki, lampki) niższa: dolny prawy róg na tej wysokości (spec.yaml: kształt)"
+  tablica_sciecie_u:
+    wartosc: 0.62
+    status: szacunek
+    uwagi: "początek ścięcia dolnego prawego rogu tablicy (ułamek szerokości)"
+  tablica_promien_narozy_mm:
+    wartosc: 35
+    status: szacunek
+    uwagi: "zaokrąglenie narożników obudowy tablicy (zdjęcie 1)"
+  tablica_obrzeze_mm:
+    wartosc: 12
+    status: szacunek
+    uwagi: "szerokość jasnego obrzeża obudowy tablicy (zdjęcie 1)"
+  tarcza_glebokosc_mm:
+    wartosc: 6
+    status: szacunek
+    uwagi: "tarcza wskaźnika przed płytą (pod rantem oprawy)"
+  oprawa_szerokosc_mm:
+    wartosc: 9
+    status: szacunek
+    uwagi: "szerokość czarnej oprawy wskaźnika poza tarczą (zdjęcia 1 i 2)"
+  oprawa_wysokosc_mm:
+    wartosc: 14
+    status: szacunek
+    uwagi: "wysokość oprawy wskaźnika nad płytą"
+  wskazowka_dlugosc_wzgledna:
+    wartosc: 0.82
+    status: szacunek
+    uwagi: "długość wskazówki jako ułamek promienia tarczy"
+  # wskaźniki: położenia i średnice ze spec.yaml (wskazniki 0..2) albo ze zdjęcia 2 (paliwo, olej);
+  # funkcje trzech wskaźników nieustalone (spec.yaml), przyjęte: temperatura, paliwo, ciśnienie oleju
   predkosciomierz_u:
     wartosc: 0.27
     status: szacunek
     spec: wnetrze.tablica_przyrzadow.wskazniki.0.u
     uwagi: "zapas; właściwa wartość w spec.yaml (pierwszy wskaźnik: prędkościomierz)"
   predkosciomierz_v:
-    wartosc: 0.20
+    wartosc: 0.2
     status: szacunek
     spec: wnetrze.tablica_przyrzadow.wskazniki.0.v
-    uwagi: "jak wyżej"
+    uwagi: "jak wyżej; tarcza 140 mm nie mieści się przy v 0,20, kod dociąga ją do marginesu"
   predkosciomierz_srednica_mm:
     wartosc: 140
     status: szacunek
     spec: wnetrze.tablica_przyrzadow.wskazniki.0.srednica
     uwagi: "jak wyżej"
-  predkosciomierz_zakres_kmh:
+  predkosciomierz_zakres:
+    wartosc: [0, 100]
+    status: szacunek
+    uwagi: "skala km/h (min, max); spec.yaml: liczby co 20 km/h; na zdjęciu 1 widać 20, 40, 60. Koniec skali przyjęty, prędkość maksymalna Stara ok. 85 km/h"
+  predkosciomierz_kat_skali_deg:
+    wartosc: 270
+    status: szacunek
+    uwagi: "kąt skali od 0 do końca: na zdjęciu 1 liczba 40 tuż w lewo od pionu, 60 na godzinie pierwszej"
+  temperatura_u:
+    wartosc: 0.08
+    status: szacunek
+    spec: wnetrze.tablica_przyrzadow.wskazniki.1.u
+    uwagi: "wskaźnik zespolony ze spec.yaml (żółto-czarna tarcza z symbolem); przyjęty jako temperatura cieczy chłodzącej"
+  temperatura_v:
+    wartosc: 0.2
+    status: szacunek
+    spec: wnetrze.tablica_przyrzadow.wskazniki.1.v
+    uwagi: "jak wyżej"
+  temperatura_srednica_mm:
     wartosc: 100
     status: szacunek
-    uwagi: "koniec skali; spec.yaml mówi tylko 'skala co 20 km/h'. Do sprawdzenia na zdjęciu tablicy"
-  predkosciomierz_kat_skali_deg:
+    spec: wnetrze.tablica_przyrzadow.wskazniki.1.srednica
+    uwagi: "jak wyżej"
+  temperatura_zakres:
+    wartosc: [40, 120]
+    status: szacunek
+    uwagi: "skala stopni C (min, max), przyjęta"
+  temperatura_kat_skali_deg:
+    wartosc: 100
+    status: szacunek
+    uwagi: "zdjęcie 1: łuk skali w górnej części tarczy, ok. 100 stopni"
+  powietrze_u:
+    wartosc: 0.45
+    status: szacunek
+    spec: wnetrze.tablica_przyrzadow.wskazniki.2.u
+    uwagi: "wskaźnik z sektorami (biała tarcza, pola czerwone i zielone): ciśnienie powietrza"
+  powietrze_v:
+    wartosc: 0.78
+    status: szacunek
+    uwagi: "spec.yaml: 0,72; na zdjęciu 1 środek tarczy na wysokości dolnego rzędu lampek, przyjęte 0,78"
+  powietrze_srednica_mm:
+    wartosc: 90
+    status: szacunek
+    spec: wnetrze.tablica_przyrzadow.wskazniki.2.srednica
+    uwagi: "jak wyżej"
+  powietrze_zakres:
+    wartosc: [0, 10]
+    status: szacunek
+    uwagi: "skala bar (min, max), przyjęta; pole czerwone do 4,5, zielone 5,5-8"
+  powietrze_kat_skali_deg:
+    wartosc: 270
+    status: szacunek
+    uwagi: "przyjęty"
+  paliwo_u:
+    wartosc: 0.21
+    status: szacunek
+    uwagi: "wskaźnik dodatkowy ze zdjęcia 2 (pod prędkościomierzem, za piastą kierownicy na zdjęciu 1); funkcja przyjęta"
+  paliwo_v:
+    wartosc: 0.7
+    status: szacunek
+    uwagi: "jak wyżej"
+  paliwo_srednica_mm:
+    wartosc: 95
+    status: szacunek
+    uwagi: "jak wyżej; na zdjęciu 2 podobny do wskaźnika zespolonego"
+  paliwo_zakres:
+    wartosc: [0, 1]
+    status: szacunek
+    uwagi: "ułamek pełnego zbiornika (jak fuel_anim w grze)"
+  paliwo_kat_skali_deg:
+    wartosc: 100
+    status: szacunek
+    uwagi: "przyjęty"
+  olej_u:
+    wartosc: 0.43
+    status: szacunek
+    uwagi: "wskaźnik dodatkowy ze zdjęć 1 i 2 (w prawo i niżej od prędkościomierza, częściowo za ramieniem kierownicy); funkcja przyjęta"
+  olej_v:
+    wartosc: 0.47
+    status: szacunek
+    uwagi: "jak wyżej"
+  olej_srednica_mm:
+    wartosc: 75
+    status: szacunek
+    uwagi: "jak wyżej"
+  olej_zakres:
+    wartosc: [0, 6]
+    status: szacunek
+    uwagi: "skala bar (min, max), przyjęta"
+  olej_kat_skali_deg:
     wartosc: 240
     status: szacunek
-    uwagi: "kąt obrotu wskazówki od 0 do końca skali"
-  wskazowka_dlugosc_mm:
-    wartosc: 55
+    uwagi: "przyjęty"
+  # lampki kontrolne, przełączniki, stacyjka
+  kontrolki_gorne_u:
+    wartosc: [0.52, 0.76]
     status: szacunek
-    uwagi: "wizualny"
+    uwagi: "spec.yaml: [0,50; 0,75]; przesunięte o 0,02, bo pierwsza (duża) lampka nachodziła na oprawę wskaźnika oleju"
+  kontrolki_gorne_v:
+    wartosc: 0.55
+    status: szacunek
+    spec: wnetrze.tablica_przyrzadow.kontrolki.0.v
+    uwagi: "zapas; właściwa wartość w spec.yaml (pole spec)"
+  kontrolki_dolne_u:
+    wartosc: [0.56, 0.80]
+    status: szacunek
+    uwagi: "spec.yaml: [0,50; 0,75]; na zdjęciu 1 dolny rząd zaczyna się pod drugą lampką górnego, a w miejscu 0,50 stoi wskaźnik ciśnienia powietrza"
+  kontrolki_dolne_v:
+    wartosc: 0.78
+    status: szacunek
+    spec: wnetrze.tablica_przyrzadow.kontrolki.1.v
+    uwagi: "zapas; właściwa wartość w spec.yaml (pole spec)"
+  kontrolka_pojedyncza_u:
+    wartosc: 0.39
+    status: szacunek
+    uwagi: "spec.yaml: 0,38; przesunięta o 0,01 od oprawy prędkościomierza"
+  kontrolka_pojedyncza_v:
+    wartosc: 0.22
+    status: szacunek
+    spec: wnetrze.tablica_przyrzadow.kontrolki.2.v
+    uwagi: "zapas; właściwa wartość w spec.yaml (pole spec)"
+  lampka_promien_mm:
+    wartosc: 8
+    status: szacunek
+    uwagi: "klosz lampki kontrolnej (zdjęcie 1)"
+  lampka_duza_promien_mm:
+    wartosc: 11
+    status: szacunek
+    uwagi: "duża czerwona lampka"
+  lampka_wysokosc_mm:
+    wartosc: 9
+    status: szacunek
+    uwagi: "wysokość klosza nad płytą"
+  lampka_wysuw_mm:
+    wartosc: 6
+    status: szacunek
+    uwagi: "przesuw świecącej nakładki z wnętrza klosza przed klosz (animacja lampki)"
+  przycisk_u:
+    wartosc: 0.81
+    status: szacunek
+    uwagi: "okrągły przycisk obok górnego rzędu lampek (spec.yaml: kontrolki, uwagi)"
+  przycisk_promien_mm:
+    wartosc: 10
+    status: szacunek
+    uwagi: "wizualny, bez pomiaru"
+  galki_u:
+    wartosc: [0.13, 0.19]
+    status: szacunek
+    uwagi: "dwie małe gałki w lewym górnym rogu, między wskaźnikiem zespolonym a prędkościomierzem (zdjęcie 1)"
+  galki_v:
+    wartosc: 0.07
+    status: szacunek
+    uwagi: "wizualny, bez pomiaru"
+  galka_promien_mm:
+    wartosc: 6
+    status: szacunek
+    uwagi: "wizualny, bez pomiaru"
+  przelaczniki_u:
+    wartosc: [0.45, 0.85]
+    status: szacunek
+    spec: wnetrze.tablica_przyrzadow.przelaczniki.u
+    uwagi: "zapas; właściwa wartość w spec.yaml (pole spec)"
+  przelaczniki_liczba:
+    wartosc: 5
+    status: szacunek
+    spec: wnetrze.tablica_przyrzadow.przelaczniki.liczba
+    uwagi: "zapas; właściwa wartość w spec.yaml (pole spec)"
+  przelaczniki_v:
+    wartosc: 0.27
+    status: szacunek
+    uwagi: "spec.yaml: [0,25; 0,45] 'schodkowo'; spadek rzędu na zdjęciu 1 ma to samo nachylenie co górna krawędź tablicy (perspektywa), więc przełączniki stoją w jednym rzędzie"
+  stacyjka_u:
+    wartosc: 0.53
+    status: szacunek
+    uwagi: "spec.yaml: 0,50; przesunięta od oprawy wskaźnika ciśnienia powietrza"
+  stacyjka_v:
+    wartosc: 0.92
+    status: szacunek
+    spec: wnetrze.tablica_przyrzadow.stacyjka.v
+    uwagi: "zapas; właściwa wartość w spec.yaml (pole spec)"
+  # --- kierownica i kolumna (spec.yaml: wnetrze.kierownica, wnetrze.kolumna)
   kierownica_srednica_mm:
-    wartosc: 500
+    wartosc: 520
     status: szacunek
-    uwagi: "spec.yaml: 'cienki wieniec dużej średnicy', średnica niezmierzona"
+    uwagi: "spec.yaml: 'cienki wieniec dużej średnicy', średnica niezmierzona; na zdjęciu 2 wieniec szerszy niż tablica"
   kierownica_grubosc_wienca_mm:
-    wartosc: 25
+    wartosc: 24
     status: szacunek
-    uwagi: "wizualny"
+    uwagi: "zdjęcia 1 i 2: cienki wieniec"
   kierownica_przed_okiem_mm:
-    wartosc: 500
+    wartosc: 420
     status: szacunek
-    uwagi: "środek kierownicy przed okiem kierowcy"
+    uwagi: "środek kierownicy przed okiem kierowcy; porównanie ze zdjęciami 1 i 2: duża paralaksa między piastą a tablicą, więc piasta bliżej kierowcy niż tablica"
   kierownica_pod_okiem_mm:
-    wartosc: 500
+    wartosc: 520
     status: szacunek
     uwagi: "środek kierownicy poniżej oka kierowcy"
   kierownica_pochylenie_deg:
-    wartosc: 35
+    wartosc: 30
     status: szacunek
-    uwagi: "kąt płaszczyzny wieńca od poziomu (kierownica prawie pozioma, jak w starszych ciężarówkach)"
+    uwagi: "kąt płaszczyzny wieńca od poziomu (kierownica prawie pozioma; porównanie ze zdjęciem 2: wieniec bardziej płaski niż przy 35)"
+  kierownica_zaglebienie_mm:
+    wartosc: 30
+    status: szacunek
+    uwagi: "piasta niżej niż wieniec (ramiona opadają ku piaście)"
+  ramie_kierownicy_szerokosc_mm:
+    wartosc: 40
+    status: szacunek
+    uwagi: "ramię z poprzecznymi żebrami (zdjęcie 1)"
+  piasta_promien_mm:
+    wartosc: 75
+    status: szacunek
+    uwagi: "duża okrągła piasta (przycisk sygnału), zdjęcia 1 i 2"
   kolumna_dlugosc_mm:
     wartosc: 600
     status: szacunek
     uwagi: "kolumna kierownicy od piasty w dół i do przodu, wzdłuż osi kierownicy"
   kolumna_srednica_mm:
+    wartosc: 70
+    status: szacunek
+    uwagi: "rura kolumny"
+  obudowa_kolumny_promien_mm:
+    wartosc: 70
+    status: szacunek
+    uwagi: "okrągła obudowa przełączników pod piastą (spec.yaml: kolumna; zdjęcie 1)"
+  dzwignia_kierunkowskazow_mm:
+    wartosc: 160
+    status: szacunek
+    uwagi: "dźwignia po lewej stronie obudowy kolumny"
+  dzwignia_kierunkowskazow_kat_deg:
+    wartosc: 10
+    status: szacunek
+    uwagi: "wychylenie dźwigni w górę i w dół (animacja blinker_anim)"
+  # --- pedały, dźwignie
+  pedaly_od_sciany_mm:
+    wartosc: 130
+    status: szacunek
+    uwagi: "pedały sprzęgła i hamulca przed przednią ścianą (zdjęcie 1: płytki nisko przy ścianie)"
+  pedaly_pochylenie_deg:
+    wartosc: 40
+    status: szacunek
+    uwagi: "pochylenie płytek pedałów od pionu"
+  pedaly_wysokosc_mm:
+    wartosc: 140
+    status: szacunek
+    uwagi: "środek płytki pedału nad podłogą"
+  pedal_sprzegla_x_mm:
+    wartosc: -160
+    status: szacunek
+    uwagi: "pedał sprzęgła w lewo od osi kierowcy"
+  pedal_hamulca_x_mm:
     wartosc: 80
     status: szacunek
-    uwagi: "spec.yaml: okrągła obudowa pod piastą"
+    uwagi: "pedał hamulca w prawo od osi kierowcy"
+  pedal_gazu_x_mm:
+    wartosc: 220
+    status: szacunek
+    uwagi: "pedał gazu w prawo od osi kierowcy (przed osłoną silnika)"
+  pedal_gazu_dlugosc_mm:
+    wartosc: 220
+    status: szacunek
+    uwagi: "wizualny, bez pomiaru"
+  pedal_gazu_pochylenie_deg:
+    wartosc: 30
+    status: szacunek
+    uwagi: "przód pedału gazu wyżej niż pięta"
+  dzwignia_biegow_podstawa_mm:
+    wartosc: [430, 760, 380]
+    status: szacunek
+    uwagi: "podstawa dźwigni zmiany biegów: x od osi kierowcy, y od tylnej ściany (wewn.), z nad podłogą - na osłonie silnika; położenie nieustalone (spec.yaml: nieustalone)"
+  dzwignia_biegow_galka_mm:
+    wartosc: [400, 640, 700]
+    status: szacunek
+    uwagi: "gałka dźwigni zmiany biegów (jak wyżej); długa dźwignia pochylona ku kierowcy, na zdjęciu 2 cienki pręt nad wieńcem kierownicy"
+  hamulec_reczny_os_mm:
+    wartosc: [290, 380, 120]
+    status: szacunek
+    uwagi: "oś dźwigni hamulca ręcznego między fotelem a osłoną silnika (x od osi kierowcy, y od tylnej ściany, z nad podłogą); położenie nieustalone"
+  hamulec_reczny_dlugosc_mm:
+    wartosc: 300
+    status: szacunek
+    uwagi: "wizualny, bez pomiaru"
+  hamulec_reczny_pochylenie_deg:
+    wartosc: 15
+    status: szacunek
+    uwagi: "dźwignia zwolniona pochylona do przodu od pionu"
+  hamulec_reczny_ruch_deg:
+    wartosc: 35
+    status: szacunek
+    uwagi: "obrót dźwigni do tyłu przy zaciągnięciu (animacja parking_stick_anim)"
+  # --- fotel kierowcy, osłona silnika, siedzisko pasażera (zdjęcie 2: czarny skaj)
   siedzisko_nad_podloga_mm:
     wartosc: 380
     status: szacunek
-    uwagi: "górna powierzchnia siedziska nad podłogą kabiny"
+    uwagi: "górna powierzchnia siedziska kierowcy nad podłogą kabiny"
   siedzisko_szerokosc_mm:
     wartosc: 480
     status: szacunek
@@ -887,21 +1235,142 @@ wnetrze_kabiny:
     status: szacunek
     uwagi: "bez pomiaru"
   siedzisko_grubosc_mm:
-    wartosc: 100
+    wartosc: 110
     status: szacunek
     uwagi: "wizualny"
+  siedzisko_pochylenie_deg:
+    wartosc: 5
+    status: szacunek
+    uwagi: "przód siedziska wyżej"
   oparcie_wysokosc_mm:
-    wartosc: 550
+    wartosc: 560
     status: szacunek
     uwagi: "bez pomiaru"
   oparcie_grubosc_mm:
     wartosc: 100
     status: szacunek
     uwagi: "wizualny"
+  oparcie_pochylenie_deg:
+    wartosc: 10
+    status: szacunek
+    uwagi: "odchylenie oparć do tyłu od pionu"
   oparcie_przed_tylna_sciana_mm:
+    wartosc: 150
+    status: szacunek
+    uwagi: "tylna powierzchnia oparcia kierowcy (u dołu) przed tylną ścianą kabiny; pochylone oparcie nie może wejść w ścianę"
+  obicie_promien_mm:
+    wartosc: 30
+    status: szacunek
+    uwagi: "zaokrąglenie krawędzi poduszek"
+  oslona_silnika_x_mm:
+    wartosc: [-220, 400]
+    status: szacunek
+    uwagi: "osłona silnika między fotelami: lewa i prawa krawędź (x od osi kabiny); zdjęcie 2: obita skajem, od fotela kierowcy w prawo"
+  oslona_silnika_wysokosc_mm:
+    wartosc: 380
+    status: szacunek
+    uwagi: "wierzch osłony nad podłogą"
+  oslona_silnika_promien_mm:
+    wartosc: 70
+    status: szacunek
+    uwagi: "zaokrąglenie górnych krawędzi osłony"
+  siedzisko_pasazera_glebokosc_mm:
+    wartosc: 460
+    status: szacunek
+    uwagi: "szerokie siedzisko pasażera od osłony silnika do prawych drzwi (spec.yaml: siedzenia)"
+  siedzisko_pasazera_nad_podloga_mm:
+    wartosc: 440
+    status: szacunek
+    uwagi: "wierzch siedziska pasażera (nad osłoną silnika)"
+  oparcie_pasazera_wysokosc_mm:
+    wartosc: 520
+    status: szacunek
+    uwagi: "bez pomiaru"
+  oparcie_pasazera_grubosc_mm:
     wartosc: 100
     status: szacunek
-    uwagi: "tylna powierzchnia oparcia przed tylną ścianą kabiny"
+    uwagi: "wizualny"
+  # --- ściany, drzwi, dach
+  okleina_grubosc_mm:
+    wartosc: 6
+    status: szacunek
+    uwagi: "płyta boczków o rysunku drewna (spec.yaml: drzwi)"
+  okleina_dol_nad_podloga_mm:
+    wartosc: 40
+    status: szacunek
+    uwagi: "dolna krawędź okleiny nad podłogą"
+  okleina_pod_oknem_mm:
+    wartosc: 40
+    status: szacunek
+    uwagi: "górna krawędź okleiny pod dolną krawędzią okna"
+  okleina_margines_mm:
+    wartosc: 25
+    status: szacunek
+    uwagi: "odstęp boczka od krawędzi drzwi"
+  podlokietnik_dlugosc_mm:
+    wartosc: 380
+    status: szacunek
+    uwagi: "czarna listwa (uchwyt) pod oknem drzwi, zdjęcie 1"
+  podlokietnik_wysuniecie_mm:
+    wartosc: 45
+    status: szacunek
+    uwagi: "wizualny, bez pomiaru"
+  podlokietnik_przesuniecie_mm:
+    wartosc: 0
+    status: szacunek
+    uwagi: "przesunięcie środka listwy do przodu od środka drzwi"
+  korbka_od_przodu_drzwi_mm:
+    wartosc: 280
+    status: szacunek
+    uwagi: "oś korbki szyby od przedniej krawędzi drzwi (zdjęcia 1 i 2)"
+  korbka_nad_okleina_mm:
+    wartosc: 230
+    status: szacunek
+    uwagi: "oś korbki nad dolną krawędzią boczka"
+  korbka_ramie_mm:
+    wartosc: 100
+    status: szacunek
+    uwagi: "wizualny, bez pomiaru"
+  klamka_od_przodu_drzwi_mm:
+    wartosc: 90
+    status: szacunek
+    uwagi: "wewnętrzna dźwignia otwierania drzwi przy przedniej krawędzi"
+  podsufitka_pod_dachem_mm:
+    wartosc: 5
+    status: szacunek
+    uwagi: "podsufitka poniżej wewnętrznej powierzchni krawędzi dachu"
+  podsufitka_grubosc_mm:
+    wartosc: 12
+    status: szacunek
+    uwagi: "zdjęcie 2: jasna pikowana podsufitka"
+  oslona_slon_szerokosc_mm:
+    wartosc: 420
+    status: szacunek
+    uwagi: "osłony przeciwsłoneczne (zdjęcie 2: jasna, pikowana, nad szybą)"
+  oslona_slon_glebokosc_mm:
+    wartosc: 160
+    status: szacunek
+    uwagi: "wizualny, bez pomiaru"
+  oslona_slon_grubosc_mm:
+    wartosc: 22
+    status: szacunek
+    uwagi: "wizualny, bez pomiaru"
+  oslona_slon_pochylenie_deg:
+    wartosc: 12
+    status: szacunek
+    uwagi: "osłona złożona, tylną krawędzią lekko w dół"
+  oslona_slon_od_szyby_mm:
+    wartosc: 30
+    status: szacunek
+    uwagi: "zawias osłony za przednią ścianą pod dachem"
+  uchwyt_dol_mm:
+    wartosc: [100, 35, 200]
+    status: szacunek
+    uwagi: "uchwyt (rura) przy słupku od strony kierowcy, zdjęcie 2: x od ściany bocznej do środka, y od przedniej ściany do tyłu, z nad podłogą"
+  uchwyt_gora_mm:
+    wartosc: [100, 35, 640]
+    status: szacunek
+    uwagi: "jak wyżej, górny koniec"
 
 # Napęd dla definicji pojazdu w paczce testowej 1b. Moc, moment, obroty i
 # przełożenia są w spec.yaml (silnik, skrzynia_biegow, most_napedowy); tu tylko

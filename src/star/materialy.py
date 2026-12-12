@@ -1,4 +1,4 @@
-"""Materiały modelu: cztery rodzaje SCS (lakier, guma, metal, szyba) ustawiane skryptem.
+"""Materiały modelu: rodzaje SCS (lakier, guma, metal, szyba, światło) ustawiane skryptem.
 
 Rodzaj = preset shadera z biblioteki dodatku SCS (shader_presets.txt) plus
 nasze wartości atrybutów. Wybór (GRE-187, opis w CLAUDE.md, pułapka 17):
@@ -17,6 +17,12 @@ nasze wartości atrybutów. Wybór (GRE-187, opis w CLAUDE.md, pułapka 17):
             odbicia; teksturę bazową dajemy własną (preset podsuwa
             /vehicle/truck/share/glass_ex z gry), teksturę odbić zostawiamy
             z presetu (zasób gry, jak przy lakierze).
+
+  światło -> "dif.lum" (eut2.dif.lum): zapalone lampki kontrolne wnętrza (GRE-202),
+            luminancja w atrybucie aux[5]; tekstura bez alfy.
+
+Materiały ze wzorem (WZORY): tekstura generowana skryptem (wnetrze_tarcze.py) zamiast
+jednolitego koloru: tarcze wskaźników, drewno boczków, podsufitka, skaj, wykładzina.
 
 Kolory są wyborem do podglądu i do tekstur blokowych (jednolity kolor,
 generowany skryptem), nie wymiarem, więc są tutaj, a nie w danych.
@@ -52,7 +58,14 @@ RODZAJE = {
     "guma": ("dif", {"specular": (0.05, 0.05, 0.05), "shininess": 5.0}),
     "metal": ("dif.spec", {"specular": (0.5, 0.5, 0.5), "shininess": 60.0}),
     "szyba": ("glass", {"tint": (0.80, 0.86, 0.86), "tint_opacity": 0.15}),
+    # GRE-202: zapalone lampki kontrolne wnętrza. eut2.dif.lum (efekt świecących elementów
+    # tablicy także w przykładzie SCS); luminancja w atrybucie aux[5] (dzień, noc), patrz LUMINANCJA
+    "swiatlo": ("dif.lum", {"specular": (0.1, 0.1, 0.1), "shininess": 20.0}),
 }
+
+# Luminancja świecących materiałów (aux[5] presetu dif.lum: "Luminance (Output, Night)", w nitach).
+# Nasz szacunek bez pomiaru; w grze niesprawdzone (lampka może świecić za słabo albo za mocno).
+LUMINANCJA = (60.0, 15.0)
 
 # alfa tekstury bazowej (maska odblasku i odbić) dla materiałów, które jej potrzebują;
 # pozostałe tekstury są bez kanału alfa (jak dotąd)
@@ -84,10 +97,10 @@ MATERIALY = {
     "wnetrze": ("guma", (0.18, 0.18, 0.17)),
     "szyba": ("szyba", (0.60, 0.66, 0.68)),
     # wnętrze kabiny (paczka testowa 1b): kolory z opisu zdjęć wnętrza w spec.yaml
-    "pulpit": ("guma", (0.42, 0.43, 0.42)),            # szary pulpit
-    "tablica": ("guma", (0.06, 0.06, 0.06)),           # ciemna płyta tablicy
+    "pulpit": ("guma", (0.34, 0.37, 0.41)),            # szaroniebieska nakładka pulpitu (zdjęcia wnętrza)
+    "tablica": ("guma", (0.05, 0.06, 0.085)),          # ciemna, granatowa płyta tablicy
     "tarcza": ("guma", (0.92, 0.86, 0.52)),            # jasnożółta tarcza prędkościomierza
-    "wskazowka": ("guma", (0.90, 0.12, 0.05)),
+    "wskazowka": ("guma", (0.95, 0.93, 0.86)),         # jasne wskazówki (zdjęcie 1)
     "obicie": ("guma", (0.03, 0.03, 0.03)),            # czarne obicie fotela
     "kierownica": ("guma", (0.05, 0.05, 0.05)),
     # detale kabiny 678 (GRE-192/193)
@@ -95,7 +108,49 @@ MATERIALY = {
     "lampa": ("metal", (0.86, 0.86, 0.82)),            # klosze reflektorów i lamp obrysowych
     "kierunkowskaz": ("metal", (0.95, 0.42, 0.05)),    # pomarańczowe klosze
     "chrom": ("metal", (0.72, 0.72, 0.72)),            # obręcze lamp, lusterka, uchwyty klamek
+    # wnętrze kabiny (GRE-201..204), kolory z oglądania zdjęć wnętrza (FOTO_WNETRZE); kabina na
+    # zdjęciach jest niebieska, a wnętrze ma kolor nadwozia, więc nasze blachy są zielone
+    "lakier_wnetrza": ("metal", (0.07, 0.42, 0.27)),   # blachy kabiny od środka (kolor nadwozia, ciemniej)
+    "ramka_tablicy": ("metal", (0.30, 0.32, 0.35)),    # obrzeże obudowy tablicy przyrządów
+    "plastik_czarny": ("guma", (0.025, 0.025, 0.028)), # gałki, przełączniki, osłona kolumny, pedały
+    "klosz_czerwony": ("metal", (0.38, 0.03, 0.02)),   # lampki kontrolne zgaszone (ciemne szkło)
+    "klosz_zielony": ("metal", (0.03, 0.25, 0.08)),
+    "klosz_pomaranczowy": ("metal", (0.45, 0.17, 0.02)),
+    "klosz_fioletowy": ("metal", (0.20, 0.07, 0.30)),
+    "swiatlo_czerwone": ("swiatlo", (1.0, 0.18, 0.10)),  # lampki zapalone (model animowany)
+    "swiatlo_zielone": ("swiatlo", (0.25, 1.0, 0.30)),
+    "swiatlo_pomaranczowe": ("swiatlo", (1.0, 0.62, 0.10)),
+    "swiatlo_fioletowe": ("swiatlo", (0.70, 0.45, 1.0)),
+    # materiały ze wzorem (tekstura z WZORY, kolor tylko do podglądu bez tekstury)
+    "drewno_boczka": ("guma", (0.42, 0.24, 0.13)),     # okleina boczków drzwi i ściany tylnej
+    "podsufitka": ("guma", (0.78, 0.72, 0.58)),        # pikowana podsufitka i osłony przeciwsłoneczne
+    "skaj": ("guma", (0.045, 0.045, 0.05)),            # czarne obicia foteli i osłony silnika
+    "wykladzina": ("guma", (0.06, 0.06, 0.06)),        # gumowa mata podłogi
 }
+
+# Materiały z teksturą generowaną skryptem: nazwa -> funkcja bez argumentów zwracająca piksele
+# (H, W, 4), sRGB, wiersz 0 = dół (wnetrze_tarcze.py). Tarcze wskaźników dopisuje wnetrze.py
+# (zależą od parametrów skal), wzory materiałów są stałe.
+WZORY = {}
+
+
+def _wzory_stale():
+    import wnetrze_tarcze as wt
+    WZORY.setdefault("drewno_boczka", lambda: wt.drewno(kolor=MATERIALY["drewno_boczka"][1]))
+    WZORY.setdefault("podsufitka", lambda: wt.pikowanie(kolor=MATERIALY["podsufitka"][1]))
+    WZORY.setdefault("skaj", lambda: wt.skaj(kolor=MATERIALY["skaj"][1]))
+    WZORY.setdefault("wykladzina", lambda: wt.wykladzina(kolor=MATERIALY["wykladzina"][1]))
+
+
+_wzory_stale()
+_piksele = {}
+
+
+def piksele_wzoru(nazwa):
+    """Piksele tekstury materiału ze wzorem (liczone raz na nazwę)."""
+    if nazwa not in _piksele:
+        _piksele[nazwa] = WZORY[nazwa]()
+    return _piksele[nazwa]
 
 
 def ustaw_kolory(p):
@@ -125,7 +180,8 @@ def material_podgladu(nazwa):
     mat.use_nodes = True
     bsdf = mat.node_tree.nodes.get("Principled BSDF")
     bsdf.inputs["Base Color"].default_value = tuple(_liniowy(c) for c in kolor) + (1.0,)
-    bsdf.inputs["Roughness"].default_value = {"lakier": 0.35, "guma": 0.9, "metal": 0.45, "szyba": 0.05}[rodz]
+    bsdf.inputs["Roughness"].default_value = {"lakier": 0.35, "guma": 0.9, "metal": 0.45, "szyba": 0.05,
+                                              "swiatlo": 0.3}[rodz]
     if nazwa in ("lampa", "kierunkowskaz", "lampa_tylna"):
         bsdf.inputs["Roughness"].default_value = 0.2
         bsdf.inputs["Emission Color"].default_value = tuple(_liniowy(c) for c in kolor) + (1.0,)
@@ -135,6 +191,18 @@ def material_podgladu(nazwa):
     if rodz == "szyba":
         bsdf.inputs["Base Color"].default_value = (0.02, 0.03, 0.035, 1.0)
         bsdf.inputs["Specular IOR Level"].default_value = 0.8
+    if rodz == "swiatlo":
+        bsdf.inputs["Emission Color"].default_value = tuple(_liniowy(c) for c in kolor) + (1.0,)
+        bsdf.inputs["Emission Strength"].default_value = 3.0
+    if nazwa in WZORY:
+        pk = piksele_wzoru(nazwa)
+        obraz = bpy.data.images.new("wzor_" + nazwa, pk.shape[1], pk.shape[0])
+        obraz.pixels.foreach_set(pk.ravel())
+        obraz.pack()
+        tex = mat.node_tree.nodes.new("ShaderNodeTexImage")
+        tex.image = obraz
+        tex.interpolation = "Linear"
+        mat.node_tree.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
     mat.diffuse_color = tuple(_liniowy(c) for c in kolor) + (1.0,)
     return mat
 
@@ -189,6 +257,9 @@ def material_scs(nazwa, sciezka_tekstury, obiekt):
             mapowanie.value = warstwa_uv
         for klucz, wartosc in atrybuty.items():
             setattr(mat.scs_props, "shader_attribute_" + klucz, wartosc)
+        if preset == "dif.lum":
+            for i, wart in enumerate(LUMINANCJA):
+                mat.scs_props.shader_attribute_aux5[i].value = wart
         # Tekstury, które preset wskazuje w zasobach gry (np. odbicia otoczenia),
         # zapisujemy jako gotowe odwołanie. Bez tego dodatek szuka pliku w
         # katalogu moda, zgłasza ERROR i zostawia puste pole (pułapka 17).
@@ -210,6 +281,9 @@ def tekstury_scs(pomoc, katalog_wzgledny, nazwy):
     wynik = {}
     for n in sorted(set(nazwy)):
         kolor = MATERIALY[n][1]
+        if n in WZORY:
+            wynik[n] = pomoc.tekstura_obraz(katalog_wzgledny, "s200_" + n, piksele_wzoru(n), alfa=ALFA.get(n))
+            continue
         wynik[n] = pomoc.tekstura(katalog_wzgledny, "s200_" + n, kolor, kolor, kratka=1, rozmiar=64, alfa=ALFA.get(n))
     return wynik
 

@@ -30,7 +30,7 @@ BUILD="$REPO/build"
 PACZKI=(
     "akcesorium|eutrack_akc|src/etap0/model_akcesorium.py|0.90 0.45 0.05|eutrack_test1b_akcesorium.scs|/vehicle/truck/upgrade/eutrack_test /def/vehicle/truck/scania.r/accessory/f_grill/eutrack_test.sii"
     "ciezarowka|eutrack_box|src/etap0/model_ciezarowka.py|0.10 0.35 0.80|eutrack_test0_ciezarowka_best_effort.scs|/vehicle/truck/eutrack_box /def/vehicle/truck/eutrack.box /def/vehicle/f_ /def/vehicle/r_"
-    "star200_test|eutrack_t1b|src/star/eksport_paczka.py|0.16 0.34 0.20|eutrack_test2_star200.scs|--scisle /vehicle/truck/eutrack_s200 /def/vehicle/truck/eutrack.star200 /def/vehicle/truck_dealer/eutrack /def/vehicle/truck_desktop/eutrack /def/vehicle/truck_company/eutrack /def/camera/ /locale/ /def/vehicle/f_tire/eutrack /def/vehicle/f_disc/eutrack /def/vehicle/f_hub/eutrack /def/vehicle/r_tire/eutrack /def/vehicle/r_disc/eutrack /def/vehicle/r_hub/eutrack"
+    "star200_test|eutrack_t1b|src/star/eksport_paczka.py|0.16 0.34 0.20|eutrack_test3_star200.scs|--scisle /vehicle/truck/eutrack_s200 /def/vehicle/truck/eutrack.star200 /def/vehicle/truck_dealer/eutrack /def/vehicle/truck_desktop/eutrack /def/vehicle/truck_company/eutrack /def/camera/ /locale/ /def/vehicle/f_tire/eutrack /def/vehicle/f_disc/eutrack /def/vehicle/f_hub/eutrack /def/vehicle/r_tire/eutrack /def/vehicle/r_disc/eutrack /def/vehicle/r_hub/eutrack"
 )
 
 # cel | katalog montowania obok ct/base | skrypt eksportu | archiwum kontrolne

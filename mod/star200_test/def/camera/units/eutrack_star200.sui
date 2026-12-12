@@ -1,7 +1,9 @@
 # EUTrack, test 1b. Kamera wnętrza Stara 200. Punkt kamery to lokator "interior"
 # kabiny (oko kierowcy, początek układu modelu wnętrza), więc head_offset = 0.
 # Kąty w stopniach, odległości w metrach; wartości nasze, dobrane do ciasnej,
-# niskiej kabiny z kierownicą po lewej i oknem tylnym za plecami.
+# niskiej kabiny z kierownicą po lewej i oknem tylnym za plecami. Domyślne pochylenie
+# -14 stopni (GRE-204): przy -10 z oka widać głównie podsufitkę, a tablica przyrządów
+# wypada na dolnej krawędzi obrazu (render widoku kierowcy, porownaj_wnetrze.py).
 vehicle_interior_camera : camera.interior.eutrack.star200
 {
 	mouse_right_limit: -170
@@ -13,7 +15,7 @@ vehicle_interior_camera : camera.interior.eutrack.star200
 	far_plane: 1500
 	mouse_sensitivity: 0.35
 	head_offset: (0, 0, 0)
-	mouse_up_down_default: -10
+	mouse_up_down_default: -14
 }
 
 # To samo dla gogli VR (data.sii: interior_camera_oculus).

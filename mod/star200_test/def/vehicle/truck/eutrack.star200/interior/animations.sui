@@ -1,6 +1,39 @@
-	# Animacje wnętrza. Prędkościomierz: animacja 0..1 odpowiada 0..100 km/h
-	# (koniec skali: parametr roboczy predkosciomierz_zakres_kmh).
+	# Animacje wnętrza (src/star/wnetrze.py: zbuduj_ruchome, eksport: src/star/eksport_paczka.py).
+	# Nazwy atrybutów według wiki SCS (Documentation/Engine/Truck Interior Animations and IDs):
+	# animacja 0..1 odpowiada wartościom <atrybut>_min..<atrybut>_max; min/max zgodne ze
+	# skalami narysowanymi na tarczach (parametry *_zakres w data/parametry_robocze.yaml).
 	# Kierownicę obraca gra (kość "steering_w"); wheel_anim jest od 1.42 przestarzałe.
+
+	# wskaźniki
 	speedometer_anim: "/vehicle/truck/eutrack_s200/interior/predkosc.pma"
 	speedometer_anim_min: 0
 	speedometer_anim_max: 100
+	water_temp_anim: "/vehicle/truck/eutrack_s200/interior/temperatura.pma"
+	water_temp_anim_min: 40
+	water_temp_anim_max: 120
+	fuel_anim: "/vehicle/truck/eutrack_s200/interior/paliwo.pma"
+	fuel_anim_min: 0
+	fuel_anim_max: 1
+	oil_pressure_anim: "/vehicle/truck/eutrack_s200/interior/olej.pma"
+	oil_pressure_anim_min: 0
+	oil_pressure_anim_max: 6
+	air_pressure_anim: "/vehicle/truck/eutrack_s200/interior/powietrze.pma"
+	air_pressure_anim_min: 0
+	air_pressure_anim_max: 10
+
+	# dźwignie: kierunkowskazy (0 lewy, 0,5 środek, 1 prawy), hamulec ręczny (0 zwolniony, 1 zaciągnięty)
+	blinker_anim: "/vehicle/truck/eutrack_s200/interior/migacz.pma"
+	parking_stick_anim: "/vehicle/truck/eutrack_s200/interior/reczny.pma"
+
+	# lampki kontrolne: dwa stany (0 zgaszona, 1 zapalona); półokres migania w sekundach
+	blinker_delay: 0.45
+	button_left_blinker: "/vehicle/truck/eutrack_s200/interior/l_kier_l.pma"
+	button_right_blinker: "/vehicle/truck/eutrack_s200/interior/l_kier_p.pma"
+	button_parking_brake: "/vehicle/truck/eutrack_s200/interior/l_postoj.pma"
+	indicator_low_air_pressure: "/vehicle/truck/eutrack_s200/interior/l_powietrze.pma"
+	button_lights: "/vehicle/truck/eutrack_s200/interior/l_swiatla.pma"
+	button_high_beam_lights: "/vehicle/truck/eutrack_s200/interior/l_drogowe.pma"
+	button_low_fuel: "/vehicle/truck/eutrack_s200/interior/l_paliwo.pma"
+	indicator_low_oil_pressure: "/vehicle/truck/eutrack_s200/interior/l_olej.pma"
+	button_water_temp: "/vehicle/truck/eutrack_s200/interior/l_temp.pma"
+	button_battery_warning: "/vehicle/truck/eutrack_s200/interior/l_ladowanie.pma"

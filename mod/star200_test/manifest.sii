@@ -5,8 +5,8 @@ SiiNunit
 # Plik napisany samodzielnie według opisu w dokumentacji SCS (Mod manager).
 mod_package : .eutrack_t1b
 {
-	package_version: "0.2.0-test2"
-	display_name: "EUTrack test 2: Star 200"
+	package_version: "0.3.0-test3"
+	display_name: "EUTrack test 3: Star 200"
 	author: "EUTrack"
 	category[]: "truck"
 	icon: "mod_icon.jpg"
