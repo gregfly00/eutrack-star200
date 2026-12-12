@@ -3,7 +3,7 @@
 # zdjęcie | render | nałożenie (opis w tools/porownanie/porownaj.py).
 #
 #   bash tools/porownanie/porownaj.sh [--wyjscie build/porownanie/runda1] [--szybko] [--probki N] \
-#        [--dane katalog] zdjecie_6=<ścieżka.jpg> [zdjecie_3=<ścieżka.jpg>]
+#        [--dane katalog] zdjecie_6=<ścieżka.jpg> [zdjecie_3=<ścieżka.jpg>] [zdjecie_5=<ścieżka.jpg>]
 #
 # Zdjęcia leżą poza repozytorium; arkusze trafiają do build/ (ignorowany przez git).
 set -euo pipefail

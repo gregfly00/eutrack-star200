@@ -1,7 +1,8 @@
 SiiNunit
 {
 # EUTrack, test 1b. Konfiguracja dla ciężarówek firmowych (zatrudnieni kierowcy, jak we wzorcu).
-# Części ciężarówki z naszych katalogów, koła z definicji gry (wzorzec działającego moda).
+# Części ciężarówki z naszych katalogów, własne koła Stara 200 (GRE-196: koła z gry mają inny
+# rozmiar i wygląd); nakrętki są w modelu piasty, więc bez nakrętek z gry.
 # Każde akcesorium to osobna jednostka anonimowa (nazwa z kropką na początku).
 vehicle : .eut_s200.cmp
 {
@@ -16,11 +17,9 @@ vehicle : .eut_s200.cmp
 	accessories[]: .eut_s200.cmp.ftire
 	accessories[]: .eut_s200.cmp.fdisc
 	accessories[]: .eut_s200.cmp.fhub
-	accessories[]: .eut_s200.cmp.fnuts
 	accessories[]: .eut_s200.cmp.rtire
 	accessories[]: .eut_s200.cmp.rdisc
 	accessories[]: .eut_s200.cmp.rhub
-	accessories[]: .eut_s200.cmp.rnuts
 }
 
 vehicle_accessory : .eut_s200.cmp.data
@@ -66,41 +65,31 @@ vehicle_paint_job_accessory : .eut_s200.cmp.paint_job
 vehicle_wheel_accessory : .eut_s200.cmp.ftire
 {
 	offset: 0
-	data_path: "/def/vehicle/f_tire/1.sii"
+	data_path: "/def/vehicle/f_tire/eutrack_s200.sii"
 }
 vehicle_wheel_accessory : .eut_s200.cmp.fdisc
 {
 	offset: 0
-	data_path: "/def/vehicle/f_disc/front_disc_01_matt_gray.sii"
+	data_path: "/def/vehicle/f_disc/eutrack_s200.sii"
 }
 vehicle_wheel_accessory : .eut_s200.cmp.fhub
 {
 	offset: 0
-	data_path: "/def/vehicle/f_hub/front_hub_01.sii"
-}
-vehicle_wheel_accessory : .eut_s200.cmp.fnuts
-{
-	offset: 0
-	data_path: "/def/vehicle/f_nuts/front_nuts_01_steel.sii"
+	data_path: "/def/vehicle/f_hub/eutrack_s200.sii"
 }
 vehicle_wheel_accessory : .eut_s200.cmp.rtire
 {
 	offset: 0
-	data_path: "/def/vehicle/r_tire/1.sii"
+	data_path: "/def/vehicle/r_tire/eutrack_s200.sii"
 }
 vehicle_wheel_accessory : .eut_s200.cmp.rdisc
 {
 	offset: 0
-	data_path: "/def/vehicle/r_disc/rear_disc_01_matt_gray.sii"
+	data_path: "/def/vehicle/r_disc/eutrack_s200.sii"
 }
 vehicle_wheel_accessory : .eut_s200.cmp.rhub
 {
 	offset: 0
-	data_path: "/def/vehicle/r_hub/rear_hub_01.sii"
-}
-vehicle_wheel_accessory : .eut_s200.cmp.rnuts
-{
-	offset: 0
-	data_path: "/def/vehicle/r_nuts/rear_nuts_01_steel.sii"
+	data_path: "/def/vehicle/r_hub/eutrack_s200.sii"
 }
 }

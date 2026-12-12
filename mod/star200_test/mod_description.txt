@@ -1,9 +1,8 @@
-[orange]EUTrack, test 1c: Star 200 (model blokowy)[normal]
+[orange]EUTrack, test 2: Star 200 (nadwozie w detalu)[normal]
 
 Star 200 skrzyniowy z kabina 678, zbudowany od zera skryptami.
-Bryla blokowa (etap 2), proste wnetrze, silnik S359 i skrzynia S5-45
-z danymi fabrycznymi. Ciezarowka jest w przegladarce ciezarowek
-(marka EUTrack), kola domyslnie z gry, wlasne kola 8,25-20 do wyboru
-w warsztacie.
+Kabina, podwozie, skrzynia i kola 8,25-20 w detalu wedlug zdjec,
+proste wnetrze, silnik S359 i skrzynia S5-45 z danymi fabrycznymi.
+Ciezarowka jest w przegladarce ciezarowek (marka EUTrack).
 
 Do testow, nie do publikacji.

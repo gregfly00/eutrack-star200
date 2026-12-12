@@ -1,4 +1,4 @@
-"""Podgląd modelu blokowego: rendery z sześciu stron i tabela pomiaru.
+"""Podgląd modelu: rendery z ośmiu stron i tabela pomiaru.
 
 Cycles na CPU (pułapka 7), małe klatki. Widoki z boku, z przodu i z tyłu
 są ortogonalne (do porównania proporcji ze zdjęciami), widok 3/4 perspektywiczny.
@@ -7,6 +7,7 @@ Bez dodatku SCS: materiały podglądu z materialy.material_podgladu.
     python -I podglad.py [--dane katalog] <katalog_wyjściowy> [--szybko]
 
 Zapisuje: lewy.png, prawy.png, przod.png, tyl.png, trzy_czwarte.png, kabina_przod_lewy.png,
+tyl_lewy.png, podwozie_lewy.png (GRE-194/195),
 pomiar.md (tabela z pomiar.py) i parametry.txt (skąd wzięto każdą wartość).
 --szybko: mniej próbek i mniejsze klatki (do sprawdzania zmian).
 """
@@ -103,6 +104,9 @@ def main():
         "trzy_czwarte": ((6.5, 9.0, 3.6), (0.0, srodek.y * 0.5, 1.0), None),
         # kabina z przodu z lewej, jak na zdjęciach przodu 678 (GRE-192/193)
         "kabina_przod_lewy": ((-2.5, 5.0, 1.75), (-0.15, 2.1, 1.4), None),
+        # GRE-194/195: tył z lewej (skrzynia, lampy, błotniki tylne) i podwozie nisko z lewej
+        "tyl_lewy": ((-5.5, -9.5, 2.6), (0.0, -2.2, 0.9), None),
+        "podwozie_lewy": ((-4.2, 1.2, 0.55), (0.0, -0.6, 0.75), None),
     }
     for nazwa, (pol, cel, orto) in widoki.items():
         scena.camera = kamera("kam_" + nazwa, pol, cel, orto=orto, ogniskowa=30.0)

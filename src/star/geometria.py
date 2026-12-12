@@ -324,3 +324,83 @@ def pierscien_bryla(nazwa, wew, zew, gladki=False):
         sciany.append([wp[i], wt[i], wt[j], wp[j]])   # ściana wewnętrzna
         sciany.append([zp[i], zp[j], zt[j], zt[i]])   # ściana zewnętrzna
     return z_wielokatow(nazwa, sciany, gladki)
+
+
+# --- pomocnicze dla podwozia, skrzyni i kół (GRE-194, GRE-195) -------------------
+
+def obrot_zmienny(nazwa, profile, srodek=(0.0, 0.0, 0.0), gladki=True):
+    """Pełna bryła obrotowa o osi X z profilem zmiennym w obwodzie.
+
+    profile: lista profili (x, r), po jednym na każdy krok obrotu (wszystkie o tej samej
+    liczbie punktów, zamknięte). Przykład: bieżnik opony, w którym rowki przesuwają się
+    na przemian w kolejnych krokach (zygzak)."""
+    bm = bmesh.new()
+    kroki = len(profile)
+    pierscienie = []
+    for k, prof in enumerate(profile):
+        a = 2 * math.pi * k / kroki
+        pierscienie.append([bm.verts.new((x + srodek[0], r * math.cos(a) + srodek[1], r * math.sin(a) + srodek[2]))
+                            for x, r in prof])
+    n = len(profile[0])
+    for k in range(kroki):
+        a, b = pierscienie[k], pierscienie[(k + 1) % kroki]
+        for i in range(n):
+            j = (i + 1) % n
+            bm.faces.new([a[i], a[j], b[j], b[i]])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return obiekt_z_bmesh(nazwa, bm, gladki)
+
+
+def przeciagnij(nazwa, punkty, przekroj, gora=(0.0, 0.0, 1.0), zamknij=True, gladki=False, uklady=None):
+    """Przekrój 2D przeciągnięty po łamanej 3D.
+
+    punkty: łamana (co najmniej 2 punkty). przekroj: zamknięty wielokąt (a, b), gdzie
+    a leży wzdłuż osi e1 = styczna x gora (w bok), b wzdłuż e2 = e1 x styczna.
+    uklady: opcjonalnie własna para (e1, e2) dla każdego punktu (np. promieniowo przy
+    łuku błotnika). zamknij: ściany na obu końcach."""
+    P = [Vector(p) for p in punkty]
+    gora = Vector(gora)
+    bm = bmesh.new()
+    pierscienie = []
+    for i, p in enumerate(P):
+        if uklady is not None:
+            e1, e2 = Vector(uklady[i][0]), Vector(uklady[i][1])
+        else:
+            if i == 0:
+                t = P[1] - P[0]
+            elif i == len(P) - 1:
+                t = P[-1] - P[-2]
+            else:
+                t = (P[i + 1] - P[i]).normalized() + (P[i] - P[i - 1]).normalized()
+            t.normalize()
+            e1 = t.cross(gora).normalized()
+            e2 = e1.cross(t).normalized()
+        pierscienie.append([bm.verts.new(tuple(p + e1 * a + e2 * b)) for a, b in przekroj])
+    n = len(przekroj)
+    for k in range(len(P) - 1):
+        a, b = pierscienie[k], pierscienie[k + 1]
+        for i in range(n):
+            j = (i + 1) % n
+            bm.faces.new([a[i], a[j], b[j], b[i]])
+    if zamknij:
+        bm.faces.new(pierscienie[0])
+        bm.faces.new(list(reversed(pierscienie[-1])))
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-7)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return obiekt_z_bmesh(nazwa, bm, gladki)
+
+
+def szesciokat(nazwa, srodek, promien, dlugosc, os="x"):
+    """Graniastosłup sześciokątny (nakrętka) o osi X, Y albo Z, od środka podstawy wzdłuż osi."""
+    obj = obrot(nazwa, [(0.0, 0.0), (dlugosc, 0.0), (dlugosc, promien), (0.0, promien)], boki=6, gladki=False)
+    if os != "x":
+        obr = {"y": Matrix.Rotation(math.pi / 2, 4, "Z"), "z": Matrix.Rotation(-math.pi / 2, 4, "Y")}[os]
+        obj.data.transform(obr)
+    obj.data.transform(Matrix.Translation(srodek))
+    obj.data.update()
+    return obj
+
+
+def liczba_trojkatow(obiekty):
+    """Liczba trójkątów po podziale ścian (tak liczy eksport)."""
+    return sum(len(f.vertices) - 2 for o in obiekty for f in o.data.polygons)

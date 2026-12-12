@@ -2,7 +2,7 @@ SiiNunit
 {
 # EUTrack, test 1b. Dane ogólne Stara 200: nazwa (klucze z locale/), kamery,
 # reguły zastępcze. Układ według działającego moda: info[] z kluczami
-# @@...@@, własna kamera wnętrza, koła z definicji gry.
+# @@...@@, własna kamera wnętrza, własne koła (GRE-196).
 accessory_truck_data : vehicle.eutrack.star200
 {
 	info[]: "@@brand_eutrack@@"
@@ -22,7 +22,9 @@ accessory_truck_data : vehicle.eutrack.star200
 	wander_camera: camera.wander
 	debug_camera: camera.debug
 
-	# Reguły zastępcze: części ciężarówki z naszych katalogów, koła z gry.
+	# Reguły zastępcze: części ciężarówki i koła z naszych katalogów (GRE-196; nakrętki
+	# są w modelu piasty, więc bez f_nuts/r_nuts). Nazwa pliku jak we wzorcu: "f_tire|1.sii"
+	# wskazuje /def/vehicle/f_tire/1.sii.
 	fallback[]: "chassis|4x2.sii"
 	fallback[]: "cabin|c678.sii"
 	fallback[]: "interior|standard.sii"
@@ -30,13 +32,13 @@ accessory_truck_data : vehicle.eutrack.star200
 	fallback[]: "transmission|s5_45.sii"
 	fallback[]: "head_light|standard.sii"
 	fallback[]: "paint_job|zielony.sii"
+	# Koła zastępcze: definicje z gry (sprawdzone w teście 1b). Konfiguracje wskazują
+	# nasze koła; gdyby gra ich nie przyjęła, ma wziąć te.
 	fallback[]: "f_tire|1.sii"
 	fallback[]: "f_disc|front_disc_01_matt_gray.sii"
 	fallback[]: "f_hub|front_hub_01.sii"
-	fallback[]: "f_nuts|front_nuts_01_steel.sii"
 	fallback[]: "r_tire|1.sii"
 	fallback[]: "r_disc|rear_disc_01_matt_gray.sii"
 	fallback[]: "r_hub|rear_hub_01.sii"
-	fallback[]: "r_nuts|rear_nuts_01_steel.sii"
 }
 }

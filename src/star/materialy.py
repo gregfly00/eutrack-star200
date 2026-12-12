@@ -58,6 +58,9 @@ RODZAJE = {
 # pozostałe tekstury są bez kanału alfa (jak dotąd)
 ALFA = {
     "lakier_kabiny": 0.3,
+    # GRE-194/195: każda lakierowana część jak kabina (pułapka 23): kolor w teksturze,
+    # niska alfa ogranicza odbicie nieba
+    "lakier_skrzyni": 0.3,
 }
 
 # materiał -> (rodzaj, kolor tekstury RGB 0..1, sRGB)
@@ -65,11 +68,19 @@ MATERIALY = {
     # zieleń kabiny z próbek zdjęć nr 6 i nr 3 (nasłonecznione drzwi i czoło, uśrednione:
     # ok. (16..25, 99..191, 63..126) w 8 bitach); patrz opis lakieru wyżej
     "lakier_kabiny": ("lakier", (0.07, 0.50, 0.32)),
-    "lakier_skrzyni": ("lakier", (0.62, 0.12, 0.08)),  # czerwona skrzynia
-    "rama": ("metal", (0.08, 0.08, 0.08)),
-    "obrecz": ("metal", (0.45, 0.45, 0.42)),
-    "opona": ("guma", (0.04, 0.04, 0.04)),
+    # skrzynia i tylne błotniki: kolor z parametru kolor_skrzyni_srgb (ustaw_kolory niżej);
+    # tu wartość zapasowa
+    "lakier_skrzyni": ("lakier", (0.22, 0.27, 0.29)),
+    # podwozie, zderzak, zbiornik: czarne jak na zdjęciu nr 6 (próbki ok. 17..24 w 8 bitach)
+    "rama": ("metal", (0.05, 0.05, 0.055)),
+    # tarcze kół: czarne (zdjęcie nr 6; pomarańczowy Star z boku ma jasnoszare)
+    "obrecz": ("metal", (0.06, 0.06, 0.06)),
+    "piasta": ("metal", (0.10, 0.10, 0.10)),           # kołpaki i nakrętki
+    "opona": ("guma", (0.05, 0.05, 0.05)),
     "drewno": ("guma", (0.42, 0.30, 0.18)),
+    "wydech": ("metal", (0.20, 0.19, 0.18)),           # rura wydechowa i tłumik
+    "lampa_tylna": ("metal", (0.70, 0.06, 0.04)),      # czerwone klosze tylnych lamp
+    "tablica_rej": ("guma", (0.88, 0.88, 0.85)),       # pusta tablica rejestracyjna (bez napisu)
     "wnetrze": ("guma", (0.18, 0.18, 0.17)),
     "szyba": ("szyba", (0.60, 0.66, 0.68)),
     # wnętrze kabiny (paczka testowa 1b): kolory z opisu zdjęć wnętrza w spec.yaml
@@ -85,6 +96,13 @@ MATERIALY = {
     "kierunkowskaz": ("metal", (0.95, 0.42, 0.05)),    # pomarańczowe klosze
     "chrom": ("metal", (0.72, 0.72, 0.72)),            # obręcze lamp, lusterka, uchwyty klamek
 }
+
+
+def ustaw_kolory(p):
+    """Kolory zależne od danych (GRE-195): kolor skrzyni z parametru `kolor_skrzyni_srgb`
+    (trójka 0..1 w sRGB, data/parametry_robocze.yaml). Wołane przed budową modelu."""
+    kolor = p.wartosc("kolor_skrzyni_srgb")
+    MATERIALY["lakier_skrzyni"] = (MATERIALY["lakier_skrzyni"][0], tuple(float(c) for c in kolor))
 
 
 def rodzaj(nazwa_materialu):
@@ -108,7 +126,7 @@ def material_podgladu(nazwa):
     bsdf = mat.node_tree.nodes.get("Principled BSDF")
     bsdf.inputs["Base Color"].default_value = tuple(_liniowy(c) for c in kolor) + (1.0,)
     bsdf.inputs["Roughness"].default_value = {"lakier": 0.35, "guma": 0.9, "metal": 0.45, "szyba": 0.05}[rodz]
-    if nazwa in ("lampa", "kierunkowskaz"):
+    if nazwa in ("lampa", "kierunkowskaz", "lampa_tylna"):
         bsdf.inputs["Roughness"].default_value = 0.2
         bsdf.inputs["Emission Color"].default_value = tuple(_liniowy(c) for c in kolor) + (1.0,)
         bsdf.inputs["Emission Strength"].default_value = 0.15

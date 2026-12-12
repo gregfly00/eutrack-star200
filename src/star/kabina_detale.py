@@ -252,17 +252,37 @@ def zbuduj(p, u, k):
         wynik.append(_detal(g.prostopadloscian("klamka_uchwyt_" + strona, (x0, ky - kd * 0.35, kz_ - kh * 0.2),
                                                (x1, ky + kd * 0.35, kz_ + kh * 0.2)), "chrom"))
 
-    # ---------------------------- rant błotnika ----------------------------------
+    # ---------------------------- błotniki przednie -------------------------------
+    # GRE-194. Zdjęcia nr 6, nr 3 i szarej wywrotki z kabiną 678: błotnik to wypukły pas
+    # wystający z boku kabiny, który z przodu schodzi prawie pionowo przed kołem do wysokości
+    # dołu zderzaka, nad kołem biegnie łukiem, a za kołem przechodzi w poziomą półkę aż do
+    # tylnej ściany kabiny (pod półką ciemna wnęka - cięcie w kabina.py). Przekrój wypukły:
+    # zaokrąglona krawędź zewnętrzna, dolny brzeg cofnięty.
     bw, bo = p.m("blotnik_szerokosc_mm"), p.m("blotnik_wysuniecie_mm")
-    r_sr = k.r_nadkola + bw / 2
-    a_min = math.degrees(math.asin(max(-1.0, min(1.0, (k.z_dol + 0.01 - k.r_kola) / r_sr))))
-    for strona, s in (("l", -1), ("r", 1)):
-        rant = g.obrot("blotnik_" + strona, [(b - 0.01, k.r_nadkola - 0.004), (b + bo, k.r_nadkola - 0.004),
-                                             (b + bo, k.r_nadkola + bw), (b - 0.01, k.r_nadkola + bw)],
-                       srodek=(0.0, u.y_os_p, k.r_kola), boki=56, kat_od=a_min, kat=180.0 - 2 * a_min, gladki=True)
-        if s < 0:
-            rant = g.lustro_x(rant)
-        wynik.append(_detal(rant, "lakier_kabiny"))
+    zag = p.m("blotnik_zaokraglenie_mm")
+    r_n = k.r_nadkola
+    yc, zc = u.y_os_p, k.r_kola
+    a_min = math.degrees(math.asin(max(-1.0, min(1.0, (k.z_dol + 0.01 - zc) / r_n))))
+    pkt, ukl = [], []
+    kroki = 14
+    for i in range(kroki + 1):
+        a = math.radians(a_min + (90.0 - a_min) * i / kroki)
+        pkt.append((0.0, yc + r_n * math.cos(a), zc + r_n * math.sin(a)))
+        ukl.append(((1.0, 0.0, 0.0), (0.0, math.cos(a), math.sin(a))))
+    for y in (yc - 0.15, k.y_tyl + 0.004):
+        pkt.append((0.0, y, zc + r_n))
+        ukl.append(((1.0, 0.0, 0.0), (0.0, 0.0, 1.0)))
+    # przekrój (a = x od osi pojazdu, b = od krawędzi nadkola na zewnątrz łuku)
+    przekr = [(b - 0.03, -0.004), (b + bo * 0.55, -0.004)]
+    for j in range(5):                      # zaokrąglona krawędź zewnętrzna
+        th = math.radians(-90.0 + 180.0 * j / 4)
+        przekr.append((b + bo - zag + zag * math.cos(th), bw / 2 + (bw / 2 - zag * 0.2) * math.sin(th) * 0.9))
+    przekr += [(b + bo * 0.55, bw), (b - 0.03, bw)]
+    for strona, s_ in (("l", -1), ("r", 1)):
+        bl = g.przeciagnij("blotnik_" + strona, pkt, przekr, uklady=ukl, gladki=True)
+        if s_ < 0:
+            bl = g.lustro_x(bl)
+        wynik.append(_detal(bl, "lakier_kabiny"))
 
     # ---------------------------- stopnie ----------------------------------------
     st_z = p.m("stopien_wysokosc_mm")

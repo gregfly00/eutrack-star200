@@ -1,7 +1,8 @@
 SiiNunit
 {
 # EUTrack, test 1b. Konfiguracja w przeglądarce ciężarówek; nazwa pliku wyznacza klucz truck_browser_brand_eutrack_star200.
-# Części ciężarówki z naszych katalogów, koła z definicji gry (wzorzec działającego moda).
+# Części ciężarówki z naszych katalogów, własne koła Stara 200 (GRE-196: koła z gry mają inny
+# rozmiar i wygląd); nakrętki są w modelu piasty, więc bez nakrętek z gry.
 # Każde akcesorium to osobna jednostka anonimowa (nazwa z kropką na początku).
 vehicle : .eut_s200.dsk
 {
@@ -16,11 +17,9 @@ vehicle : .eut_s200.dsk
 	accessories[]: .eut_s200.dsk.ftire
 	accessories[]: .eut_s200.dsk.fdisc
 	accessories[]: .eut_s200.dsk.fhub
-	accessories[]: .eut_s200.dsk.fnuts
 	accessories[]: .eut_s200.dsk.rtire
 	accessories[]: .eut_s200.dsk.rdisc
 	accessories[]: .eut_s200.dsk.rhub
-	accessories[]: .eut_s200.dsk.rnuts
 }
 
 vehicle_accessory : .eut_s200.dsk.data
@@ -66,41 +65,31 @@ vehicle_paint_job_accessory : .eut_s200.dsk.paint_job
 vehicle_wheel_accessory : .eut_s200.dsk.ftire
 {
 	offset: 0
-	data_path: "/def/vehicle/f_tire/1.sii"
+	data_path: "/def/vehicle/f_tire/eutrack_s200.sii"
 }
 vehicle_wheel_accessory : .eut_s200.dsk.fdisc
 {
 	offset: 0
-	data_path: "/def/vehicle/f_disc/front_disc_01_matt_gray.sii"
+	data_path: "/def/vehicle/f_disc/eutrack_s200.sii"
 }
 vehicle_wheel_accessory : .eut_s200.dsk.fhub
 {
 	offset: 0
-	data_path: "/def/vehicle/f_hub/front_hub_01.sii"
-}
-vehicle_wheel_accessory : .eut_s200.dsk.fnuts
-{
-	offset: 0
-	data_path: "/def/vehicle/f_nuts/front_nuts_01_steel.sii"
+	data_path: "/def/vehicle/f_hub/eutrack_s200.sii"
 }
 vehicle_wheel_accessory : .eut_s200.dsk.rtire
 {
 	offset: 0
-	data_path: "/def/vehicle/r_tire/1.sii"
+	data_path: "/def/vehicle/r_tire/eutrack_s200.sii"
 }
 vehicle_wheel_accessory : .eut_s200.dsk.rdisc
 {
 	offset: 0
-	data_path: "/def/vehicle/r_disc/rear_disc_01_matt_gray.sii"
+	data_path: "/def/vehicle/r_disc/eutrack_s200.sii"
 }
 vehicle_wheel_accessory : .eut_s200.dsk.rhub
 {
 	offset: 0
-	data_path: "/def/vehicle/r_hub/rear_hub_01.sii"
-}
-vehicle_wheel_accessory : .eut_s200.dsk.rnuts
-{
-	offset: 0
-	data_path: "/def/vehicle/r_nuts/rear_nuts_01_steel.sii"
+	data_path: "/def/vehicle/r_hub/eutrack_s200.sii"
 }
 }

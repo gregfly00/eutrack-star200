@@ -1,7 +1,9 @@
 SiiNunit
 {
-# EUTrack, test 1b. Własne koło Stara 200 (src/star/kola.py), opcja w warsztacie;
-# u dealera i w przeglądarce są koła z gry. Model z wariantami left/right.
+# EUTrack. Własne koło Stara 200 8,25-20 (src/star/kola.py): domyślne u dealera, w przeglądarce,
+# w konfiguracji firmowej i w regułach zastępczych data.sii (GRE-196). Model z wariantami left/right.
+# Postać jak definicja koła z działającego moda (docs/wzorzec_dzialajacego_moda.md, punkt 9):
+# name, price, unlock, icon, model; bez suitable_for[].
 accessory_rim_data : eut_s200.fdisc
 {
 	name: "Star 200: Obrecz 6,5-20 z tarcza"
@@ -9,6 +11,5 @@ accessory_rim_data : eut_s200.fdisc
 	unlock: 0
 	icon: "f_rim_steel"
 	model: "/vehicle/truck/eutrack_s200/wheel/f_disc.pmd"
-	suitable_for[]: "4x2.eutrack.star200.chassis"
 }
 }

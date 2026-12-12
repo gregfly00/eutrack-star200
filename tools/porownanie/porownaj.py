@@ -12,10 +12,13 @@ Dla każdego podanego zdjęcia:
 
 Zdjęcia nie są częścią repozytorium (data/zrodla.md): ścieżki podaje się w wywołaniu,
 a arkusze trafiają do katalogu wyników (build/ jest ignorowany przez git).
-Numery zdjęć jak w data/zrodla.md (FOTO_PRZOD_678: nr 6 i nr 3).
+Numery zdjęć jak w data/zrodla.md (FOTO_PRZOD_678: nr 6 i nr 3; FOTO_BOK: nr 5).
 
     python -I porownaj.py [--dane katalog] [--szybko] [--probki N] --wyjscie <katalog> \
-        zdjecie_6=<plik.jpg> [zdjecie_3=<plik.jpg>]
+        zdjecie_6=<plik.jpg> [zdjecie_3=<plik.jpg>] [zdjecie_5=<plik.jpg>]
+
+Zdjęcie nr 5 (pomarańczowy Star z boku, kabina 642) służy do porównania podwozia i skrzyni
+z boku: kamerę dopasowują punkty niezależne od odmiany kabiny (koła, naroża skrzyni, zbiornik).
 
 Uruchamianie: bash tools/porownanie/porownaj.sh (ustawia Pythona z Blenderem).
 """
@@ -63,6 +66,10 @@ def punkty_modelu(p, u):
     okno_gora = p.m("gorna_krawedz_szyby_bocznej")
     okno_dol = p.m("dolna_krawedz_szyby_bocznej")
     ramka = p.m("ramka_szyby_drzwi_mm")
+    y_skrz_przod = u.y_od_osi_przedniej("przod_skrzyni")
+    y_zb = sorted(u.y_lista_od_osi_przedniej("wzdluz_mm.zbiornik_paliwa"))
+    z_zb = sorted(p.m_lista("wysokosci_mm.zbiornik_paliwa"))
+    x_zb = p.m("rozstaw_podluznic_mm") / 2 + p.m("odstep_zbiornika_od_ramy_mm") + p.m("glebokosc_zbiornika_paliwa_mm")
     # środek ściany ścięcia naroża (kierunkowskaz)
     xs, ys = -(b - c / 2), y_przod - c_wz / 2
     return {
@@ -83,6 +90,14 @@ def punkty_modelu(p, u):
         "kolo_tyl_lewe": (-(p.m("rozstaw_kol_tyl") + p.m("odstep_kol_blizniaczych_mm") + opona * 0.5) / 2, u.y_os_t, R),
         "skrzynia_tyl_gora_lewa": (-szer_skrz, y_skrz_tyl, p.m("gora_burty")),
         "skrzynia_tyl_dol_lewa": (-szer_skrz, y_skrz_tyl, p.m("spod_skrzyni")),
+        # GRE-194/195: punkty niezależne od kabiny (zdjęcie nr 5 ma kabinę 642)
+        "skrzynia_tyl_podloga_lewa": (-szer_skrz, y_skrz_tyl, p.m("wysokosc_podlogi_skrzyni")),
+        "skrzynia_przod_gora_lewa": (-szer_skrz, y_skrz_przod, p.m("gora_burty")),
+        "skrzynia_przod_podloga_lewa": (-szer_skrz, y_skrz_przod, p.m("wysokosc_podlogi_skrzyni")),
+        "zbiornik_gora": (-x_zb, (y_zb[0] + y_zb[1]) / 2, z_zb[1]),
+        "zbiornik_dol": (-x_zb, (y_zb[0] + y_zb[1]) / 2, z_zb[0]),
+        "zbiornik_przod": (-x_zb, y_zb[1], (z_zb[0] + z_zb[1]) / 2),
+        "zbiornik_tyl": (-x_zb, y_zb[0], (z_zb[0] + z_zb[1]) / 2),
     }
 
 
@@ -109,6 +124,23 @@ PUNKTY_ZDJEC = {
         "skrzynia_tyl_gora_lewa": (895.0, 442.0),
         "skrzynia_tyl_dol_lewa": (890.0, 497.0),
     },
+    # nr 5: pomarańczowy Star z boku (kabina 642, ta sama bryła; zdjęcie 1160 x 768). Punkty
+    # z tools/pomiar_zdjecia/estimate.py (te same odczyty): koła, naroża skrzyni, zbiornik,
+    # szyba drzwi; do porównania podwozia i skrzyni z boku (GRE-194/195)
+    "zdjecie_5": {
+        "kolo_przod_lewe": (452.0, 532.0),
+        "kolo_tyl_lewe": (839.0, 511.5),
+        "skrzynia_przod_gora_lewa": (540.0, 343.3),
+        "skrzynia_przod_podloga_lewa": (540.0, 413.3),
+        "skrzynia_tyl_gora_lewa": (1010.0, 339.3),
+        "skrzynia_tyl_podloga_lewa": (1010.0, 407.3),
+        "zbiornik_gora": (660.0, 456.7),
+        "zbiornik_dol": (660.0, 506.7),
+        "zbiornik_przod": (601.7, 482.0),
+        "zbiornik_tyl": (720.0, 481.0),
+        "okno_drzwi_tyl_gora": (443.0, 255.0),
+        "okno_drzwi_tyl_dol": (443.0, 334.0),
+    },
     # nr 3: zielony z przyczepą; inne (wyższe) podwozie, więc tylko punkty kabiny
     "zdjecie_3": {
         "znak": (227.5, 376.5),
@@ -122,11 +154,12 @@ PUNKTY_ZDJEC = {
         "okno_drzwi_tyl_dol": (439.5, 332.0),
     },
 }
-ROZMIAR_ZDJEC = (1024, 768)
+ROZMIARY_ZDJEC = {"zdjecie_6": (1024, 768), "zdjecie_3": (1024, 768), "zdjecie_5": (1160, 768)}
 # punkt startowy dopasowania: (położenie kamery, punkt, na który patrzy)
 START = {
     "zdjecie_6": ((-7.0, 13.0, 1.6), (0.0, 0.5, 1.2)),
     "zdjecie_3": ((-5.0, 9.0, 1.6), (0.0, 1.8, 1.5)),
+    "zdjecie_5": ((-11.0, 2.0, 1.5), (0.0, -0.5, 1.0)),
 }
 
 
@@ -243,9 +276,9 @@ def main():
     sc.render.film_transparent = True
     sc.cycles.samples = 8 if szybko else probki
     pm = punkty_modelu(p, u)
-    W, H = ROZMIAR_ZDJEC
 
     for klucz, sciezka in sorted(zdjecia.items()):
+        W, H = ROZMIARY_ZDJEC[klucz]
         nazwy = sorted(PUNKTY_ZDJEC[klucz])
         P = np.array([pm[n] for n in nazwy])
         Q = np.array([PUNKTY_ZDJEC[klucz][n] for n in nazwy])
@@ -291,22 +324,28 @@ def main():
         zapisz(arkusz, plik)
         print("ARKUSZ OK: %s" % plik)
 
-        # zbliżenie kabiny: obwiednia kabiny (z detalami) rzutowana kamerą, z marginesem
+        # zbliżenia: kabina (obwiednia z detalami) i podwozie ze skrzynią za kabiną
+        # (GRE-194/195), rzutowane kamerą, z marginesem; dla zdjęcia nr 5 (inna kabina) tylko podwozie
         kab = [o for o in model.obiekty if o["star_czesc"] == "cab"]
-        mn, mx = g.obwiednia(kab)
-        naroza = np.array([(x_, y_, z_) for x_ in (mn[0], mx[0]) for y_ in (mn[1], mx[1]) for z_ in (mn[2], mx[2])])
-        pk = rzutuj(x, naroza, W, H)
-        u0, v0 = np.clip(pk.min(0) - 15, 0, None).astype(int)
-        u1, v1 = np.minimum(pk.max(0) + 15, (W, H)).astype(int)
-        wys_z = 560
-        szer_z = int(round((u1 - u0) * wys_z / (v1 - v0)))
-        panele = [skaluj(a[v0:v1, u0:u1], szer_z, wys_z) for a in (foto, panel_r, nal)]
-        przerwa = np.ones((wys_z, 8, 4), dtype=np.float32)
-        zbl = np.concatenate([panele[0], przerwa, panele[1], przerwa, panele[2]], axis=1)
-        zbl[..., 3] = 1.0
-        plik = os.path.join(wyj, "kabina_%s.png" % klucz)
-        zapisz(zbl, plik)
-        print("ARKUSZ OK: %s" % plik)
+        y_kab = g.obwiednia(kab)[0][1]
+        pod = [o for o in model.obiekty if o["star_czesc"] == "chs" and g.obwiednia([o])[1][1] < y_kab + 0.3] + kola
+        for nazwa_z, obiekty_z in (("kabina", kab), ("podwozie", pod)):
+            if nazwa_z == "kabina" and klucz == "zdjecie_5":
+                continue
+            mn, mx = g.obwiednia(obiekty_z)
+            naroza = np.array([(x_, y_, z_) for x_ in (mn[0], mx[0]) for y_ in (mn[1], mx[1]) for z_ in (mn[2], mx[2])])
+            pk = rzutuj(x, naroza, W, H)
+            u0, v0 = np.clip(pk.min(0) - 15, 0, None).astype(int)
+            u1, v1 = np.minimum(pk.max(0) + 15, (W, H)).astype(int)
+            wys_z = 560
+            szer_z = int(round((u1 - u0) * wys_z / (v1 - v0)))
+            panele = [skaluj(a[v0:v1, u0:u1], szer_z, wys_z) for a in (foto, panel_r, nal)]
+            przerwa = np.ones((wys_z, 8, 4), dtype=np.float32)
+            zbl = np.concatenate([panele[0], przerwa, panele[1], przerwa, panele[2]], axis=1)
+            zbl[..., 3] = 1.0
+            plik = os.path.join(wyj, "%s_%s.png" % (nazwa_z, klucz))
+            zapisz(zbl, plik)
+            print("ARKUSZ OK: %s" % plik)
 
 
 if __name__ == "__main__":

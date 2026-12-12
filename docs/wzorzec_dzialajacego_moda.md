@@ -102,3 +102,13 @@ Odczytane 11.12.2026 z definicji tekstowych wzorca (same nazwy, typy i układ; b
 - **Figura kierowcy widoczna z zewnątrz staje w lokatorze `driver` modelu kabiny.** Bez niego ląduje w początku układu modelu (pod ramą, w połowie rozstawu osi). W przykładzie SCS lokator `driver` leży ok. 1,33 m poniżej i 0,69 m przed lokatorem `interior` (wersja z kierownicą po prawej: `driver1`, `interior1`).
 - Silnik bez `sounds[]` jest niemy; użytkownik zgłosił, że silnika „nie ma" i nie da się go włączyć. Wzorzec ścieżek dźwięków silnika z wiki SCS (Sound/TruckEngine): `/def/vehicle/truck/<marka.model>/engine/sound_engine.soundref`, `sound_exhaust`, `sound_start_bad`, `sound_turbo`. Paczka 1c wskazuje te pliki dla ciężarówki z gry, której katalog potwierdza działający mod; czy istnieją pod tymi nazwami, pokaże dopiero gra.
 - Lakier kabiny na zdjęciu ekranu wygląda na szarofioletowy z mocnym odbiciem nieba zamiast zielonego. Do sprawdzenia na zwykłym zrzucie ekranu (materiał `truckpaint`: siła odbić, kanał alfa tekstury, kolor z definicji lakieru).
+
+## 9. Koła: wzorzec definicji i własne koła jako domyślne (GRE-196, 12.12.2026)
+
+Odczytane z definicji tekstowych wzorca (same nazwy klas i atrybutów, bez wartości):
+
+- Konfiguracje dealera, przeglądarki i firmowe wzorca wskazują koła gry przez `vehicle_wheel_accessory` z `offset` i `data_path` do plików w `/def/vehicle/<slot>/` (sloty `f_tire`, `f_disc`, `f_hub`, `f_nuts`, `r_tire`, `r_disc`, `r_hub`, `r_nuts`, czasem `f_cover`).
+- Własne koło-akcesorium wzorca (kołpak w slocie `f_cover`) leży we wspólnym katalogu slotu, `def/vehicle/f_cover/<plik>.sii`, nie w katalogu ciężarówki. Klasa `accessory_rim_data`, nazwa jednostki dwuczłonowa `<id>.<slot bez podkreślnika>` (np. `….fcover`), atrybuty: `name`, `price`, `unlock`, `model`, `icon` (ścieżka względna ikony). **Bez `suitable_for[]`.**
+- `fallback[]` dla kół: `"<slot>|<plik.sii>"`, plik szukany w `/def/vehicle/<slot>/`.
+
+Nasze koła (`mod/star200_test/def/vehicle/{f,r}_{tire,disc,hub}/eutrack_s200.sii`) mają ten sam układ: wspólny katalog slotu, nazwa `eut_s200.<slot bez podkreślnika>`, `accessory_wheel_data` dla opon i `accessory_rim_data` dla tarcz i piast, atrybuty `name`, `price`, `unlock`, `icon`, `model`; `suitable_for[]` usunięte (wzorzec go nie ma). Od GRE-196 są domyślne w trzech konfiguracjach i w `fallback[]`; nakrętek z gry nie ma (nasze są w modelu piasty, a nakrętki gry pasują do piast gry). Klasy definicji opony i piasty z gry nie są znane (wzorzec ich nie zawiera): przyjęte jak wyżej.

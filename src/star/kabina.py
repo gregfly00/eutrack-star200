@@ -282,10 +282,20 @@ def zbuduj(p, u):
     powloka = _powloka(k)
     g.powloka(powloka, t)
 
-    def nadkole():
-        return g.walec("ciecie_nadkole", k.r_nadkola, 2 * b + 0.2, srodek=(0.0, u.y_os_p, k.r_kola), boki=48)
+    x_wew = p.m("rozstaw_kol_przod") / 2 - p.m("szerokosc_przekroju_opony_mm") / 2 - p.m("luz_nadkola_boczny_mm")
+    z_polka = k.r_kola + k.r_nadkola                   # szczyt nadkola = spód półki błotnika
 
-    ciecia = [nadkole()] + narzedzia_szyby_czolowej(k)
+    def nadkole():
+        """Narzędzia cięcia nadkola: walec nad kołem i (GRE-194) wnęka za kołem pod
+        poziomą półką błotnika aż do tylnej ściany kabiny - na zdjęciach nr 6 i szarej
+        wywrotki za kołem przednim nie ma blachy kabiny, tylko ciemna wnęka pod błotnikiem."""
+        narz = [g.walec("ciecie_nadkole", k.r_nadkola, 2 * b + 0.2, srodek=(0.0, u.y_os_p, k.r_kola), boki=48)]
+        for sx in (-1, 1):
+            x0, x1 = sorted((sx * x_wew, sx * (b + 0.1)))
+            narz.append(g.prostopadloscian("ciecie_wneka", (x0, k.y_tyl - 0.2, k.z_dol - 0.1), (x1, u.y_os_p, z_polka)))
+        return narz
+
+    ciecia = nadkole() + narzedzia_szyby_czolowej(k)
 
     # otwory drzwi
     ramka = p.m("ramka_szyby_drzwi_mm")
@@ -325,7 +335,7 @@ def zbuduj(p, u):
         drzwi = g.prostopadloscian("drzwi_" + strona, (x0, k.y_drzwi_tyl + szcz, k.z_dol),
                                    (x1, k.y_drzwi_przod - szcz, z_drzwi_gora - szcz))
         okno = g.profil("ciecie_okno", obrys_okna, "x", sx * (b - 0.2), sx * (b + 0.1))
-        g.odejmij(drzwi, [nadkole(), okno])
+        g.odejmij(drzwi, nadkole() + [okno])
         wynik.append(oznacz(drzwi, "lakier_kabiny", "cab"))
         xs0, xs1 = sorted((sx * (b - 0.6 * t), sx * (b - 0.4 * t)))
         wynik.append(oznacz(g.profil("szyba_drzwi_" + strona, obrys_szyby_d, "x", xs0, xs1), "szyba", "cab"))
@@ -343,11 +353,10 @@ def zbuduj(p, u):
     # --- podłoga kabiny ----------------------------------------------------------
     z_podl = p.m("podloga_kabiny_mm")
     podloga = g.prostopadloscian("kabina_podloga", (-(b - t), k.y_tyl + t, z_podl - t), (b - t, k.y_przodu(z_podl) - t, z_podl))
-    g.odejmij(podloga, [nadkole()])
+    g.odejmij(podloga, nadkole())
     wynik.append(oznacz(podloga, "wnetrze", "cab"))
 
     # --- nadkola: łuk nad kołem i ścianka wewnętrzna ------------------------------
-    x_wew = p.m("rozstaw_kol_przod") / 2 - p.m("szerokosc_przekroju_opony_mm") / 2 - p.m("luz_nadkola_boczny_mm")
     srodek = (0.0, u.y_os_p, k.r_kola)
     r_n = k.r_nadkola
     for strona, sx in (("l", -1), ("r", 1)):
@@ -356,7 +365,12 @@ def zbuduj(p, u):
         sciana = g.obrot("nadkole_sciana_" + strona, [(x_wew - t, 0.0), (x_wew, 0.0), (x_wew, r_n + t),
                                                      (x_wew - t, r_n + t)], srodek=srodek, boki=48, kat=180.0,
                          gladki=False)
-        for o in (luk, sciana):
+        # wnęka za kołem: ścianka wewnętrzna i strop pod półką błotnika do tylnej ściany
+        wneka = g.polacz("nadkole_wneka_" + strona, [
+            g.prostopadloscian("wneka_sciana", (x_wew - t, k.y_tyl + t, k.z_dol), (x_wew, u.y_os_p, z_polka + t)),
+            g.prostopadloscian("wneka_strop", (x_wew - t, k.y_tyl + t, z_polka), (b - t, u.y_os_p, z_polka + t)),
+            g.prostopadloscian("wneka_tyl", (x_wew - t, k.y_tyl, k.z_dol), (b - t, k.y_tyl + t, z_polka + t))])
+        for o in (luk, sciana, wneka):
             if sx < 0:
                 o = g.lustro_x(o)
             wynik.append(oznacz(o, "rama", "cab"))

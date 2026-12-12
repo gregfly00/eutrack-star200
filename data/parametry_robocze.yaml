@@ -277,13 +277,17 @@ kabina_678_detale:
     status: szacunek
     uwagi: "środek klamki przed tylną krawędzią drzwi; zdjęcia nr 6 i nr 3"
   blotnik_szerokosc_mm:
-    wartosc: 85
+    wartosc: 100
     status: szacunek
-    uwagi: "szerokość rantu błotnika nad kołem (promieniowo); zdjęcie nr 6: górna krawędź błotnika z tyłu ok. 1095 nad jezdnią wobec szczytu wycięcia 1045, czyli ok. 50-80"
+    uwagi: "szerokość pasa błotnika (promieniowo; za kołem = grubość poziomej półki); zdjęcie nr 6: górna krawędź półki z tyłu ok. 1095-1150 nad jezdnią wobec szczytu wycięcia 1045. GRE-194: 85 -> 100 po porównaniu z powiększeniem zdjęcia nr 6"
   blotnik_wysuniecie_mm:
-    wartosc: 50
+    wartosc: 80
     status: szacunek
-    uwagi: "o ile rant błotnika wystaje poza bok kabiny; runda porównania 1: na zdjęciu nr 3 błotnik wyraźnie wystaje (widać jego górną powierzchnię), na oko"
+    uwagi: "o ile błotnik wystaje poza bok kabiny; na zdjęciach nr 3 i szarej wywrotki błotnik wyraźnie wystaje (widać jego górną powierzchnię). GRE-194: 50 -> 80 (wypukły przekrój; zdjęcie nr 6 i arkusze porównania: błotnik wystaje wyraźnie mocniej niż rant z etapu kabiny)"
+  blotnik_zaokraglenie_mm:
+    wartosc: 35
+    status: szacunek
+    uwagi: "promień zaokrąglenia zewnętrznej krawędzi przekroju błotnika; wizualny (zdjęcie nr 6: gładki, wypukły pas z odblaskiem)"
   stopien_wysokosc_mm:
     wartosc: 400
     status: szacunek
@@ -342,10 +346,6 @@ rama:
     wartosc: 380
     status: szacunek
     uwagi: "obudowa przekładni głównej jako walec wzdłuż pojazdu"
-  grubosc_pakietu_resoru_mm:
-    wartosc: 90
-    status: szacunek
-    uwagi: "pakiet piór resoru jako prostopadłościan"
   szerokosc_resoru_mm:
     wartosc: 80
     status: szacunek
@@ -379,10 +379,232 @@ rama:
     wartosc: 20
     status: szacunek
     uwagi: "zbiornik przy zewnętrznej ścianie lewej podłużnicy"
+  # GRE-194: szczegóły podwozia (src/star/rama.py). Spód i układ napędowy nie są widoczne
+  # na żadnym zdjęciu: wartości zgadywane, tak by bryły miały sensowne proporcje.
+  obnizenie_osi_przedniej_mm:
+    wartosc: 60
+    status: szacunek
+    uwagi: "o ile środek belki osi przedniej leży niżej niż jej końce przy zwrotnicach; zgadywane"
+  sworzen_od_srodka_kola_mm:
+    wartosc: 130
+    status: szacunek
+    uwagi: "sworzeń zwrotnicy do środka od środka opony; zgadywane"
+  grubosc_piora_resoru_mm:
+    wartosc: 11
+    status: szacunek
+    uwagi: "grubość pióra; zdjęcie nr 6 (resor tylny widoczny między kołem a zbiornikiem), na oko"
+  liczba_pior_resoru_przedniego:
+    wartosc: 7
+    status: szacunek
+    uwagi: "zgadywane"
+  liczba_pior_resoru_tylnego:
+    wartosc: 10
+    status: szacunek
+    uwagi: "zgadywane; tylny pakiet grubszy (ładowność 6 t)"
+  strzalka_resoru_mm:
+    wartosc: 50
+    status: szacunek
+    uwagi: "wygięcie pióra głównego: końce wyżej niż środek (pojazd bez ładunku); zgadywane"
+  skrot_pior_resoru:
+    wartosc: 0.65
+    status: szacunek
+    uwagi: "o jaką część długości najkrótsze pióro jest krótsze od głównego (pióra pośrednie równo); wizualny"
+  dlugosc_jarzma_resoru_mm:
+    wartosc: 60
+    status: szacunek
+    uwagi: "jarzmo (wahacz) na tylnym końcu resoru; mieści się pod ramą"
+  silnik_od_osi_mm:
+    wartosc: 450
+    status: szacunek
+    uwagi: "przód silnika przed osią przednią (silnik pod kabiną); zgadywane, nie widać na zdjęciach"
+  dlugosc_silnika_mm:
+    wartosc: 1000
+    status: szacunek
+    uwagi: "zgadywane"
+  spod_silnika_mm:
+    wartosc: 560
+    status: szacunek
+    uwagi: "spód miski olejowej nad jezdnią; nad belką osi przedniej; zgadywane"
+  dlugosc_skrzyni_biegow_mm:
+    wartosc: 600
+    status: szacunek
+    uwagi: "zgadywane"
   glebokosc_zbiornika_paliwa_mm:
     wartosc: 420
     status: szacunek
     uwagi: "wymiar poprzeczny zbiornika; z uwagi w spec.yaml (szacunki_ze_zdjecia.wysokosci_mm.zbiornik_paliwa: 'przy głębokości ok. 420 daje ok. 150 l')"
+
+# Zderzak przedni (GRE-194, src/star/zderzak.py). Zdjęcie nr 6: powiększenie zderzaka x3,
+# skala pozioma z rozstawu par reflektorów (2 x 705 mm), pionowa z wysokości zderzaka (600-835).
+zderzak:
+  zderzak_faza_mm:
+    wartosc: 25
+    status: szacunek
+    uwagi: "faza przedniej krawędzi górnej belki (zdjęcie nr 6: jaśniejszy pas u góry czoła); na oko"
+  zderzak_szczelina_konca_mm:
+    wartosc: 10
+    status: szacunek
+    uwagi: "wizualny: szczelina między belką a skośnym końcem (zdjęcie nr 6: końce są osobnymi klockami)"
+  tablica_przednia_wymiary_mm:
+    wartosc: [520, 114]
+    status: szacunek
+    uwagi: "wymiar tablicy rejestracyjnej (ta sama, na której oparto skalę przodu w spec.yaml); na zdjęciu nr 6 wysokość wychodzi ok. 113"
+  tablica_przednia_x_mm:
+    wartosc: 95
+    status: szacunek
+    uwagi: "środek tablicy od osi pojazdu, w prawo (+). Zdjęcie nr 6: środek tablicy 25 px (x3) od środka między parami reflektorów w stronę prawej strony pojazdu, przy 3,77 mm/px; pomarańczowy Star podobnie"
+  tablica_przednia_dol_mm:
+    wartosc: 609
+    status: szacunek
+    uwagi: "dolna krawędź tablicy nad jezdnią; zdjęcie nr 6: 226 mm pod górą zderzaka (1,88 mm/px w pionie)"
+  tablica_wglebienie_mm:
+    wartosc: 10
+    status: szacunek
+    uwagi: "wizualny: tablica w płytkim wgłębieniu czoła zderzaka"
+  zderzak_otwor_wymiary_mm:
+    wartosc: [200, 40]
+    status: szacunek
+    uwagi: "prostokątny otwór nad tablicą (zdjęcia nr 6 i pomarańczowego Stara); zdjęcie nr 6: ok. 60 x 20 px (x3)"
+  zderzak_otwor_x_mm:
+    wartosc: 55
+    status: szacunek
+    uwagi: "środek otworu od osi pojazdu (zdjęcie nr 6: 15 px x3 od środka, w prawo)"
+  zderzak_otwor_srodek_mm:
+    wartosc: 760
+    status: szacunek
+    uwagi: "środek otworu nad jezdnią; zdjęcie nr 6: między 741 a 779"
+  hak_holowniczy_x_mm:
+    wartosc: 400
+    status: szacunek
+    uwagi: "haki nad zderzakiem na końcach podłużnic; zdjęcie nr 6: ok. 105-110 px (x3) od środka, ok. 400 mm"
+  hak_holowniczy_z_mm:
+    wartosc: 880
+    status: szacunek
+    uwagi: "wysokość trzonu haka; zdjęcie nr 6: tuż nad zderzakiem, przed dolnym wlotem"
+  hak_holowniczy_grubosc_mm:
+    wartosc: 32
+    status: szacunek
+    uwagi: "wizualny"
+
+# Osprzęt podwozia (GRE-194/195, src/star/osprzet.py). Położenia wzdłużne liczone od osi
+# przedniej (+ do tyłu), jak w szacunki_ze_zdjecia.
+osprzet:
+  zaokraglenie_zbiornika_mm:
+    wartosc: 80
+    status: szacunek
+    uwagi: "promień zaokrąglenia przekroju zbiornika paliwa; zdjęcie nr 6 (czarny zbiornik o mocno zaokrąglonych krawędziach), na oko"
+  opaska_zbiornika_szerokosc_mm:
+    wartosc: 40
+    status: szacunek
+    uwagi: "dwie opaski zbiornika (zdjęcie nr 6: dwa pionowe pasy); wizualny"
+  wlew_paliwa_polozenie:
+    wartosc: 0.15
+    status: szacunek
+    uwagi: "wlew na górze zbiornika jako część długości od przodu (zdjęcie nr 6: korek przy przednim końcu)"
+  filtr_za_kabina_mm:
+    wartosc: 120
+    status: szacunek
+    uwagi: "pionowy walec za kabiną po lewej (zdjęcie nr 5): środek za tylną ścianą kabiny; przeznaczenie zgadywane (filtr powietrza)"
+  filtr_srednica_mm:
+    wartosc: 190
+    status: szacunek
+    uwagi: "zdjęcie nr 5: ok. 30 px przy ok. 6,4 mm/px"
+  filtr_wysokosci_mm:
+    wartosc: [620, 1060]
+    status: szacunek
+    uwagi: "dół i góra walca; zdjęcie nr 5: ok. 65 px wysokości, góra pod skrzynią"
+  akumulatory_od_osi_mm:
+    wartosc: 560
+    status: szacunek
+    uwagi: "skrzynka akumulatorów po prawej za kabiną; strony prawej nie widać na żadnym zdjęciu (zgadywane)"
+  akumulatory_do_osi_mm:
+    wartosc: 1060
+    status: szacunek
+    uwagi: "jak wyżej"
+  akumulatory_glebokosc_mm:
+    wartosc: 300
+    status: szacunek
+    uwagi: "zgadywane"
+  akumulatory_wysokosci_mm:
+    wartosc: [600, 860]
+    status: szacunek
+    uwagi: "zgadywane"
+  zbiornik_powietrza_od_osi_mm:
+    wartosc: 1150
+    status: szacunek
+    uwagi: "zbiornik sprężonego powietrza po prawej pod ramą (spec.yaml: podwozie.hamulce wspomina zbiornik powietrza); położenie zgadywane"
+  zbiornik_powietrza_do_osi_mm:
+    wartosc: 1750
+    status: szacunek
+    uwagi: "zgadywane"
+  zbiornik_powietrza_srednica_mm:
+    wartosc: 250
+    status: szacunek
+    uwagi: "zgadywane"
+  tlumik_od_osi_mm:
+    wartosc: 1900
+    status: szacunek
+    uwagi: "tłumik po prawej przed osią tylną (zdjęcie szarej wywrotki z kabiną 678: walec przed kołami tylnymi po prawej)"
+  tlumik_do_osi_mm:
+    wartosc: 2550
+    status: szacunek
+    uwagi: "jak wyżej; końcówka wydechu kończy się przed oponą tylną"
+  tlumik_srednica_mm:
+    wartosc: 220
+    status: szacunek
+    uwagi: "zdjęcie wywrotki, na oko"
+  rura_wydechowa_srednica_mm:
+    wartosc: 70
+    status: szacunek
+    uwagi: "zgadywane"
+  kolo_zapasowe_za_osia_mm:
+    wartosc: 1050
+    status: szacunek
+    uwagi: "środek leżącego koła zapasowego w koszu pod tyłem ramy, za osią tylną; miejsce zgadywane (zdjęcie nr 5 pokazuje pod tyłem skrzyni kratową konstrukcję, możliwe że kosz)"
+  blotnik_tylny_luz_mm:
+    wartosc: 70
+    status: szacunek
+    uwagi: "odstęp łuku błotnika tylnego od opony; zdjęcia nr 6 i nr 5, na oko"
+  blotnik_tylny_katy_deg:
+    wartosc: [55, 150]
+    status: szacunek
+    uwagi: "początek i koniec łuku błotnika tylnego nad kołem (stopnie od kierunku do przodu w górę); z tyłu czarny wspornik z chlapaczem (zdjęcie nr 6)"
+  blotnik_tylny_przod_dol_mm:
+    wartosc: 620
+    status: szacunek
+    uwagi: "dolny koniec płaskiej przedniej płyty błotnika tylnego przed osią tylną; zdjęcia nr 6 i nr 5 (arkusze porównania z kamerą dopasowaną): stroma jasna płyta kończy się nad przodem opony"
+  blotnik_tylny_plyta_dol_mm:
+    wartosc: 620
+    status: szacunek
+    uwagi: "wysokość dolnego końca przedniej płyty nad jezdnią; zdjęcie nr 6: ok. 1/4 promienia koła nad osią"
+  chlapacz_dol_mm:
+    wartosc: 300
+    status: szacunek
+    uwagi: "dolna krawędź chlapacza nad jezdnią; zdjęcie nr 6 i wywrotki, na oko"
+  belka_tylna_przed_koncem_mm:
+    wartosc: 150
+    status: szacunek
+    uwagi: "belka lamp tylnych przed końcem skrzyni (lampy nie wystają poza skrzynię); zdjęcie nr 6: czarna belka poprzeczna pod tyłem skrzyni"
+  belka_tylna_wysokosci_mm:
+    wartosc: [740, 840]
+    status: szacunek
+    uwagi: "zdjęcie nr 6 (arkusz porównania r2: czarna belka za kołem tylnym ok. na wysokości spodu ramy), na oko"
+  belka_tylna_szerokosc_mm:
+    wartosc: 2100
+    status: szacunek
+    uwagi: "zgadywane (lampy przy bokach pojazdu)"
+  lampa_tylna_wymiary_mm:
+    wartosc: [200, 90]
+    status: szacunek
+    uwagi: "prostokątna lampa zespolona; tyłu nie widać na żadnym zdjęciu (zgadywane)"
+  tablica_tylna_wymiary_mm:
+    wartosc: [520, 114]
+    status: szacunek
+    uwagi: "jak przednia"
+  tablica_tylna_x_mm:
+    wartosc: -350
+    status: szacunek
+    uwagi: "tablica tylna pod belką, po lewej od środka; zgadywane"
 
 skrzynia:
   grubosc_burty_mm:
@@ -394,9 +616,62 @@ skrzynia:
     status: szacunek
     uwagi: "deski podłogi; pod nimi poprzeczki do spodu skrzyni (spod_skrzyni ze zdjęcia)"
   liczba_poprzeczek_skrzyni:
-    wartosc: 8
+    wartosc: 10
     status: szacunek
-    uwagi: "poprzeczki pod podłogą, rozłożone równo"
+    uwagi: "poprzeczki z ceownika pod podłogą, rozłożone równo; zgadywane"
+  # GRE-195: budowa burt (src/star/skrzynia.py). Zdjęcia nr 6 (ciemnoszare burty) i nr 5.
+  kolor_skrzyni_srgb:
+    wartosc: [0.22, 0.27, 0.29]
+    status: szacunek
+    uwagi: "PARAMETR KOLORU, nie wymiar: trójka sRGB 0..1 tekstury skrzyni i błotników tylnych. Zdjęcie nr 6: nasłoneczniona burta ok. (74, 89, 96) w 8 bitach, czyli (0,29; 0,35; 0,38); przyciemnione o ok. 1/4 tak jak zieleń kabiny wobec próbek (ciemny szaroniebieski)"
+  burta_liczba_pol:
+    wartosc: 4
+    status: szacunek
+    uwagi: "pola burty bocznej między słupkami; zdjęcia nr 6 i nr 5: 4 równe pola"
+  burta_rama_gorna_mm:
+    wartosc: 60
+    status: szacunek
+    uwagi: "górna rama burty; zdjęcie nr 6: ok. 1/10 wysokości burty"
+  burta_rama_dolna_mm:
+    wartosc: 50
+    status: szacunek
+    uwagi: "dolna rama burty; zdjęcia nr 6 i nr 5, na oko"
+  burta_slupek_szerokosc_mm:
+    wartosc: 70
+    status: szacunek
+    uwagi: "słupki burty; zdjęcie nr 5: ok. 12 px w polu ok. 250 px (ok. 1100 mm)"
+  burta_liczba_zeber:
+    wartosc: 5
+    status: szacunek
+    uwagi: "poziome przetłoczenia w polu burty; policzone na zdjęciach nr 5 (5) i nr 6 (5-6)"
+  burta_wysokosc_zebra_mm:
+    wartosc: 50
+    status: szacunek
+    uwagi: "wysokość przetłoczenia; zdjęcie nr 5: ok. 2/3 podziałki"
+  burta_glebokosc_zeber_mm:
+    wartosc: 12
+    status: szacunek
+    uwagi: "wizualny: o ile żebro wystaje z blachy burty (mniej niż grubość burty przedniej 25)"
+  burta_wystep_okuc_mm:
+    wartosc: 20
+    status: szacunek
+    uwagi: "o ile zawiasy i zamki wystają poza ramę burty; zewnętrzna krawędź okuć = szerokość pojazdu 2350"
+  zawias_dlugosc_mm:
+    wartosc: 80
+    status: szacunek
+    uwagi: "wizualny; zawiasy pod słupkami burty (zdjęcie nr 6: małe ciemne okucia na dole burty)"
+  liczba_desek_podlogi:
+    wartosc: 12
+    status: szacunek
+    uwagi: "podłoga drewniana (spec.yaml: skrzynia_ladunkowa.konstrukcja); liczba desek zgadywana"
+  szczelina_desek_mm:
+    wartosc: 6
+    status: szacunek
+    uwagi: "wizualny"
+  liczba_mocowan_skrzyni:
+    wartosc: 4
+    status: szacunek
+    uwagi: "blachy mocujące podłużnice skrzyni do ramy, z każdej strony; zgadywane"
 
 kola:
   srednica_osadzenia_obreczy_mm:
@@ -423,10 +698,6 @@ kola:
     wartosc: 280
     status: szacunek
     uwagi: "odległość środków opon w kole bliźniaczym; szerokość opony 235 + ok. 45 mm odstępu; bez pomiaru"
-  srednica_piasty_mm:
-    wartosc: 220
-    status: szacunek
-    uwagi: "piasta jako walec"
   wysuniecie_piasty_przod_mm:
     wartosc: 60
     status: szacunek
@@ -435,6 +706,68 @@ kola:
     wartosc: 150
     status: szacunek
     uwagi: "długość piasty tylnej od płaszczyzny tarcz (między oponami bliźniaczymi) na zewnątrz"
+  # GRE-196: szczegóły koła (src/star/kola.py). Zdjęcia: zielony Star na postumencie (nr 6),
+  # szara wywrotka z kabiną 678 (koło przednie najlepiej widoczne), pomarańczowy Star z boku (nr 5).
+  boki_opony:
+    wartosc: 40
+    status: szacunek
+    uwagi: "wizualny: liczba kroków obrotu opony (co drugi krok rowki bieżnika przesunięte = zygzak); 40 trzyma model opon bliźniaczych (r_tire) poniżej 6000 trójkątów"
+  liczba_rowkow_bieznika:
+    wartosc: 4
+    status: szacunek
+    uwagi: "rowki obwodowe (5 żeber); zdjęcie nr 6: bieżnik żebrowy z kilkoma rowkami wzdłuż obwodu, policzone na oko"
+  glebokosc_rowkow_bieznika_mm:
+    wartosc: 14
+    status: szacunek
+    uwagi: "wizualny"
+  szerokosc_rowkow_bieznika_mm:
+    wartosc: 12
+    status: szacunek
+    uwagi: "wizualny"
+  zygzak_rowkow_bieznika_mm:
+    wartosc: 6
+    status: szacunek
+    uwagi: "wizualny: amplituda zygzaka rowków (przesunięcie w bok co drugi krok obrotu)"
+  liczba_otworow_tarczy:
+    wartosc: 8
+    status: szacunek
+    uwagi: "otwory na obwodzie tarczy; zdjęcie szarej wywrotki z kabiną 678: na widocznej połowie tarczy 4 otwory w odstępach ok. 45 stopni; zdjęcie nr 6 (czarna tarcza) zgodne"
+  promien_otworow_tarczy_mm:
+    wartosc: 177
+    status: szacunek
+    uwagi: "odległość środków otworów od osi; zdjęcie wywrotki, w pionie (bez skrótu perspektywy): 180 px przy promieniu kołnierza obręczy 275 px (ok. 270 mm)"
+  srednica_otworow_tarczy_mm:
+    wartosc: 42
+    status: szacunek
+    uwagi: "zdjęcie wywrotki: otwór ok. 0,15 promienia obręczy; na oko"
+  wglebienie_tarczy_mm:
+    wartosc: 40
+    status: szacunek
+    uwagi: "o ile obwód tarczy leży głębiej niż płaski środek z nakrętkami (tłoczenie); zdjęcia nr 6 i wywrotki, na oko"
+  srednica_plaskiego_srodka_tarczy_mm:
+    wartosc: 330
+    status: szacunek
+    uwagi: "płaski środek tarczy z nakrętkami; zdjęcie wywrotki (wyraźny pierścień tuż za nakrętkami)"
+  liczba_nakretek_kola:
+    wartosc: 8
+    status: szacunek
+    uwagi: "zdjęcie wywrotki: 8 nakrętek wokół piasty koła przedniego"
+  srednica_podzialu_nakretek_mm:
+    wartosc: 265
+    status: szacunek
+    uwagi: "zdjęcie wywrotki, w pionie: nakrętka górna 135 px nad środkiem przy promieniu obręczy 275 px (ok. 270 mm)"
+  nakretka_rozmiar_mm:
+    wartosc: 32
+    status: szacunek
+    uwagi: "wizualny: rozmiar klucza nakrętki"
+  nakretka_wysokosc_mm:
+    wartosc: 28
+    status: szacunek
+    uwagi: "wizualny"
+  srednica_kolpaka_mm:
+    wartosc: 150
+    status: szacunek
+    uwagi: "kołpak piasty; zdjęcia nr 6 i wywrotki: ok. połowa średnicy podziału nakrętek, na oko"
 
 # Wnętrze kabiny dla paczki testowej 1b (model wnętrza i kamera, src/star/wnetrze.py).
 # Położenia liczone w układzie modelu (jak kabina). Oko kierowcy wyznacza początek

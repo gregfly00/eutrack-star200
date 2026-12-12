@@ -8,8 +8,11 @@ z oznaczeniem materiału i części (uklad.oznacz).
 import geometria as g
 import kabina
 import kola
+import materialy
+import osprzet
 import rama
 import skrzynia
+import zderzak
 from uklad import Uklad
 
 
@@ -29,7 +32,10 @@ class Model:
 
 def zbuduj_ciezarowke(p):
     u = Uklad(p)
-    obiekty = kabina.zbuduj(p, u) + rama.zbuduj(p, u) + skrzynia.zbuduj(p, u)
+    materialy.ustaw_kolory(p)
+    rw = rama.wymiary_ramy(p, u)
+    obiekty = (kabina.zbuduj(p, u) + rama.zbuduj(p, u) + zderzak.zbuduj(p, u, rw) + osprzet.zbuduj(p, u, rw)
+               + skrzynia.zbuduj(p, u))
 
     # Lokatory kół: nazwy i położenie jak w etapie 0 (wheel_<f|r>_<strona>_<oś>,
     # strona 0 = lewa, 1 = prawa), wysokość = promień koła.
@@ -59,6 +65,7 @@ def zbuduj_ciezarowke(p):
 
 def zbuduj_kola(p):
     """({model: [obiekty strony prawej]}, {model: szerokość}) - patrz kola.zbuduj."""
+    materialy.ustaw_kolory(p)
     return kola.zbuduj(p, Uklad(p))
 
 
