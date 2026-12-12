@@ -44,5 +44,6 @@ accessory_engine_data : s359.eutrack.star200.engine
 
 	consumption_coef: 1.0
 	adblue_consumption: 0
+@include "sound.sui"
 }
 }

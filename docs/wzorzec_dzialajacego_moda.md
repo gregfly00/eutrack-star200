@@ -93,3 +93,12 @@ Odczytane 11.12.2026 z definicji tekstowych wzorca (same nazwy, typy i układ; b
 - **Konfiguracje dealera, przeglądarki i firmowe** (`truck_dealer/<marka>/`, `truck_desktop/`, `truck_company/`): ta sama postać (`vehicle` z `accessories[]` i jednostki anonimowe). `vehicle_paint_job_accessory` ma obok `data_path` kolory `base_color`, `mask_r_color`, `mask_g_color`, `mask_b_color`, `flake_color`, `flip_color` (trójki); `vehicle_wheel_accessory` ma `offset`, czasem `paint_color`; akcesoria w slotach to `vehicle_addon_accessory` z `slot_name`, `slot_hookup`, `data_path`. Wzorzec ma kilka plików `truck_company/`.
 - **Kierownica**: wzorzec nie używa `wheel_anim` (wiki: przestarzałe od 1.42); kierownica jest akcesorium w slocie `steering_w` (`accessory_addon_data` z `interior_model` i `electric_type`), a wnętrze ma `wheel_updown_anim`/`wheel_frontback_anim` (regulacja kolumny). Wiki (Truck Interior Animations and IDs): kość kierownicy powinna nazywać się `steering_w`; `speedometer_anim` 0..1 odpowiada `speedometer_anim_min`..`_max`.
 - **Reguły zastępcze `fallback[]`** w `data.sii` dla kół wskazują pliki z gry po samej nazwie (`f_tire|1.sii` → `/def/vehicle/f_tire/1.sii`); wzorzec ma też `require[]` (zależności akcesoriów).
+
+## 8. Ustalenia z testu 1b w grze (12.12.2026)
+
+Źródło: relacja i zdjęcie ekranu od użytkownika; bez `game.log.txt`.
+
+- Paczka w tym układzie się wczytuje: Stara da się kupić, widok z kabiny wypada we właściwym miejscu (lokator `interior` w modelu kabiny działa), koła z gry stoją na jezdni.
+- **Figura kierowcy widoczna z zewnątrz staje w lokatorze `driver` modelu kabiny.** Bez niego ląduje w początku układu modelu (pod ramą, w połowie rozstawu osi). W przykładzie SCS lokator `driver` leży ok. 1,33 m poniżej i 0,69 m przed lokatorem `interior` (wersja z kierownicą po prawej: `driver1`, `interior1`).
+- Silnik bez `sounds[]` jest niemy; użytkownik zgłosił, że silnika „nie ma" i nie da się go włączyć. Wzorzec ścieżek dźwięków silnika z wiki SCS (Sound/TruckEngine): `/def/vehicle/truck/<marka.model>/engine/sound_engine.soundref`, `sound_exhaust`, `sound_start_bad`, `sound_turbo`. Paczka 1c wskazuje te pliki dla ciężarówki z gry, której katalog potwierdza działający mod; czy istnieją pod tymi nazwami, pokaże dopiero gra.
+- Lakier kabiny na zdjęciu ekranu wygląda na szarofioletowy z mocnym odbiciem nieba zamiast zielonego. Do sprawdzenia na zwykłym zrzucie ekranu (materiał `truckpaint`: siła odbić, kanał alfa tekstury, kolor z definicji lakieru).

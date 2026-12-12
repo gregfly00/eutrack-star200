@@ -211,6 +211,18 @@ wnetrze_kabiny:
     wartosc: 1080
     status: szacunek
     uwagi: "wysokość oka nad podłogą kabiny (podloga_kabiny_mm); daje oko ok. 2130 nad jezdnią, w pasie szyb (1730-2245)"
+  kierowca_przed_okiem_mm:
+    wartosc: 690
+    status: szacunek
+    uwagi: "lokator 'driver' kabiny (punkt zaczepienia figury kierowcy widocznej z zewnątrz): odległość przed okiem. Zależność odczytana z oficjalnego przykładu SCS (sample_truck_base: lokator driver względem lokatora interior), bo figura kierowcy pochodzi z gry i ma stałe wymiary"
+  kierowca_pod_okiem_mm:
+    wartosc: 1330
+    status: szacunek
+    uwagi: "lokator 'driver': odległość poniżej oka (przykład SCS). W Starze wypada ok. 250 mm pod podłogą kabiny, bo oko jest niżej nad podłogą niż w dużej kabinie; do korekty po zrzucie z gry"
+  kierowca_do_srodka_mm:
+    wartosc: 45
+    status: szacunek
+    uwagi: "lokator 'driver': przesunięcie od oka w stronę osi pojazdu (przykład SCS)"
   pulpit_ponizej_szyby_mm:
     wartosc: 30
     status: szacunek

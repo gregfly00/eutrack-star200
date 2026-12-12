@@ -80,6 +80,12 @@ cabin = s.korzen("kabina", cab, czesci=["cab"])
 for o in cab:
     s.do_czesci(o, "cab")
 s.lokator("interior", tuple(OKO), cabin, "cab")
+# Figura kierowcy z gry (widok z zewnątrz) staje w lokatorze "driver"; bez niego
+# ląduje w początku układu, czyli pod ramą (test 1b). Położenie względem oka jak
+# w przykładzie SCS.
+KIEROWCA = OKO + Vector((p.m("kierowca_do_srodka_mm"), p.m("kierowca_przed_okiem_mm"),
+                         -p.m("kierowca_pod_okiem_mm")))
+s.lokator("driver", tuple(KIEROWCA), cabin, "cab")
 czesc, od, do = model.kolizje["col_kabina"]
 s.lokator_kolizji_prostopadloscian("col_kabina", od, do, cabin, czesc="cab")
 s.eksport(cabin, KAT)

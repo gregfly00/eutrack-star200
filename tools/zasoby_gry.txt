@@ -41,5 +41,12 @@ camera.debug
 /sound/truck/default/effects_trailer_cables.soundref
 /def/vehicle/truck/daf.xf_euro6/cabin/sound_horn.soundref
 
+# dźwięki silnika: wzorzec ścieżek z wiki SCS (Documentation/Engine/Sound/TruckEngine),
+# katalog ciężarówki potwierdzony przez działający mod; same pliki niepotwierdzone
+/def/vehicle/truck/daf.xf_euro6/engine/sound_engine.soundref
+/def/vehicle/truck/daf.xf_euro6/engine/sound_exhaust.soundref
+/def/vehicle/truck/daf.xf_euro6/engine/sound_start_bad.soundref
+/def/vehicle/truck/daf.xf_euro6/engine/sound_turbo.soundref
+
 # tekstura odbić z presetów truckpaint i glass (materiały .mat)
 /material/environment/vehicle_reflection.tobj

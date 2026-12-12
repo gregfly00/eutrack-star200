@@ -1,4 +1,4 @@
-[orange]EUTrack, test 1b: Star 200 (model blokowy)[normal]
+[orange]EUTrack, test 1c: Star 200 (model blokowy)[normal]
 
 Star 200 skrzyniowy z kabina 678, zbudowany od zera skryptami.
 Bryla blokowa (etap 2), proste wnetrze, silnik S359 i skrzynia S5-45
